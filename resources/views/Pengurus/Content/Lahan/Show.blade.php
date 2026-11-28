@@ -345,6 +345,42 @@
               </div>
             </div>
 
+            <!-- Hubungan Catatan Hasil Panen Siklus -->
+            <div class="p-4 rounded-xl bg-[#F5F8F1]/50 border border-[#E4F0D6] space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="package-check" class="w-4 h-4 text-[#4D9830]"></i>
+                  <span class="text-xs font-bold text-[#1A2D10]">Catatan Panen Siklus Ini</span>
+                </div>
+                <span class="text-[11px] font-mono font-bold text-[#4D9830]">
+                  Total: {{ $sb->totalPanenTon() }} Ton ({{ number_format($sb->totalPanenKg(), 0, ',', '.') }} Kg)
+                </span>
+              </div>
+
+              @if($sb->panen && $sb->panen->isNotEmpty())
+                <div class="divide-y divide-[#E4F0D6] bg-white rounded-lg border border-[#E4F0D6] overflow-hidden text-xs">
+                  @foreach($sb->panen as $pnn)
+                    <div class="p-2.5 flex items-center justify-between gap-2">
+                      <div>
+                        <span class="font-bold text-[#1A2D10] block">{{ $pnn->kode_panen }}</span>
+                        <span class="text-[10.5px] text-[#9AB880]">{{ $pnn->tanggal_panen ? \Carbon\Carbon::parse($pnn->tanggal_panen)->translatedFormat('d M Y') : '-' }} · Kualitas: {{ $pnn->kualitas ?? 'Standar' }}</span>
+                      </div>
+                      <div class="text-right flex items-center gap-2">
+                        <span class="font-bold text-[#1A2D10]">{{ number_format($pnn->jumlah_panen, 0, ',', '.') }} {{ $pnn->satuan ?? 'Kg' }}</span>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold {{ $pnn->status === 'disetujui' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : ($pnn->status === 'ditolak' ? 'bg-rose-50 text-rose-700 border border-rose-200' : 'bg-amber-50 text-amber-700 border border-amber-200') }}">
+                          {{ ucfirst($pnn->status) }}
+                        </span>
+                      </div>
+                    </div>
+                  @endforeach
+                </div>
+              @else
+                <p class="text-[11px] text-[#9AB880] italic">
+                  Belum ada catatan panen pada siklus ini. Pengakhiran sukses memerlukan minimal 1 panen yang telah disetujui.
+                </p>
+              @endif
+            </div>
+
             <!-- Status Pengajuan Pengakhiran -->
             @if($isMenunggu)
               <div class="p-4 rounded-2xl border {{ $sb->status === 'menunggu_gagal' ? 'border-rose-200 bg-rose-50/50' : 'border-amber-200 bg-amber-50/50' }} space-y-2">

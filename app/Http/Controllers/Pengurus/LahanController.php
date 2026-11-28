@@ -121,6 +121,7 @@ class LahanController extends Controller
                 'dokumenSppt',
                 'siklusBerjalan.komoditas',
                 'siklusBerjalan.pengguna:id_pengguna,nama',
+                'siklusBerjalan.panen',
                 'siklusBerjalan.riwayatPengakhiran.pengguna:id_pengguna,nama,role,jabatan',
             ]);
 

@@ -145,7 +145,11 @@ class DokumenController extends Controller
     {
         $user = $request->user();
         $identitas = DokumenAnggota::where('id_pengguna', $user->id_pengguna)
-            ->get(['id', 'jenis', 'original_name', 'mime_type', 'size_bytes', 'updated_at'])
+            ->get(['id', 'jenis', 'file_path', 'original_name', 'mime_type', 'size_bytes', 'updated_at'])
+            ->filter(function ($doc) {
+                // Hanya anggap terunggah jika berkas fisik benar-benar ada di storage
+                return !empty($doc->file_path) && Storage::disk('documents')->exists($doc->file_path);
+            })
             ->keyBy('jenis');
 
         $lands = Lahan::where('id_pengguna', $user->id_pengguna)
@@ -189,10 +193,10 @@ class DokumenController extends Controller
         abort_unless(in_array($jenis, ['KTP', 'KK'], true), 404);
 
         $request->validate([
-            'file' => ['required', 'file', 'mimes:pdf,jpg,jpeg', 'max:5120'],
+            'file' => ['required', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'],
         ], [
             'file.required' => 'Pilih file dokumen ' . $jenis . '.',
-            'file.mimes' => 'Format file tidak didukung. Gunakan PDF atau JPG.',
+            'file.mimes' => 'Format file tidak didukung. Gunakan PDF, JPG, atau PNG.',
             'file.max' => 'Ukuran file dokumen maksimal 5 MB.',
         ]);
 
@@ -320,6 +324,10 @@ class DokumenController extends Controller
     {
         $user = $request->user();
         $permissions = AksesDokumen::where('id_pengguna', $user->id_pengguna)
+            ->where('status_akses', 'aktif')
+            ->where(function ($q) {
+                $q->whereNull('waktu_berakhir')->orWhere('waktu_berakhir', '>=', now());
+            })
             ->with(['kelompokTani:id_kelompok,nama_kelompok', 'logs'])
             ->latest('waktu_persetujuan')
             ->get();
@@ -341,9 +349,6 @@ class DokumenController extends Controller
 
         // Normalisasi input jika client mengirimkan 'jenis_dokumen' atau 'tipe_dokumen'
         $rawTipe = strtolower((string) ($request->input('tipe_dokumen') ?? $request->input('jenis_dokumen') ?? 'semua'));
-        if (in_array($rawTipe, ['ktp', 'kk'], true)) {
-            $rawTipe = 'identitas';
-        }
 
         $rawTujuan = (string) ($request->input('tujuan_penggunaan') ?? $request->input('tujuan_akses') ?? 'Administrasi Kelompok Tani');
         $rawDurasi = (int) ($request->input('durasi_hari') ?? $request->input('masa_berlaku_hari') ?? 30);
@@ -355,7 +360,7 @@ class DokumenController extends Controller
         ]);
 
         $validated = $request->validate([
-            'tipe_dokumen' => ['required', 'in:identitas,sppt,semua'],
+            'tipe_dokumen' => ['required', 'in:ktp,kk,identitas,sppt,semua'],
             'id_dokumen' => ['nullable', 'integer'],
             'tujuan_penggunaan' => ['required', 'string', 'max:255'],
             'durasi_hari' => ['nullable', 'integer', 'min:1', 'max:365'],
@@ -366,10 +371,31 @@ class DokumenController extends Controller
         $waktuBerakhir = now()->addDays($durasi);
 
         // Jika memilih 'semua', berikan izin untuk identitas dan sppt
-        $tipeList = $validated['tipe_dokumen'] === 'semua' ? ['identitas', 'sppt'] : [$validated['tipe_dokumen']];
+        $tipeList = match ($validated['tipe_dokumen']) {
+            'semua' => ['identitas', 'sppt'],
+            default => [$validated['tipe_dokumen']],
+        };
         $createdPermissions = [];
 
         foreach ($tipeList as $tipe) {
+            // Cabut atau ganti izin lama yang aktif untuk kategori dokumen ini agar tidak tumpang tindih
+            AksesDokumen::where('id_pengguna', $user->id_pengguna)
+                ->where('id_kelompok', $user->id_kelompok)
+                ->where('status_akses', 'aktif')
+                ->where(function ($q) use ($tipe) {
+                    if ($tipe === 'identitas') {
+                        $q->whereIn('tipe_dokumen', ['identitas', 'ktp', 'kk']);
+                    } elseif (in_array($tipe, ['ktp', 'kk'], true)) {
+                        $q->where('tipe_dokumen', $tipe);
+                    } else {
+                        $q->where('tipe_dokumen', $tipe);
+                    }
+                })
+                ->update([
+                    'status_akses' => 'dicabut',
+                    'waktu_berakhir' => now(),
+                ]);
+
             $perm = AksesDokumen::create([
                 'id_pengguna' => $user->id_pengguna,
                 'tipe_dokumen' => $tipe,
@@ -494,10 +520,31 @@ class DokumenController extends Controller
             abort(403, 'Akses langsung terhadap dokumen pribadi anggota tidak diizinkan untuk peran Administrator demi perlindungan privasi data petani.');
         }
 
-        // Pengurus diizinkan melihat atau mengunduh KTP & KK anggota kelompoknya sendiri
+        // Pengurus hanya diizinkan melihat atau mengunduh KTP & KK jika ada izin aktif dari anggota
         if ($actor->role === 'Pengurus') {
             abort_unless($actor->status === 'Aktif' && $actor->id_kelompok && $actor->id_kelompok === $member->id_kelompok, 403, 'Anda hanya dapat mengakses dokumen anggota di kelompok tani Anda.');
-            return null;
+
+            $activePermission = AksesDokumen::where('id_pengguna', $member->id_pengguna)
+                ->where('id_kelompok', $actor->id_kelompok)
+                ->where(function ($q) use ($document) {
+                    $docType = $document ? strtolower($document->jenis) : null;
+                    $q->where('tipe_dokumen', 'identitas')
+                      ->orWhere('tipe_dokumen', 'all');
+                    if ($docType) {
+                        $q->orWhere('tipe_dokumen', $docType);
+                    }
+                })
+                ->where('status_akses', 'aktif')
+                ->where(function ($q) {
+                    $q->whereNull('waktu_berakhir')->orWhere('waktu_berakhir', '>=', now());
+                })
+                ->first();
+
+            if (!$activePermission) {
+                abort(403, 'Akses dokumen identitas belum diberikan atau telah dicabut oleh anggota. Silakan minta persetujuan izin kepada petani.');
+            }
+
+            return $activePermission;
         }
 
         // Anggota pemilik dokumen selalu memiliki akses
@@ -585,7 +632,7 @@ class DokumenController extends Controller
 
     private function inlineDocument(string $path, string $mime, ?string $originalName, string $subjectType, int|string $subjectId, ?string $groupId, Request $request)
     {
-        abort_unless(in_array($mime, ['application/pdf', 'image/jpeg'], true), 404);
+        abort_unless(in_array($mime, ['application/pdf', 'image/jpeg', 'image/png'], true), 404);
         abort_unless(Storage::disk('documents')->exists($path), 404, 'File dokumen tidak ditemukan.');
         $absolutePath = Storage::disk('documents')->path($path);
         abort_unless(is_file($absolutePath), 404);

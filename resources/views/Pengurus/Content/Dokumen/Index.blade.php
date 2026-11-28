@@ -137,8 +137,8 @@
                       if ($firstPerm) break;
                   }
               }
-              $canAccessKtp = isset($userPerms['ktp']) || isset($userPerms['all']);
-              $canAccessKk = isset($userPerms['kk']) || isset($userPerms['all']);
+              $canAccessKtp = isset($userPerms['ktp']) || isset($userPerms['identitas']) || isset($userPerms['all']);
+              $canAccessKk = isset($userPerms['kk']) || isset($userPerms['identitas']) || isset($userPerms['all']);
               $canAccessSppt = isset($userPerms['sppt']) || isset($userPerms['all']);
             @endphp
             <tr class="hover:bg-[#F5F8F1]/40 transition-colors">

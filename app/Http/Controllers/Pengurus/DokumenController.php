@@ -31,7 +31,7 @@ class DokumenController extends Controller
             ->whereHas('anggota', fn ($q) => $q->where('status_keanggotaan', '!=', 'Dihapus'))
             ->with([
                 'anggota',
-                'dokumenIdentitas',
+                'dokumenIdentitas' => fn ($q) => $q->whereNotNull('file_path'),
                 'lahan' => fn ($q) => $q->with('dokumenSppt'),
             ]);
 

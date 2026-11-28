@@ -118,10 +118,11 @@ class DocumentStorageService
             'pdf' => 'application/pdf',
             'jpg' => 'image/jpeg',
             'jpeg' => 'image/jpeg',
+            'png' => 'image/png',
         ];
 
         if (!isset($allowed[$extension]) || $mime !== $allowed[$extension]) {
-            throw new RuntimeException('Format file tidak didukung. Gunakan PDF atau JPG.');
+            throw new RuntimeException('Format file tidak didukung. Gunakan PDF, JPG, atau PNG.');
         }
 
         // Periksa signature file agar file lain yang hanya diganti ekstensi tidak diterima.
@@ -130,12 +131,14 @@ class DocumentStorageService
             throw new RuntimeException('File tidak dapat diperiksa. Silakan pilih ulang dokumen.');
         }
 
-        $signatureValid = $extension === 'pdf'
-            ? str_contains($header, '%PDF-')
-            : str_starts_with($header, "\xFF\xD8\xFF");
+        $signatureValid = match ($extension) {
+            'pdf' => str_contains($header, '%PDF-'),
+            'png' => str_starts_with($header, "\x89PNG\r\n\x1a\n"),
+            default => str_starts_with($header, "\xFF\xD8\xFF"),
+        };
 
         if (!$signatureValid) {
-            throw new RuntimeException('Isi file tidak sesuai dengan format PDF/JPG yang dipilih.');
+            throw new RuntimeException('Isi file tidak sesuai dengan format PDF/JPG/PNG yang dipilih.');
         }
     }
 }
