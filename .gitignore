@@ -49,4 +49,9 @@ Thumbs.db
 *.bak
 *.bak_*
 
+# AI Agent Configs & Skills
+/.agents/
+/.hermes/
+
+
 
