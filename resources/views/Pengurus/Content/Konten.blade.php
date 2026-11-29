@@ -7,10 +7,10 @@
 
   <!-- ==================== HEADER ==================== -->
   <div>
-    <h1 class="text-2xl sm:text-[28px] font-extrabold text-[#1A2D10] tracking-tight">
+    <h1 class="text-2xl sm:text-[28px] font-extrabold text-slate-900 tracking-tight">
       Edukasi Pertanian
     </h1>
-    <p class="text-xs sm:text-sm text-[#9AB880] mt-1 font-medium">
+    <p class="text-xs sm:text-sm text-stone-500 mt-1 font-medium">
       Konten edukasi dari PPL — baca dan tingkatkan pengetahuan pertanian Anda
     </p>
   </div>
@@ -18,14 +18,14 @@
   <!-- ==================== SEARCH + FILTER ==================== -->
   <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3">
     <div class="relative w-full sm:w-72">
-      <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9AB880]"></i>
-      <input type="text" id="search-konten" placeholder="Cari artikel, tips, panduan..." class="w-full h-10 rounded-xl border border-[#D1DFC4] bg-white pl-9 pr-4 text-sm text-[#1A2D10] placeholder:text-[#C5DFB0] focus:outline-none focus:ring-2 focus:ring-[#4D9830]/30 focus:border-[#4D9830]">
+      <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-stone-500"></i>
+      <input type="text" id="search-konten" placeholder="Cari artikel, tips, panduan..." class="w-full h-10 rounded-xl border border-[#D1DFC4] bg-white pl-9 pr-4 text-sm text-slate-900 placeholder:text-[#C5DFB0] focus:outline-none focus:ring-2 focus:ring-[#4D9830]/30 focus:border-[#4D9830]">
     </div>
     <div class="flex items-center gap-2" id="filter-pills">
       <button type="button" data-filter="semua" class="filter-btn active h-9 px-4 rounded-full text-sm font-semibold border transition-colors cursor-pointer bg-[#4D9830] text-white border-[#4D9830]">Semua</button>
-      <button type="button" data-filter="Artikel" class="filter-btn h-9 px-4 rounded-full text-sm font-semibold border transition-colors cursor-pointer bg-white text-[#4A6030] border-[#D1DFC4] hover:bg-[#F5F8F1]">Artikel</button>
-      <button type="button" data-filter="Tips" class="filter-btn h-9 px-4 rounded-full text-sm font-semibold border transition-colors cursor-pointer bg-white text-[#4A6030] border-[#D1DFC4] hover:bg-[#F5F8F1]">Tips</button>
-      <button type="button" data-filter="Panduan" class="filter-btn h-9 px-4 rounded-full text-sm font-semibold border transition-colors cursor-pointer bg-white text-[#4A6030] border-[#D1DFC4] hover:bg-[#F5F8F1]">Panduan</button>
+      <button type="button" data-filter="Artikel" class="filter-btn h-9 px-4 rounded-full text-sm font-semibold border transition-colors cursor-pointer bg-white text-stone-600 border-[#D1DFC4] hover:bg-stone-50">Artikel</button>
+      <button type="button" data-filter="Tips" class="filter-btn h-9 px-4 rounded-full text-sm font-semibold border transition-colors cursor-pointer bg-white text-stone-600 border-[#D1DFC4] hover:bg-stone-50">Tips</button>
+      <button type="button" data-filter="Panduan" class="filter-btn h-9 px-4 rounded-full text-sm font-semibold border transition-colors cursor-pointer bg-white text-stone-600 border-[#D1DFC4] hover:bg-stone-50">Panduan</button>
     </div>
   </div>
 
@@ -59,7 +59,7 @@
   @if($loop->first)
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="konten-grid">
   @endif
-    <div class="rounded-2xl overflow-hidden border border-[#E4F0D6] shadow-sm konten-card" data-type="{{ $item['type'] }}" data-title="{{ strtolower($item['judul']) }}" data-kategori="{{ strtolower($item['kategori'] ?? '') }}">
+    <div class="rounded-2xl overflow-hidden border border-stone-200 shadow-sm konten-card" data-type="{{ $item['type'] }}" data-title="{{ strtolower($item['judul']) }}" data-kategori="{{ strtolower($item['kategori'] ?? '') }}">
       <!-- Colored Header / Gambar -->
       @if(!empty($item['gambar']))
         @php $fallbackBg = addslashes($headerColor[$item['type']]); @endphp
@@ -75,7 +75,7 @@
         @php $bgColor = $headerColor[$item['type']]; @endphp
         <div class="h-36 flex items-center justify-center" @style(["background: $bgColor"])>
           @if($item['type'] === 'Artikel')
-            <i data-lucide="newspaper" class="w-10 h-10 text-[#4D9830]/40"></i>
+            <i data-lucide="newspaper" class="w-10 h-10 text-emerald-800/40"></i>
           @elseif($item['type'] === 'Tips')
             <i data-lucide="lightbulb" class="w-10 h-10 text-[#D97706]/40"></i>
           @else
@@ -87,13 +87,13 @@
       <div class="bg-white p-5 space-y-3">
         <div class="flex items-center gap-2">
           <span class="text-[11px] font-bold px-2.5 py-1 rounded-full {{ $badgeColor[$item['type']] }}">{{ $item['type'] }}</span>
-          <span class="text-xs text-[#9AB880]">{{ $item['tanggal'] ?? '-' }}</span>
+          <span class="text-xs text-stone-500">{{ $item['tanggal'] ?? '-' }}</span>
         </div>
-        <h3 class="text-sm font-bold text-[#1A2D10] leading-snug">{{ $item['judul'] }}</h3>
+        <h3 class="text-sm font-bold text-slate-900 leading-snug">{{ $item['judul'] }}</h3>
         @if($item['ringkasan'])
-        <p class="text-xs text-[#4A6030] leading-relaxed line-clamp-3">{{ \Illuminate\Support\Str::limit($item['ringkasan'], 120) }}</p>
+        <p class="text-xs text-stone-600 leading-relaxed line-clamp-3">{{ \Illuminate\Support\Str::limit($item['ringkasan'], 120) }}</p>
         @endif
-        <button type="button" data-konten-index="{{ $idx }}" class="konten-open-btn w-full mt-2 h-10 rounded-xl border-2 border-[#C5DFB0] bg-[#F0F9E8] text-[#4D9830] text-sm font-semibold hover:bg-[#E8F5E0] transition-colors cursor-pointer flex items-center justify-center gap-1.5">
+        <button type="button" data-konten-index="{{ $idx }}" class="konten-open-btn w-full mt-2 h-10 rounded-xl border-2 border-stone-300 bg-[#F0F9E8] text-emerald-800 text-sm font-semibold hover:bg-[#E8F5E0] transition-colors cursor-pointer flex items-center justify-center gap-1.5">
           Baca Selengkapnya
         </button>
       </div>
@@ -104,8 +104,8 @@
   @empty
   <div class="flex flex-col items-center justify-center py-32">
     <i data-lucide="book-open" class="w-12 h-12 mb-3 text-[#C5DFB0]"></i>
-    <p class="text-sm font-medium text-[#1A2D10] mb-1">Belum ada konten edukasi</p>
-    <p class="text-xs text-[#9AB880] text-center max-w-sm">Konten akan muncul setelah administrator menambahkan artikel, tips, atau panduan.</p>
+    <p class="text-sm font-medium text-slate-900 mb-1">Belum ada konten edukasi</p>
+    <p class="text-xs text-stone-500 text-center max-w-sm">Konten akan muncul setelah administrator menambahkan artikel, tips, atau panduan.</p>
   </div>
   @endforelse
 
@@ -290,9 +290,9 @@
     btn.addEventListener('click', () => {
       filterBtns.forEach(b => {
         b.classList.remove('bg-[#4D9830]', 'text-white', 'border-[#4D9830]');
-        b.classList.add('bg-white', 'text-[#4A6030]', 'border-[#D1DFC4]');
+        b.classList.add('bg-white', 'text-stone-600', 'border-[#D1DFC4]');
       });
-      btn.classList.remove('bg-white', 'text-[#4A6030]', 'border-[#D1DFC4]');
+      btn.classList.remove('bg-white', 'text-stone-600', 'border-[#D1DFC4]');
       btn.classList.add('bg-[#4D9830]', 'text-white', 'border-[#4D9830]');
       activeFilter = btn.dataset.filter;
       applyFilters();

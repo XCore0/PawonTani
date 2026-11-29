@@ -7,7 +7,7 @@
 
   <!-- ==================== FLASH ALERT NOTIFICATION ==================== -->
   @if(session('success'))
-    <div id="flash-banner" class="flex items-center justify-between p-4 rounded-2xl bg-[#EBF6E0] border border-[#C5DFB0] text-[#1A2D10] text-xs sm:text-sm shadow-xs transition-all">
+    <div id="flash-banner" class="flex items-center justify-between p-4 rounded-2xl bg-[#EBF6E0] border border-stone-300 text-[#1A2D10] text-xs sm:text-sm shadow-xs transition-all">
       <div class="flex items-center gap-3">
         <div class="w-8 h-8 rounded-xl bg-[#4D9830] text-white flex items-center justify-center shrink-0">
           <i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>
@@ -46,7 +46,7 @@
       <h1 class="text-2xl sm:text-[28px] font-extrabold text-[#1A2D10] tracking-tight">
         Data Anggota
       </h1>
-      <p class="text-xs sm:text-sm text-[#9AB880] mt-1 font-medium">
+      <p class="text-xs sm:text-sm text-stone-500 mt-1 font-medium">
         Kelola keanggotaan poktan, pemulihan akun, dan hak privasi data anggota.
       </p>
     </div>
@@ -57,36 +57,36 @@
   <!-- ==================== 2. SUMMARY METRICS CARDS ==================== -->
   <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
     <!-- Card 1: Anggota Aktif -->
-    <div class="p-5 rounded-[18px] bg-white border border-[#E4F0D6] shadow-2xs hover:shadow-xs transition-shadow flex items-center gap-4">
+    <div class="p-5 rounded-[18px] bg-white border border-stone-200 shadow-2xs hover:shadow-xs transition-shadow flex items-center gap-4">
       <div class="w-12 h-12 rounded-2xl bg-[#EBF6E0] text-[#4D9830] flex items-center justify-center shrink-0">
         <i data-lucide="user-check" class="w-6 h-6"></i>
       </div>
       <div>
-        <span class="text-xs font-semibold text-[#9AB880] uppercase tracking-wider block">Anggota Aktif</span>
+        <span class="text-xs font-semibold text-stone-500 uppercase tracking-wider block">Anggota Aktif</span>
         <span class="text-2xl font-extrabold text-[#1A2D10] tracking-tight">{{ number_format($stats['aktif']) }}</span>
         <span class="text-[11px] text-[#4A6030] block mt-0.5 font-medium">Terdaftar di Kelompok</span>
       </div>
     </div>
 
     <!-- Card 2: Keluar Kelompok -->
-    <div class="p-5 rounded-[18px] bg-white border border-[#E4F0D6] shadow-2xs hover:shadow-xs transition-shadow flex items-center gap-4">
+    <div class="p-5 rounded-[18px] bg-white border border-stone-200 shadow-2xs hover:shadow-xs transition-shadow flex items-center gap-4">
       <div class="w-12 h-12 rounded-2xl bg-amber-50 text-[#F4A020] flex items-center justify-center shrink-0">
         <i data-lucide="user-minus" class="w-6 h-6"></i>
       </div>
       <div>
-        <span class="text-xs font-semibold text-[#9AB880] uppercase tracking-wider block">Keluar Kelompok</span>
+        <span class="text-xs font-semibold text-stone-500 uppercase tracking-wider block">Keluar Kelompok</span>
         <span class="text-2xl font-extrabold text-[#1A2D10] tracking-tight">{{ number_format($stats['keluar']) }}</span>
         <span class="text-[11px] text-[#4A6030] block mt-0.5 font-medium">Bisa Diaktifkan Kembali</span>
       </div>
     </div>
 
     <!-- Card 3: Tidak Aktif -->
-    <div class="p-5 rounded-[18px] bg-white border border-[#E4F0D6] shadow-2xs hover:shadow-xs transition-shadow flex items-center gap-4">
+    <div class="p-5 rounded-[18px] bg-white border border-stone-200 shadow-2xs hover:shadow-xs transition-shadow flex items-center gap-4">
       <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
         <i data-lucide="user-x" class="w-6 h-6"></i>
       </div>
       <div>
-        <span class="text-xs font-semibold text-[#9AB880] uppercase tracking-wider block">Tidak Aktif</span>
+        <span class="text-xs font-semibold text-stone-500 uppercase tracking-wider block">Tidak Aktif</span>
         <span class="text-2xl font-extrabold text-[#1A2D10] tracking-tight">{{ number_format($stats['tidak_aktif']) }}</span>
         <span class="text-[11px] text-[#4A6030] block mt-0.5 font-medium">Status Nonaktif / Hapus</span>
       </div>
@@ -94,21 +94,21 @@
   </div>
 
   <!-- ==================== 3. FILTER & SEARCH TOOLBAR ==================== -->
-  <div class="p-4 sm:p-5 rounded-[20px] bg-white border border-[#E4F0D6] shadow-2xs">
+  <div class="p-4 sm:p-5 rounded-[20px] bg-white border border-stone-200 shadow-2xs">
     <form method="GET" class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
       
       <!-- Search Box (Col 5) -->
       <div class="md:col-span-5 relative">
-        <i data-lucide="search" class="w-4 h-4 text-[#9AB880] absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+        <i data-lucide="search" class="w-4 h-4 text-stone-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
         <input type="text" name="q" value="{{ request('q') }}"
           placeholder="Cari nama, NIK, username, atau ID..."
-          class="w-full h-11 pl-10 pr-4 rounded-xl border border-[#C5DFB0] bg-[#F5F8F1]/40 text-slate-800 placeholder-[#9AB880] text-xs sm:text-sm focus:outline-none focus:bg-white focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all">
+          class="w-full h-11 pl-10 pr-4 rounded-xl border border-stone-300 bg-stone-50/40 text-slate-800 placeholder-[#9AB880] text-xs sm:text-sm focus:outline-none focus:bg-white focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all">
       </div>
 
       <!-- Filter Kelompok Tani (Col 4) -->
       <div class="md:col-span-4">
         <select name="kelompok" onchange="this.form.submit()"
-          class="w-full h-11 px-3.5 rounded-xl border border-[#C5DFB0] bg-[#F5F8F1]/40 text-xs sm:text-sm text-slate-700 font-medium focus:outline-none focus:bg-white focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all cursor-pointer">
+          class="w-full h-11 px-3.5 rounded-xl border border-stone-300 bg-stone-50/40 text-xs sm:text-sm text-slate-700 font-medium focus:outline-none focus:bg-white focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all cursor-pointer">
           <option value="">Semua Kelompok Tani</option>
           @foreach($groups as $group)
             <option value="{{ $group->id_kelompok }}" @selected(request('kelompok') === $group->id_kelompok)>
@@ -121,7 +121,7 @@
       <!-- Filter Status (Col 2) -->
       <div class="md:col-span-2">
         <select name="status" onchange="this.form.submit()"
-          class="w-full h-11 px-3.5 rounded-xl border border-[#C5DFB0] bg-[#F5F8F1]/40 text-xs sm:text-sm text-slate-700 font-medium focus:outline-none focus:bg-white focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all cursor-pointer">
+          class="w-full h-11 px-3.5 rounded-xl border border-stone-300 bg-stone-50/40 text-xs sm:text-sm text-slate-700 font-medium focus:outline-none focus:bg-white focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all cursor-pointer">
           <option value="">Semua Status</option>
           @foreach(['Aktif' => 'Aktif', 'Keluar' => 'Keluar', 'Tidak Aktif' => 'Tidak Aktif', 'Dihapus' => 'Dihapus'] as $val => $lbl)
             <option value="{{ $val }}" @selected(request('status') === $val)>{{ $lbl }}</option>
@@ -133,7 +133,7 @@
       <div class="md:col-span-1 flex items-center justify-end gap-1.5">
         @if(request()->hasAny(['q', 'kelompok', 'status']))
           <a href="{{ route('admin.anggota') }}"
-            class="w-full h-11 rounded-xl border border-[#C5DFB0] bg-white hover:bg-[#F5F8F1] text-[#4A6030] flex items-center justify-center transition-colors cursor-pointer"
+            class="w-full h-11 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-[#4A6030] flex items-center justify-center transition-colors cursor-pointer"
             title="Reset Filter">
             <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
           </a>
@@ -150,13 +150,13 @@
   </div>
 
   <!-- ==================== 4. DATA TABLE ==================== -->
-  <div class="bg-white rounded-[20px] border border-[#E4F0D6] shadow-2xs overflow-hidden">
+  <div class="bg-white rounded-[20px] border border-stone-200 shadow-2xs overflow-hidden">
     
     <div class="overflow-x-auto">
       <table class="w-full text-left border-collapse text-xs sm:text-sm" id="anggota-table">
         <!-- Table Header (Identik Pengurus) -->
         <thead>
-          <tr class="bg-[#F5F8F1] border-b border-[#E4F0D6] text-[#1A2D10] font-bold tracking-wider uppercase text-[11px]">
+          <tr class="bg-stone-50 border-b border-stone-200 text-[#1A2D10] font-bold tracking-wider uppercase text-[11px]">
             <th class="py-3.5 px-4 text-center w-12">No</th>
             <th class="py-3.5 px-4">Anggota</th>
             <th class="py-3.5 px-4">Kelompok Tani</th>
@@ -170,7 +170,7 @@
         <tbody class="divide-y divide-[#E4F0D6]/60 text-slate-700">
           @forelse($members as $index => $member)
             @php($membership = $member->anggota?->status_keanggotaan ?? '-')
-            <tr class="hover:bg-[#F5F8F1]/50 transition-colors">
+            <tr class="hover:bg-stone-50/50 transition-colors">
               <!-- NO -->
               <td class="py-4 px-4 text-center font-medium text-slate-500">
                 {{ $members->firstItem() + $index }}
@@ -209,7 +209,7 @@
               <!-- STATUS -->
               <td class="py-4 px-4 text-center">
                 @if($membership === 'Aktif')
-                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#EBF6E0] text-[#4D9830] border border-[#C5DFB0]">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#EBF6E0] text-[#4D9830] border border-stone-300">
                     <span class="w-1.5 h-1.5 rounded-full bg-[#4D9830]"></span>
                     Aktif
                   </span>
@@ -263,8 +263,8 @@
             <tr>
               <td colspan="6" class="py-12 text-center text-slate-400">
                 <div class="flex flex-col items-center justify-center">
-                  <div class="w-12 h-12 rounded-2xl bg-[#F5F8F1] flex items-center justify-center mb-3">
-                    <i data-lucide="users" class="w-6 h-6 text-[#9AB880]"></i>
+                  <div class="w-12 h-12 rounded-2xl bg-stone-50 flex items-center justify-center mb-3">
+                    <i data-lucide="users" class="w-6 h-6 text-stone-500"></i>
                   </div>
                   <span class="font-bold text-slate-700 text-sm">Data anggota tidak ditemukan</span>
                   <span class="text-xs text-slate-400 mt-1">Coba sesuaikan kata kunci pencarian atau filter status</span>
@@ -277,7 +277,7 @@
     </div>
 
     <!-- Pagination Footer -->
-    <div class="p-4 sm:p-5 border-t border-[#E4F0D6]/60 bg-white">
+    <div class="p-4 sm:p-5 border-t border-stone-200/60 bg-white">
       {{ $members->links() }}
     </div>
   </div>
@@ -296,7 +296,7 @@
 
 <!-- Modal Hapus Permanen -->
 <div id="erase-account-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
-  <div class="w-full max-w-md rounded-2xl border border-[#E4F0D6] bg-white p-6 shadow-2xl">
+  <div class="w-full max-w-md rounded-2xl border border-stone-200 bg-white p-6 shadow-2xl">
     <div class="flex items-start gap-3.5">
       <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-red-50 text-red-600 border border-red-200">
         <i data-lucide="alert-triangle" class="h-5 w-5 stroke-[2.2]"></i>
@@ -326,7 +326,7 @@
       </div>
       <div class="mt-5 flex justify-end gap-2.5 pt-2">
         <button type="button" onclick="closeEraseModal()"
-          class="rounded-xl border border-[#E4F0D6] px-4 py-2 text-xs sm:text-sm font-semibold text-[#4A6030] hover:bg-[#F5F8F1] transition-colors cursor-pointer">
+          class="rounded-xl border border-stone-200 px-4 py-2 text-xs sm:text-sm font-semibold text-[#4A6030] hover:bg-stone-50 transition-colors cursor-pointer">
           Batal
         </button>
         <button type="submit"

@@ -27,7 +27,7 @@
   </section>
 
   <!-- Main Content Layout: Sidebar Filter (Desktop) + Product Feed -->
-  <section class="py-8 bg-[#F8FAFC]">
+  <section class="py-8 bg-[#FAF9F5]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
@@ -64,14 +64,14 @@
             <div class="space-y-2">
               <label class="text-xs font-bold text-slate-700 uppercase tracking-wider block">Kategori Komoditas</label>
               <div class="space-y-1 text-xs">
-                <label class="flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-50 cursor-pointer">
+                <label class="flex items-center gap-2 p-1.5 rounded-lg {{ !request('kategori') ? 'bg-emerald-50/60 font-extrabold text-pawon-700' : 'hover:bg-slate-50' }} cursor-pointer">
                   <input type="radio" name="kategori" value="" {{ !request('kategori') ? 'checked' : '' }} onchange="this.form.submit()" class="text-pawon-700 focus:ring-pawon-700">
-                  <span class="{{ !request('kategori') ? 'font-bold text-slate-900' : 'text-slate-600' }}">Semua Kategori</span>
+                  <span class="{{ !request('kategori') ? 'font-extrabold text-pawon-800' : 'text-slate-600' }}">Semua Kategori</span>
                 </label>
                 @foreach($kategoriList as $kat)
-                  <label class="flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-50 cursor-pointer">
+                  <label class="flex items-center gap-2 p-1.5 rounded-lg {{ request('kategori') == $kat ? 'bg-emerald-50/60 font-extrabold text-pawon-700' : 'hover:bg-slate-50' }} cursor-pointer">
                     <input type="radio" name="kategori" value="{{ $kat }}" {{ request('kategori') == $kat ? 'checked' : '' }} onchange="this.form.submit()" class="text-pawon-700 focus:ring-pawon-700">
-                    <span class="{{ request('kategori') == $kat ? 'font-bold text-pawon-800' : 'text-slate-600' }}">{{ $kat }}</span>
+                    <span class="{{ request('kategori') == $kat ? 'font-extrabold text-pawon-800' : 'text-slate-600' }}">{{ $kat }}</span>
                   </label>
                 @endforeach
               </div>
@@ -206,7 +206,7 @@
           @else
             <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
               @foreach($produkList as $prd)
-                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs hover:shadow-lg hover:border-pawon-300 transition-all duration-300 flex flex-col group hover:-translate-y-0.5">
+                <div class="bg-white rounded-2xl border border-stone-200/90 overflow-hidden shadow-2xs hover:shadow-lg hover:border-amber-300/60 transition-all duration-300 flex flex-col group hover:-translate-y-0.5">
                   
                   <!-- Foto Produk Rounded & Badges Sesuai Detail -->
                   <a href="{{ route('marketplace.detail', $prd->id_produk) }}" class="relative aspect-square bg-slate-50 overflow-hidden block">
@@ -220,7 +220,7 @@
 
                     <!-- Commodity Tag Badge Sesuai Detail -->
                     @if($prd->komoditas)
-                      <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-md text-[10px] font-semibold bg-white/95 text-pawon-800 backdrop-blur-xs border border-pawon-200 shadow-2xs">
+                      <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-md text-[10px] font-semibold bg-amber-50/95 text-amber-900 backdrop-blur-xs border border-amber-200 shadow-2xs">
                         {{ $prd->komoditas->nama_komoditas }}
                       </span>
                     @endif
@@ -242,13 +242,13 @@
                   <div class="p-4 flex flex-col flex-grow justify-between bg-white">
                     <div>
                       <a href="{{ route('marketplace.detail', $prd->id_produk) }}" class="block">
-                        <h3 class="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-pawon-700 transition-colors line-clamp-2 leading-snug">
+                        <h3 class="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-amber-700 transition-colors line-clamp-2 leading-snug">
                           {{ $prd->nama_produk }}
                         </h3>
                       </a>
 
                       <!-- Price Menyerupai Detail -->
-                      <div class="mt-2 text-sm sm:text-base font-black text-pawon-800">
+                      <div class="mt-2 text-sm sm:text-base font-black text-orange-600">
                         {{ $prd->harga_formatted }}
                         <span class="text-[11px] font-normal text-slate-400">/ {{ $prd->satuan }}</span>
                       </div>
@@ -258,7 +258,7 @@
                     <div class="mt-3.5 pt-2.5 border-t border-slate-100 text-[11px] text-slate-500 space-y-2">
                       <div class="flex items-center justify-between gap-1 text-[11px]">
                         <div class="flex items-center gap-1.5 truncate">
-                          <span class="w-4 h-4 rounded-full bg-pawon-50 text-pawon-800 font-bold text-[9px] flex items-center justify-center shrink-0 border border-pawon-200">
+                          <span class="w-4 h-4 rounded-full bg-amber-50 text-amber-900 font-bold text-[9px] flex items-center justify-center shrink-0 border border-amber-200">
                             {{ strtoupper(substr($prd->pengguna?->nama ?: 'P', 0, 1)) }}
                           </span>
                           <span class="truncate font-semibold text-slate-700">

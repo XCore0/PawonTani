@@ -5,11 +5,11 @@
 
 @section('content')
   <!-- ==================== 1. HERO SECTION DINAMIS ALA LANDING PAGE ==================== -->
-  <section class="relative pt-6 pb-16 md:pt-10 md:pb-24 overflow-hidden bg-gradient-to-b from-white via-[#F4F9EE] to-[#F8FAFC]">
+  <section class="relative pt-6 pb-16 md:pt-10 md:pb-24 overflow-hidden bg-gradient-to-b from-[#FFFDF9] via-[#F7F5EC] to-[#FAF9F5]">
     
     <!-- Atmospheric Ambient Glows & Gradients -->
-    <div class="absolute top-0 right-0 -z-10 w-[600px] h-[600px] bg-emerald-200/35 rounded-full blur-3xl pointer-events-none transform translate-x-1/3 -translate-y-1/4"></div>
-    <div class="absolute top-1/2 left-0 -z-10 w-[500px] h-[500px] bg-[#E2F0D5]/50 rounded-full blur-3xl pointer-events-none transform -translate-x-1/3"></div>
+    <div class="absolute top-0 right-0 -z-10 w-[600px] h-[600px] bg-amber-100/50 rounded-full blur-3xl pointer-events-none transform translate-x-1/3 -translate-y-1/4"></div>
+    <div class="absolute top-1/2 left-0 -z-10 w-[500px] h-[500px] bg-orange-100/40 rounded-full blur-3xl pointer-events-none transform -translate-x-1/3"></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
@@ -18,8 +18,8 @@
         <div class="lg:col-span-7 space-y-6 text-left reveal-on-scroll">
           
           <!-- Badge Pill Interaktif -->
-          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-900 text-xs font-bold tracking-wide shadow-2xs hover:bg-emerald-100/70 transition-colors">
-            <span class="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-amber-50/90 border border-amber-300/80 text-amber-950 text-xs font-bold tracking-wide shadow-2xs hover:bg-amber-100 transition-colors">
+            <span class="flex h-2 w-2 rounded-full bg-amber-500 animate-pulse"></span>
             <span>Pasar Tani Terverifikasi &bull; Kelompok Tani Binaan</span>
           </div>
 
@@ -81,34 +81,34 @@
           
           <div class="relative bg-white rounded-3xl p-6 sm:p-7 shadow-2xl shadow-slate-200/90 border border-slate-200/80 space-y-5">
             
-            <!-- Banner Visual Highlight (Earthy Gradient dengan Badges Dinamis) -->
-            <div class="relative h-60 rounded-2xl overflow-hidden p-5 flex flex-col justify-between shadow-inner border border-pawon-900/30"
+            <!-- Banner Visual Highlight (Deep Forest Green Gradient khas PawonTani) -->
+            <div class="relative h-60 rounded-2xl overflow-hidden p-5 flex flex-col justify-between shadow-inner border border-emerald-800/80"
                  style="background: linear-gradient(135deg, #183C23 0%, #285E36 55%, #12301A 100%); color: #ffffff;">
               
               <!-- Subtle Background Lightings -->
-              <div class="absolute -right-10 -bottom-10 w-44 h-44 rounded-full blur-2xl pointer-events-none" style="background: rgba(114, 190, 74, 0.35);"></div>
-              <div class="absolute -left-8 -top-8 w-36 h-36 rounded-full blur-xl pointer-events-none" style="background: rgba(245, 158, 11, 0.2);"></div>
+              <div class="absolute -right-10 -bottom-10 w-44 h-44 rounded-full blur-2xl pointer-events-none" style="background: rgba(245, 158, 11, 0.25);"></div>
+              <div class="absolute -left-8 -top-8 w-36 h-36 rounded-full blur-xl pointer-events-none" style="background: rgba(234, 88, 12, 0.2);"></div>
 
               <!-- Top Bar Info -->
               <div class="relative z-10 flex items-center justify-between">
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold shadow-sm"
-                      style="background: rgba(255, 255, 255, 0.18); border: 1px solid rgba(255, 255, 255, 0.25); backdrop-filter: blur(8px);">
-                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                      style="background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.2); backdrop-filter: blur(8px);">
+                  <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
                   Panen Terverifikasi
                 </span>
-                <span class="text-xs font-bold text-emerald-200">Langsung Petani</span>
+                <span class="text-xs font-bold text-amber-300">Langsung Petani</span>
               </div>
 
               <!-- Bottom Content -->
               <div class="relative z-10 mt-auto space-y-1">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">
                   Hasil Tani Segar Lokal
                 </span>
                 <h3 class="text-xl font-extrabold leading-tight text-white drop-shadow-sm">
                   Kualitas Terjamin &bull; Stok Nyata di Lahan
                 </h3>
-                <p class="text-xs text-emerald-100 flex items-center gap-1.5 pt-0.5">
-                  <svg class="w-3.5 h-3.5 text-emerald-300 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                <p class="text-xs text-slate-300 flex items-center gap-1.5 pt-0.5">
+                  <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
                   Dicatat dan ditimbang langsung oleh anggota kelompok tani
                 </p>
               </div>
@@ -176,7 +176,7 @@
         </a>
         @foreach(['Sayur & Hortikultura', 'Pangan Lokal', 'Buah-buahan', 'Perkebunan & Rempah'] as $kat)
           <a href="{{ route('marketplace.katalog', ['kategori' => $kat]) }}" 
-             class="px-4 py-2 text-xs font-semibold rounded-xl bg-slate-50 text-slate-700 border border-slate-200/90 hover:bg-pawon-50 hover:text-pawon-800 hover:border-pawon-300 transition-colors">
+             class="px-4 py-2 text-xs font-semibold rounded-xl bg-slate-50 text-slate-700 border border-slate-200/90 hover:bg-amber-50 hover:text-amber-900 hover:border-amber-300 transition-colors">
             {{ $kat }}
           </a>
         @endforeach
@@ -186,13 +186,13 @@
       <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3 sm:gap-4">
         @foreach($komoditasList->take(6) as $kmdt)
           <a href="{{ route('marketplace.katalog', ['komoditas' => $kmdt->id_komoditas]) }}" 
-             class="group bg-slate-50 hover:bg-white border border-slate-200/80 hover:border-pawon-500 rounded-2xl p-4 text-center transition-all duration-200 hover:shadow-md flex flex-col items-center justify-center">
+             class="group bg-slate-50 hover:bg-white border border-slate-200/80 hover:border-amber-500 rounded-2xl p-4 text-center transition-all duration-200 hover:shadow-md flex flex-col items-center justify-center">
             
-            <div class="w-12 h-12 rounded-xl bg-white border border-slate-200 text-pawon-800 flex items-center justify-center font-bold text-sm mb-2 group-hover:bg-pawon-700 group-hover:text-white group-hover:border-pawon-700 transition-all shadow-2xs">
+            <div class="w-12 h-12 rounded-xl bg-white border border-slate-200 text-slate-800 flex items-center justify-center font-bold text-sm mb-2 group-hover:bg-slate-900 group-hover:text-white group-hover:border-slate-900 transition-all shadow-2xs">
               {{ strtoupper(substr($kmdt->nama_komoditas, 0, 2)) }}
             </div>
 
-            <h3 class="text-xs font-bold text-slate-900 group-hover:text-pawon-700 transition-colors line-clamp-1">
+            <h3 class="text-xs font-bold text-slate-900 group-hover:text-amber-700 transition-colors line-clamp-1">
               {{ $kmdt->nama_komoditas }}
             </h3>
             <span class="text-[10px] text-slate-400 font-medium mt-0.5 line-clamp-1">
@@ -202,12 +202,12 @@
         @endforeach
 
         <a href="{{ route('marketplace.katalog') }}" 
-           class="group bg-pawon-50/70 hover:bg-pawon-100 border border-dashed border-pawon-300 rounded-2xl p-4 text-center transition-all flex flex-col items-center justify-center">
-          <div class="w-12 h-12 rounded-xl bg-pawon-200 text-pawon-800 flex items-center justify-center mb-2 group-hover:scale-105 transition-transform">
+           class="group bg-amber-50/70 hover:bg-amber-100/80 border border-dashed border-amber-300 rounded-2xl p-4 text-center transition-all flex flex-col items-center justify-center">
+          <div class="w-12 h-12 rounded-xl bg-amber-200/80 text-amber-900 flex items-center justify-center mb-2 group-hover:scale-105 transition-transform">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
           </div>
-          <span class="text-xs font-bold text-pawon-800">Lihat Semua</span>
-          <span class="text-[10px] text-pawon-600 font-medium">Di Katalog</span>
+          <span class="text-xs font-bold text-amber-900">Lihat Semua</span>
+          <span class="text-[10px] text-amber-700 font-medium">Di Katalog</span>
         </a>
       </div>
 
@@ -216,7 +216,7 @@
   @endif
 
   <!-- ==================== 3. ETALASE PRODUK PILIHAN ==================== -->
-  <section class="py-14 md:py-20 bg-[#F8FAFC] reveal-on-scroll">
+  <section class="py-14 md:py-20 bg-[#FAF9F5] reveal-on-scroll">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
@@ -293,7 +293,7 @@
                   </a>
 
                   <!-- Price -->
-                  <div class="mt-2 text-sm sm:text-base font-extrabold text-pawon-800">
+                  <div class="mt-2 text-sm sm:text-base font-black text-orange-600">
                     {{ $prd->harga_formatted }}
                     <span class="text-[11px] font-normal text-slate-400">/ {{ $prd->satuan }}</span>
                   </div>

@@ -7,7 +7,7 @@
 
   <!-- ==================== FLASH ALERT NOTIFICATION ==================== -->
   @if(session('success'))
-    <div id="flash-banner" class="flex items-center justify-between p-4 rounded-2xl bg-[#EBF6E0] border border-[#C5DFB0] text-[#1A2D10] text-xs sm:text-sm shadow-xs transition-all">
+    <div id="flash-banner" class="flex items-center justify-between p-4 rounded-2xl bg-[#EBF6E0] border border-stone-300 text-[#1A2D10] text-xs sm:text-sm shadow-xs transition-all">
       <div class="flex items-center gap-3">
         <div class="w-8 h-8 rounded-xl bg-[#4D9830] text-white flex items-center justify-center shrink-0">
           <i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>
@@ -46,7 +46,7 @@
       <h1 class="text-2xl sm:text-[28px] font-extrabold text-[#1A2D10] tracking-tight">
         Permintaan Anggota
       </h1>
-      <p class="text-xs sm:text-sm text-[#9AB880] mt-1 font-medium">
+      <p class="text-xs sm:text-sm text-stone-500 mt-1 font-medium">
         Tinjau dan proses permohonan anggota untuk bergabung ke kelompok tani baru.
       </p>
     </div>
@@ -57,36 +57,36 @@
   <!-- ==================== 2. SUMMARY METRICS CARDS ==================== -->
   <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
     <!-- Card 1: Menunggu -->
-    <div class="p-5 rounded-[18px] bg-white border border-[#E4F0D6] shadow-2xs hover:shadow-xs transition-shadow flex items-center gap-4">
+    <div class="p-5 rounded-[18px] bg-white border border-stone-200 shadow-2xs hover:shadow-xs transition-shadow flex items-center gap-4">
       <div class="w-12 h-12 rounded-2xl bg-amber-50 text-[#F4A020] flex items-center justify-center shrink-0">
         <i data-lucide="clock" class="w-6 h-6"></i>
       </div>
       <div>
-        <span class="text-xs font-semibold text-[#9AB880] uppercase tracking-wider block">Menunggu Tinjauan</span>
+        <span class="text-xs font-semibold text-stone-500 uppercase tracking-wider block">Menunggu Tinjauan</span>
         <span class="text-2xl font-extrabold text-[#1A2D10] tracking-tight">{{ number_format($stats['menunggu']) }}</span>
         <span class="text-[11px] text-[#4A6030] block mt-0.5 font-medium">Perlu Persetujuan Admin</span>
       </div>
     </div>
 
     <!-- Card 2: Disetujui -->
-    <div class="p-5 rounded-[18px] bg-white border border-[#E4F0D6] shadow-2xs hover:shadow-xs transition-shadow flex items-center gap-4">
+    <div class="p-5 rounded-[18px] bg-white border border-stone-200 shadow-2xs hover:shadow-xs transition-shadow flex items-center gap-4">
       <div class="w-12 h-12 rounded-2xl bg-[#EBF6E0] text-[#4D9830] flex items-center justify-center shrink-0">
         <i data-lucide="check-circle-2" class="w-6 h-6"></i>
       </div>
       <div>
-        <span class="text-xs font-semibold text-[#9AB880] uppercase tracking-wider block">Disetujui</span>
+        <span class="text-xs font-semibold text-stone-500 uppercase tracking-wider block">Disetujui</span>
         <span class="text-2xl font-extrabold text-[#1A2D10] tracking-tight">{{ number_format($stats['disetujui']) }}</span>
         <span class="text-[11px] text-[#4A6030] block mt-0.5 font-medium">Masuk Kelompok Tujuan</span>
       </div>
     </div>
 
     <!-- Card 3: Ditolak -->
-    <div class="p-5 rounded-[18px] bg-white border border-[#E4F0D6] shadow-2xs hover:shadow-xs transition-shadow flex items-center gap-4">
+    <div class="p-5 rounded-[18px] bg-white border border-stone-200 shadow-2xs hover:shadow-xs transition-shadow flex items-center gap-4">
       <div class="w-12 h-12 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center shrink-0">
         <i data-lucide="x-circle" class="w-6 h-6"></i>
       </div>
       <div>
-        <span class="text-xs font-semibold text-[#9AB880] uppercase tracking-wider block">Ditolak / Batal</span>
+        <span class="text-xs font-semibold text-stone-500 uppercase tracking-wider block">Ditolak / Batal</span>
         <span class="text-2xl font-extrabold text-[#1A2D10] tracking-tight">{{ number_format($stats['ditolak']) }}</span>
         <span class="text-[11px] text-[#4A6030] block mt-0.5 font-medium">Permohonan Tidak Diterima</span>
       </div>
@@ -94,13 +94,13 @@
   </div>
 
   <!-- ==================== 3. FILTER & SEARCH TOOLBAR ==================== -->
-  <div class="p-4 sm:p-5 rounded-[20px] bg-white border border-[#E4F0D6] shadow-2xs">
+  <div class="p-4 sm:p-5 rounded-[20px] bg-white border border-stone-200 shadow-2xs">
     <form method="GET" class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
       
       <!-- Filter Status Dropdown (Col 11) -->
       <div class="md:col-span-11">
         <select name="status" onchange="this.form.submit()"
-          class="w-full h-11 px-3.5 rounded-xl border border-[#C5DFB0] bg-[#F5F8F1]/40 text-xs sm:text-sm text-slate-700 font-medium focus:outline-none focus:bg-white focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all cursor-pointer">
+          class="w-full h-11 px-3.5 rounded-xl border border-stone-300 bg-stone-50/40 text-xs sm:text-sm text-slate-700 font-medium focus:outline-none focus:bg-white focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all cursor-pointer">
           <option value="">Status: Menunggu Tinjauan (Default)</option>
           @foreach(['Menunggu' => 'Menunggu Tinjauan', 'Disetujui' => 'Disetujui', 'Ditolak' => 'Ditolak', 'Dibatalkan' => 'Dibatalkan'] as $val => $lbl)
             <option value="{{ $val }}" @selected(request('status') === $val)>{{ $lbl }}</option>
@@ -112,7 +112,7 @@
       <div class="md:col-span-1 flex items-center justify-end">
         @if(request('status'))
           <a href="{{ route('admin.permintaan-keanggotaan') }}"
-            class="w-full h-11 rounded-xl border border-[#C5DFB0] bg-white hover:bg-[#F5F8F1] text-[#4A6030] flex items-center justify-center transition-colors cursor-pointer"
+            class="w-full h-11 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-[#4A6030] flex items-center justify-center transition-colors cursor-pointer"
             title="Reset ke Menunggu">
             <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
           </a>
@@ -129,11 +129,11 @@
   </div>
 
   <!-- ==================== 4. DATA LIST / TABLE ==================== -->
-  <div class="bg-white rounded-[20px] border border-[#E4F0D6] shadow-2xs overflow-hidden">
+  <div class="bg-white rounded-[20px] border border-stone-200 shadow-2xs overflow-hidden">
     
     <div class="divide-y divide-[#E4F0D6]/60 text-slate-700">
       @forelse($requests as $item)
-        <div class="p-5 hover:bg-[#F5F8F1]/50 transition-colors">
+        <div class="p-5 hover:bg-stone-50/50 transition-colors">
           <div class="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-5 items-start">
             
             <!-- Detail Informasi Pemohon -->
@@ -159,7 +159,7 @@
                       Menunggu
                     </span>
                   @elseif($item->status === 'Disetujui')
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#EBF6E0] text-[#4D9830] border border-[#C5DFB0]">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#EBF6E0] text-[#4D9830] border border-stone-300">
                       <span class="w-1.5 h-1.5 rounded-full bg-[#4D9830]"></span>
                       Disetujui
                     </span>
@@ -185,7 +185,7 @@
               </div>
 
               <!-- Alasan -->
-              <div class="p-3.5 rounded-xl border border-[#E4F0D6] bg-[#F5F8F1]/40 text-xs text-slate-700 leading-relaxed">
+              <div class="p-3.5 rounded-xl border border-stone-200 bg-stone-50/40 text-xs text-slate-700 leading-relaxed">
                 <span class="font-bold text-[#1A2D10] block mb-1 text-[11px] uppercase tracking-wider">Alasan Pengajuan:</span>
                 {{ $item->alasan ?: 'Petani tidak menyertakan pesan atau alasan khusus.' }}
               </div>
@@ -205,7 +205,7 @@
               </div>
 
               @if($item->catatan_admin)
-                <div class="p-3 rounded-xl border border-[#C5DFB0] bg-[#EBF6E0] text-xs text-[#1A2D10]">
+                <div class="p-3 rounded-xl border border-stone-300 bg-[#EBF6E0] text-xs text-[#1A2D10]">
                   <strong class="text-[#4D9830] font-bold">Catatan Admin:</strong> {{ $item->catatan_admin }}
                 </div>
               @endif
@@ -213,7 +213,7 @@
 
             <!-- Form Aksi Persetujuan / Penolakan -->
             @if($item->status === 'Menunggu')
-              <div class="p-4 rounded-[18px] border border-[#E4F0D6] bg-[#F5F8F1]/40 space-y-3.5">
+              <div class="p-4 rounded-[18px] border border-stone-200 bg-stone-50/40 space-y-3.5">
                 <span class="text-xs font-bold text-[#1A2D10] uppercase tracking-wider block flex items-center gap-1.5">
                   <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-[#4D9830]"></i>
                   Tindakan Otorisasi
@@ -223,7 +223,7 @@
                 <form method="POST" action="{{ route('admin.permintaan-keanggotaan.approve', $item->id) }}" class="space-y-2">
                   @csrf
                   <input name="catatan_admin" maxlength="500" placeholder="Catatan persetujuan (opsional)"
-                    class="h-10 w-full rounded-xl border border-[#C5DFB0] bg-white px-3 text-xs outline-none focus:border-[#4D9830] focus:ring-1 focus:ring-[#4D9830]">
+                    class="h-10 w-full rounded-xl border border-stone-300 bg-white px-3 text-xs outline-none focus:border-[#4D9830] focus:ring-1 focus:ring-[#4D9830]">
                   <button type="submit"
                     class="w-full h-10 rounded-xl bg-[#4D9830] hover:bg-[#3D8024] text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm shadow-[#4D9830]/20 transition-all cursor-pointer">
                     <i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>
@@ -231,7 +231,7 @@
                   </button>
                 </form>
 
-                <div class="border-t border-[#E4F0D6] pt-3">
+                <div class="border-t border-stone-200 pt-3">
                   <!-- Form Tolak -->
                   <form method="POST" action="{{ route('admin.permintaan-keanggotaan.reject', $item->id) }}" class="space-y-2">
                     @csrf
@@ -252,8 +252,8 @@
       @empty
         <div class="py-12 text-center text-slate-400">
           <div class="flex flex-col items-center justify-center">
-            <div class="w-12 h-12 rounded-2xl bg-[#F5F8F1] flex items-center justify-center mb-3">
-              <i data-lucide="inbox" class="w-6 h-6 text-[#9AB880]"></i>
+            <div class="w-12 h-12 rounded-2xl bg-stone-50 flex items-center justify-center mb-3">
+              <i data-lucide="inbox" class="w-6 h-6 text-stone-500"></i>
             </div>
             <span class="font-bold text-slate-700 text-sm">Tidak ada permintaan anggota</span>
             <span class="text-xs text-slate-400 mt-1">Belum ada pengajuan dengan kriteria filter saat ini</span>
@@ -263,7 +263,7 @@
     </div>
 
     <!-- Pagination Footer -->
-    <div class="p-4 sm:p-5 border-t border-[#E4F0D6]/60 bg-white">
+    <div class="p-4 sm:p-5 border-t border-stone-200/60 bg-white">
       {{ $requests->links() }}
     </div>
   </div>

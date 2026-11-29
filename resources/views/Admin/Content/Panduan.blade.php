@@ -27,7 +27,7 @@
 
 <div class="space-y-5">
   @if(session('success'))
-    <div class="flex items-center gap-3 rounded-xl border border-[#C5DFB0] bg-[#EBF6E0] px-4 py-3 text-sm font-semibold text-[#3D8024]">
+    <div class="flex items-center gap-3 rounded-xl border border-stone-300 bg-[#EBF6E0] px-4 py-3 text-sm font-semibold text-[#3D8024]">
       <i data-lucide="circle-check" class="h-5 w-5 shrink-0"></i>
       <span>{{ session('success') }}</span>
     </div>
@@ -42,7 +42,7 @@
       </div>
       <div>
         <h1 class="text-xl font-extrabold tracking-tight text-[#1A2D10] sm:text-2xl">Manajemen Panduan</h1>
-        <p class="mt-1 text-xs font-medium text-[#9AB880]">Kelola tips praktis, panduan cepat, dan trik budidaya pertanian.</p>
+        <p class="mt-1 text-xs font-medium text-stone-500">Kelola tips praktis, panduan cepat, dan trik budidaya pertanian.</p>
       </div>
     </div>
 
@@ -68,31 +68,31 @@
     </div>
   </div>
 
-  <div class="overflow-hidden rounded-2xl border border-[#C5DFB0] bg-white shadow-2xs">
+  <div class="overflow-hidden rounded-2xl border border-stone-300 bg-white shadow-2xs">
     <!-- Filter Toolbar -->
-    <form method="GET" action="{{ route('admin.edukasi.panduan') }}" class="flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between border-b border-[#F0F7E8]">
+    <form method="GET" action="{{ route('admin.edukasi.panduan') }}" class="flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between border-b border-stone-100">
       <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
         <div class="relative">
-          <i data-lucide="search" class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9AB880]"></i>
+          <i data-lucide="search" class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-500"></i>
           <input type="search" name="search" value="{{ $search }}" placeholder="Cari judul panduan..."
-            class="h-9 w-full rounded-lg border border-[#C5DFB0] bg-white pl-9 pr-3 text-xs text-slate-700 outline-none transition focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 sm:w-56">
+            class="h-9 w-full rounded-lg border border-stone-300 bg-white pl-9 pr-3 text-xs text-slate-700 outline-none transition focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 sm:w-56">
         </div>
 
-        <select name="kategori" onchange="this.form.submit()" class="h-9 rounded-lg border border-[#C5DFB0] bg-white px-3 text-xs text-slate-700 outline-none focus:border-[#4D9830] transition cursor-pointer">
+        <select name="kategori" onchange="this.form.submit()" class="h-9 rounded-lg border border-stone-300 bg-white px-3 text-xs text-slate-700 outline-none focus:border-[#4D9830] transition cursor-pointer">
           <option value="">Semua Kategori</option>
           @foreach($categories as $category)
             <option value="{{ $category }}" @selected($kategori === $category)>{{ $category }}</option>
           @endforeach
         </select>
 
-        <select name="status" onchange="this.form.submit()" class="h-9 rounded-lg border border-[#C5DFB0] bg-white px-3 text-xs text-slate-700 outline-none focus:border-[#4D9830] transition cursor-pointer">
+        <select name="status" onchange="this.form.submit()" class="h-9 rounded-lg border border-stone-300 bg-white px-3 text-xs text-slate-700 outline-none focus:border-[#4D9830] transition cursor-pointer">
           <option value="">Semua Status</option>
           <option value="Publik" @selected($status === 'Publik')>Publik</option>
           <option value="Draft" @selected($status === 'Draft')>Draft</option>
         </select>
       </div>
 
-      <span class="text-xs text-[#9AB880]">
+      <span class="text-xs text-stone-500">
         <strong class="font-bold text-[#1A2D10]">{{ $panduan->total() }}</strong> panduan
       </span>
     </form>
@@ -100,7 +100,7 @@
     <div class="overflow-x-auto">
       <table class="w-full min-w-[860px] border-collapse text-left text-xs" id="panduan-table">
         <thead>
-          <tr class="bg-[#EBF6E0] text-[10px] font-bold uppercase tracking-wider text-[#4A6030]">
+          <tr class="bg-[#FAF9F5] border-b border-stone-200 text-[10px] font-bold uppercase tracking-wider text-stone-600">
             <th class="w-12 px-3 py-3 text-center">No</th>
             <th class="px-3 py-3">Judul & Inti Panduan</th>
             <th class="w-36 px-3 py-3">Kategori</th>
@@ -113,7 +113,7 @@
         </thead>
         <tbody class="divide-y divide-[#E4F0D6]/70 text-[#4A6030]">
           @forelse($panduan as $index => $item)
-            <tr class="transition-colors hover:bg-[#F5F8F1]/60 panduan-row"
+            <tr class="transition-colors hover:bg-stone-50/60 panduan-row"
                 data-id="{{ $item->id_panduan }}"
                 data-title="{{ strtolower($item->judul) }}"
                 data-category="{{ $item->kategori }}"
@@ -125,7 +125,7 @@
                 data-raw-image="{{ $item->gambar }}"
                 data-image-url="{{ $item->gambar ? asset($item->gambar) : '' }}"
                 data-raw-date="{{ $item->tanggal?->format('Y-m-d') }}">
-              <td class="px-3 py-3.5 text-center text-[#9AB880] font-medium">{{ $panduan->firstItem() + $index }}</td>
+              <td class="px-3 py-3.5 text-center text-stone-500 font-medium">{{ $panduan->firstItem() + $index }}</td>
               <td class="px-3 py-3.5">
                 <div class="max-w-[340px]">
                   <p class="font-bold text-[#1A2D10] line-clamp-1 hover:text-[#4D9830] transition-colors cursor-pointer"
@@ -140,7 +140,7 @@
                 </div>
               </td>
               <td class="px-3 py-3.5">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-[#EBF6E0] text-[#4D9830] border border-[#C5DFB0]">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-[#EBF6E0] text-[#4D9830] border border-stone-300">
                   <i data-lucide="book-open" class="h-3 w-3 shrink-0"></i>
                   <span>{{ $item->kategori }}</span>
                 </span>
@@ -156,13 +156,13 @@
               <td class="px-3 py-3.5">
                 <div class="flex items-center gap-2">
                   @if($item->gambar)
-                    <img src="{{ asset($item->gambar) }}" alt="{{ $item->judul }}" class="h-8 w-8 shrink-0 rounded-md object-cover border border-[#C5DFB0]">
+                    <img src="{{ asset($item->gambar) }}" alt="{{ $item->judul }}" class="h-8 w-8 shrink-0 rounded-md object-cover border border-stone-300">
                   @else
                     <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#FFF4D6] text-[#D97706] border border-[#F6E0B0]">
                       <i data-lucide="image" class="h-4 w-4"></i>
                     </span>
                   @endif
-                  <span class="max-w-16 truncate text-[10px] font-mono text-[#9AB880]" title="{{ basename($item->gambar ?? '') }}">
+                  <span class="max-w-16 truncate text-[10px] font-mono text-stone-500" title="{{ basename($item->gambar ?? '') }}">
                     {{ $item->gambar ? basename($item->gambar) : '-' }}
                   </span>
                 </div>
@@ -174,7 +174,7 @@
                     <span>{{ $item->tanggal->format('d M Y') }}</span>
                   </span>
                 @else
-                  <span class="font-mono text-[11px] text-[#9AB880]">-</span>
+                  <span class="font-mono text-[11px] text-stone-500">-</span>
                 @endif
               </td>
               <td class="px-3 py-3.5 text-center">
@@ -207,12 +207,12 @@
             </tr>
           @empty
             <tr id="panduan-empty-row">
-              <td colspan="8" class="px-4 py-12 text-center text-xs text-[#9AB880]">
-                <div class="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-[#F5F8F1] text-[#9AB880]">
+              <td colspan="8" class="px-4 py-12 text-center text-xs text-stone-500">
+                <div class="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-stone-50 text-stone-500">
                   <i data-lucide="book-open" class="h-6 w-6"></i>
                 </div>
                 <p class="font-semibold text-slate-600">Belum ada panduan pertanian yang tersimpan di database.</p>
-                <p class="mt-1 text-[11px] text-[#9AB880]">Klik tombol "+ Tambah Panduan" untuk membuat panduan pertama.</p>
+                <p class="mt-1 text-[11px] text-stone-500">Klik tombol "+ Tambah Panduan" untuk membuat panduan pertama.</p>
               </td>
             </tr>
           @endforelse
@@ -221,7 +221,7 @@
     </div>
 
     @if($panduan->hasPages())
-      <div class="border-t border-[#F0F7E8] px-4 py-4">
+      <div class="border-t border-stone-100 px-4 py-4">
         {{ $panduan->links() }}
       </div>
     @endif
@@ -230,15 +230,15 @@
 
 <!-- MODAL DETAIL PANDUAN -->
 <div id="modal-detail-panduan" class="fixed inset-0 z-[85] hidden flex items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4 transition-opacity" aria-hidden="true">
-  <div class="w-full max-w-xl rounded-2xl bg-white shadow-2xl border border-[#E4F0D6] overflow-hidden flex flex-col max-h-[90vh]">
-    <div class="flex items-center justify-between border-b border-[#E4F0D6] bg-[#EBF6E0] px-6 py-4">
+  <div class="w-full max-w-xl rounded-2xl bg-white shadow-2xl border border-stone-200 overflow-hidden flex flex-col max-h-[90vh]">
+    <div class="flex items-center justify-between border-b border-stone-200 bg-[#EBF6E0] px-6 py-4">
       <div class="flex items-center gap-3">
         <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#EBF6E0] text-[#4D9830]">
           <i data-lucide="lightbulb" class="h-4 w-4"></i>
         </div>
         <div>
           <h3 class="text-base font-bold text-[#1A2D10]">Rincian Panduan</h3>
-          <p class="text-xs text-[#9AB880]">Informasi lengkap panduan pertanian</p>
+          <p class="text-xs text-stone-500">Informasi lengkap panduan pertanian</p>
         </div>
       </div>
       <button type="button" onclick="closeDetailPanduanModal()" class="rounded-lg p-1 text-slate-400 transition-colors hover:bg-white hover:text-slate-700" aria-label="Tutup">
@@ -250,27 +250,27 @@
       <div class="flex flex-wrap items-center gap-2">
         <span id="detail-panduan-kategori" class="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-bold bg-[#EBF6E0] text-[#4D9830]"></span>
         <span id="detail-panduan-status" class="rounded-full px-2.5 py-1 text-[10px] font-bold"></span>
-        <span class="inline-flex items-center gap-1.5 rounded-full bg-[#F5F8F1] border border-[#E4F0D6] px-2.5 py-1 text-[10px] text-[#4A6030]">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-stone-50 border border-stone-200 px-2.5 py-1 text-[10px] text-[#4A6030]">
           <i data-lucide="calendar" class="h-3 w-3 text-[#4D9830]"></i>
           <span class="font-medium text-[#6B7F5B]">Tanggal:</span>
           <span id="detail-panduan-tanggal" class="font-mono font-semibold text-[#1A2D10]">-</span>
         </span>
       </div>
       <h3 id="detail-panduan-judul" class="text-base sm:text-lg font-extrabold text-[#1A2D10] leading-snug"></h3>
-      <div class="flex flex-wrap gap-4 p-3 rounded-xl bg-[#F5F8F1] border border-[#E4F0D6] text-[11px]">
-        <div><span class="text-[#9AB880] block text-[10px]">Komoditas Sasaran:</span><strong id="detail-panduan-komoditas" class="text-[#1A2D10] font-semibold"></strong></div>
-        <div><span class="text-[#9AB880] block text-[10px]">Slug:</span><strong id="detail-panduan-slug" class="font-mono text-[#4A6030]"></strong></div>
-        <div><span class="text-[#9AB880] block text-[10px]">Pembuat:</span><strong id="detail-panduan-author" class="text-[#1A2D10] font-semibold"></strong></div>
+      <div class="flex flex-wrap gap-4 p-3 rounded-xl bg-stone-50 border border-stone-200 text-[11px]">
+        <div><span class="text-stone-500 block text-[10px]">Komoditas Sasaran:</span><strong id="detail-panduan-komoditas" class="text-[#1A2D10] font-semibold"></strong></div>
+        <div><span class="text-stone-500 block text-[10px]">Slug:</span><strong id="detail-panduan-slug" class="font-mono text-[#4A6030]"></strong></div>
+        <div><span class="text-stone-500 block text-[10px]">Pembuat:</span><strong id="detail-panduan-author" class="text-[#1A2D10] font-semibold"></strong></div>
       </div>
       <div class="p-3.5 rounded-xl bg-[#FFF9E6] border border-[#FFE7A3]">
         <div class="flex items-center gap-1.5 font-bold text-[#8A5A0A] text-xs mb-1"><i data-lucide="sparkles" class="h-3.5 w-3.5 text-[#D97706]"></i><span>Inti Panduan Praktis:</span></div>
         <p id="detail-panduan-ringkasan" class="text-[#4A6030] text-xs leading-relaxed"></p>
       </div>
-      <div><h4 class="font-bold text-[#1A2D10] text-xs mb-2 flex items-center gap-1.5"><i data-lucide="list-checks" class="h-4 w-4 text-[#4D9830]"></i><span>Langkah-langkah & Panduan Aksi:</span></h4><div id="detail-panduan-isi" class="whitespace-pre-line rounded-xl border border-[#E4F0D6] bg-white p-3.5 text-xs text-[#4A6030] leading-relaxed"></div></div>
+      <div><h4 class="font-bold text-[#1A2D10] text-xs mb-2 flex items-center gap-1.5"><i data-lucide="list-checks" class="h-4 w-4 text-[#4D9830]"></i><span>Langkah-langkah & Panduan Aksi:</span></h4><div id="detail-panduan-isi" class="whitespace-pre-line rounded-xl border border-stone-200 bg-white p-3.5 text-xs text-[#4A6030] leading-relaxed"></div></div>
     </div>
 
-    <div class="flex items-center justify-end gap-2.5 border-t border-[#F0F7E8] bg-[#F5F8F1] px-5 py-3">
-      <button type="button" onclick="closeDetailPanduanModal()" class="rounded-lg border border-[#C5DFB0] bg-white px-4 py-2.5 text-xs font-bold text-[#4A6030] hover:bg-[#F5F8F1] transition cursor-pointer">Tutup</button>
+    <div class="flex items-center justify-end gap-2.5 border-t border-stone-100 bg-stone-50 px-5 py-3">
+      <button type="button" onclick="closeDetailPanduanModal()" class="rounded-lg border border-stone-300 bg-white px-4 py-2.5 text-xs font-bold text-[#4A6030] hover:bg-stone-50 transition cursor-pointer">Tutup</button>
       <button type="button" id="detail-panduan-btn-edit" class="inline-flex items-center gap-1.5 rounded-xl bg-[#4D9830] px-4 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#3D8024] transition cursor-pointer"><i data-lucide="edit-3" class="h-4 w-4"></i><span>Edit Panduan Ini</span></button>
     </div>
   </div>
@@ -278,16 +278,16 @@
 
 <!-- Modal Form Tambah / Edit Panduan -->
 <div id="modal-panduan-form" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4 transition-opacity" aria-hidden="true">
-  <div class="w-full max-w-xl rounded-2xl bg-white shadow-2xl border border-[#E4F0D6] overflow-hidden flex flex-col max-h-[90vh]">
+  <div class="w-full max-w-xl rounded-2xl bg-white shadow-2xl border border-stone-200 overflow-hidden flex flex-col max-h-[90vh]">
     <!-- Header -->
-    <div class="flex items-center justify-between border-b border-[#F0F7E8] px-5 py-4 bg-[#F5F8F1]">
+    <div class="flex items-center justify-between border-b border-stone-100 px-5 py-4 bg-stone-50">
       <div class="flex items-center gap-2.5">
         <div id="panduan-modal-icon-box" class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EBF6E0] text-[#4D9830]">
           <i id="panduan-modal-icon" data-lucide="book-open" class="h-4 w-4"></i>
         </div>
         <div>
           <h3 id="modal-panduan-form-title" class="text-sm font-bold text-[#1A2D10]">Tambah Panduan Baru</h3>
-          <p id="modal-panduan-form-subtitle" class="text-[11px] text-[#9AB880]">Simpan data panduan ke database</p>
+          <p id="modal-panduan-form-subtitle" class="text-[11px] text-stone-500">Simpan data panduan ke database</p>
         </div>
       </div>
       <button type="button" data-panduan-modal-close class="rounded-lg p-1 text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer">
@@ -318,14 +318,14 @@
       <div>
         <label class="block font-semibold text-[#1A2D10] mb-1">Judul Panduan <span class="text-red-500">*</span></label>
         <input id="panduan-modal-judul" name="judul" type="text" required minlength="5" maxlength="255" placeholder="Contoh: Panduan Budidaya Jagung Hibrida"
-          class="w-full h-9 rounded-lg border border-[#C5DFB0] px-3 text-xs text-slate-800 outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20">
+          class="w-full h-9 rounded-lg border border-stone-300 px-3 text-xs text-slate-800 outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20">
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
           <label class="block font-semibold text-[#1A2D10] mb-1">Kategori Panduan <span class="text-red-500">*</span></label>
           <select id="panduan-modal-kategori" name="kategori" required
-            class="w-full h-9 rounded-lg border border-[#C5DFB0] px-3 text-xs text-slate-800 outline-none focus:border-[#4D9830]">
+            class="w-full h-9 rounded-lg border border-stone-300 px-3 text-xs text-slate-800 outline-none focus:border-[#4D9830]">
             @foreach($categories as $category)
               <option value="{{ $category }}">{{ $category }}</option>
             @endforeach
@@ -340,7 +340,7 @@
             </button>
           </div>
           <select id="panduan-modal-komoditas" name="komoditas_id"
-            class="w-full h-9 rounded-lg border border-[#C5DFB0] px-3 text-xs text-slate-800 outline-none focus:border-[#4D9830]">
+            class="w-full h-9 rounded-lg border border-stone-300 px-3 text-xs text-slate-800 outline-none focus:border-[#4D9830]">
             <option value="">Semua Komoditas (Umum)</option>
             @php
               $categoryIcons = [
@@ -366,44 +366,44 @@
       <div>
         <div class="flex items-center justify-between gap-3 mb-1">
           <label class="block font-semibold text-[#1A2D10]">Ringkasan / Inti Panduan (1 Kalimat Actionable) <span class="text-red-500">*</span></label>
-          <span id="panduan-ringkasan-count" class="text-[10px] text-[#9AB880]">0/1000</span>
+          <span id="panduan-ringkasan-count" class="text-[10px] text-stone-500">0/1000</span>
         </div>
         <textarea id="panduan-modal-ringkasan" name="ringkasan" rows="2" required minlength="10" maxlength="1000" placeholder="Tuliskan rangkuman panduan yang langsung bisa dipraktikkan petani..."
-          class="w-full rounded-lg border border-[#C5DFB0] p-2.5 text-xs text-slate-800 outline-none focus:border-[#4D9830]"></textarea>
+          class="w-full rounded-lg border border-stone-300 p-2.5 text-xs text-slate-800 outline-none focus:border-[#4D9830]"></textarea>
       </div>
 
       <div>
         <div class="flex items-center justify-between gap-3 mb-1">
           <label class="block font-semibold text-[#1A2D10]">Langkah-langkah / Rincian Panduan <span class="text-red-500">*</span></label>
-          <span id="panduan-isi-count" class="text-[10px] text-[#9AB880]">0 karakter</span>
+          <span id="panduan-isi-count" class="text-[10px] text-stone-500">0 karakter</span>
         </div>
         <textarea id="panduan-modal-isi" name="isi" rows="4" required minlength="20" placeholder="1. Siapkan bahan...&#10;2. Ikuti langkah budidaya...&#10;3. Ulangi sesuai kebutuhan..."
-          class="w-full rounded-lg border border-[#C5DFB0] p-2.5 text-xs text-slate-800 outline-none focus:border-[#4D9830]"></textarea>
+          class="w-full rounded-lg border border-stone-300 p-2.5 text-xs text-slate-800 outline-none focus:border-[#4D9830]"></textarea>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
         <label class="block font-semibold text-[#1A2D10] mb-1">Upload File Gambar Ilustrasi</label>
         <input id="panduan-modal-gambar" name="gambar" type="file" accept=".jpg,.jpeg,.png,.webp,.svg,image/*"
-          class="w-full rounded-lg border border-[#C5DFB0] p-1.5 text-xs text-slate-700 file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-[#EBF6E0] file:text-[#4D9830] hover:file:bg-[#dff0cc] cursor-pointer">
-        <p class="mt-0.5 text-[10px] text-[#9AB880]">Format: JPG, JPEG, PNG, WEBP, SVG (Maks 2MB)</p>
+          class="w-full rounded-lg border border-stone-300 p-1.5 text-xs text-slate-700 file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-[#EBF6E0] file:text-[#4D9830] hover:file:bg-[#dff0cc] cursor-pointer">
+        <p class="mt-0.5 text-[10px] text-stone-500">Format: JPG, JPEG, PNG, WEBP, SVG (Maks 2MB)</p>
         <div id="panduan-modal-current-image" class="mt-2 hidden items-center gap-2">
-          <img id="panduan-modal-current-image-preview" src="" alt="Gambar panduan" class="h-12 w-16 rounded-lg object-cover border border-[#E4F0D6]">
+          <img id="panduan-modal-current-image-preview" src="" alt="Gambar panduan" class="h-12 w-16 rounded-lg object-cover border border-stone-200">
           <span class="text-[10px] text-[#6B7F5B]">Gambar saat ini. Upload baru untuk mengganti.</span>
         </div>
         </div>
         <div>
           <label class="block font-semibold text-[#1A2D10] mb-1">Status Publikasi <span class="text-red-500">*</span></label>
-          <select id="panduan-modal-status" name="status" required class="w-full h-9 rounded-lg border border-[#C5DFB0] px-3 text-xs text-slate-800 outline-none focus:border-[#4D9830]">
+          <select id="panduan-modal-status" name="status" required class="w-full h-9 rounded-lg border border-stone-300 px-3 text-xs text-slate-800 outline-none focus:border-[#4D9830]">
             <option value="Draft">Draft</option>
             <option value="Publik">Publik</option>
           </select>
         </div>
       </div>
 
-      <div class="flex items-center justify-end gap-2 pt-3 border-t border-[#F0F7E8]">
+      <div class="flex items-center justify-end gap-2 pt-3 border-t border-stone-100">
         <button type="button" data-panduan-modal-close
-          class="rounded-xl border border-[#C5DFB0] px-4 py-2 text-xs font-semibold text-[#4A6030] hover:bg-[#F5F8F1] transition cursor-pointer">
+          class="rounded-xl border border-stone-300 px-4 py-2 text-xs font-semibold text-[#4A6030] hover:bg-stone-50 transition cursor-pointer">
           Batal
         </button>
         <button type="submit" id="btn-submit-panduan-modal"
@@ -417,11 +417,11 @@
 </div>
 
 <div id="modal-tambah-komoditas-panduan" class="fixed inset-0 z-[60] hidden flex items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4 transition-opacity">
-  <div class="w-full max-w-md rounded-2xl bg-white shadow-2xl border border-[#C5DFB0] overflow-hidden">
-    <div class="flex items-center justify-between px-5 py-4 bg-[#F5F8F1] border-b border-[#C5DFB0]">
+  <div class="w-full max-w-md rounded-2xl bg-white shadow-2xl border border-stone-300 overflow-hidden">
+    <div class="flex items-center justify-between px-5 py-4 bg-stone-50 border-b border-stone-300">
       <div class="flex items-center gap-2.5">
         <div class="w-8 h-8 rounded-lg bg-[#EBF6E0] text-[#4D9830] flex items-center justify-center"><i data-lucide="sprout" class="w-4 h-4"></i></div>
-        <div><h3 class="font-bold text-sm text-[#1A2D10]">Tambah Tanaman Baru</h3><p class="text-[11px] text-[#9AB880]">Daftarkan komoditas tanaman budidaya baru</p></div>
+        <div><h3 class="font-bold text-sm text-[#1A2D10]">Tambah Tanaman Baru</h3><p class="text-[11px] text-stone-500">Daftarkan komoditas tanaman budidaya baru</p></div>
       </div>
       <button type="button" id="close-tambah-komoditas-panduan" class="text-slate-400 hover:text-slate-600 p-1 cursor-pointer"><i data-lucide="x" class="w-4 h-4"></i></button>
     </div>
@@ -435,12 +435,12 @@
           title="Nama komoditas hanya boleh berisi huruf, tanda hubung (-), dan garis miring (/)."
           placeholder="Contoh: Padi Sawah, Cabai/Lombok, Kacang-kacangan"
           oninput="this.value = this.value.replace(/[^a-zA-ZÀ-öø-ÿ\s\-\/]/g, '')"
-          class="w-full h-9 rounded-lg border border-[#C5DFB0] px-3 text-xs text-slate-800 outline-none focus:border-[#4D9830]">
-        <p class="mt-1 text-[10px] text-[#9AB880]">Hanya huruf, tanda hubung <span class="font-mono font-bold">-</span>, dan garis miring <span class="font-mono font-bold">/</span> yang diperbolehkan.</p>
+          class="w-full h-9 rounded-lg border border-stone-300 px-3 text-xs text-slate-800 outline-none focus:border-[#4D9830]">
+        <p class="mt-1 text-[10px] text-stone-500">Hanya huruf, tanda hubung <span class="font-mono font-bold">-</span>, dan garis miring <span class="font-mono font-bold">/</span> yang diperbolehkan.</p>
       </div>
       <div>
         <label class="block font-semibold text-[#1A2D10] mb-1">Kelompok Tanaman <span class="text-red-500">*</span></label>
-        <select name="kategori" required class="w-full h-9 rounded-lg border border-[#C5DFB0] px-3 text-xs text-slate-800 outline-none focus:border-[#4D9830]">
+        <select name="kategori" required class="w-full h-9 rounded-lg border border-stone-300 px-3 text-xs text-slate-800 outline-none focus:border-[#4D9830]">
           <option value="Tanaman Pangan">🌾 Tanaman Pangan</option>
           <option value="Hortikultura & Sayuran" selected>🌶️ Hortikultura & Sayuran</option>
           <option value="Buah-buahan">🍉 Buah-buahan</option>
@@ -471,9 +471,9 @@
           Apakah Anda yakin ingin menghapus panduan <span id="delete-panduan-nama" class="font-bold text-[#1A2D10]"></span>?
         </p>
       </div>
-      <div class="flex items-center justify-center gap-2 border-t border-[#F0F7E8] bg-[#F5F8F1] px-5 py-3.5">
+      <div class="flex items-center justify-center gap-2 border-t border-stone-100 bg-stone-50 px-5 py-3.5">
         <button type="button" data-panduan-delete-close
-          class="rounded-xl border border-[#C5DFB0] bg-white px-4 py-2 text-xs font-semibold text-[#4A6030] hover:bg-slate-100 transition cursor-pointer">
+          class="rounded-xl border border-stone-300 bg-white px-4 py-2 text-xs font-semibold text-[#4A6030] hover:bg-slate-100 transition cursor-pointer">
           Batal
         </button>
         <button type="submit"

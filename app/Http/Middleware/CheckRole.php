@@ -36,7 +36,18 @@ class CheckRole
             abort(403, 'Akses ditolak. Anda tidak memiliki izin untuk mengakses halaman ini.');
         }
 
-        if (!in_array($user->role, $roles)) {
+        // Normalize / alias roles for Admin/PPL
+        $allowedRoles = [];
+        foreach ($roles as $r) {
+            $allowedRoles[] = $r;
+            if (strcasecmp($r, 'PPL') === 0 || strcasecmp($r, 'Admin') === 0 || strcasecmp($r, 'Administrator') === 0) {
+                $allowedRoles[] = 'PPL';
+                $allowedRoles[] = 'Admin';
+                $allowedRoles[] = 'Administrator';
+            }
+        }
+
+        if (!in_array($user->role, $allowedRoles, true)) {
             abort(403, 'Akses ditolak. Anda tidak memiliki izin untuk mengakses halaman ini.');
         }
 

@@ -29,7 +29,7 @@
   <style>
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #F5F8F1;
+      background-color: #FAF9F5;
     }
 
     /* Custom scrollbar for clean administrative tables */
@@ -38,21 +38,21 @@
       height: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #F5F8F1;
+      background: #FAF9F5;
     }
     ::-webkit-scrollbar-thumb {
-      background: #C5DFB0;
+      background: #d6d3d1;
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #9AB880;
+      background: #a8a29e;
     }
   </style>
 
   @stack('styles')
 </head>
 
-<body class="min-h-full flex bg-[#F5F8F1] text-slate-800 antialiased selection:bg-[#C5DFB0] selection:text-[#1A2D10]">
+<body class="min-h-full flex bg-[#FAF9F5] text-slate-800 antialiased selection:bg-emerald-200 selection:text-emerald-900">
 
   <!-- Include Sidebar (230px wide) -->
   @include('Pengurus.Layout._sidebar')
@@ -69,9 +69,9 @@
         @yield('content')
       </main>
 
-      <div id="pengurus-loading" class="hidden fixed inset-0 z-[100] items-center justify-center bg-[#F5F8F1]/80 backdrop-blur-[2px] transition-opacity duration-200">
-        <div class="flex items-center gap-3 rounded-2xl border border-[#E4F0D6] bg-white px-5 py-3.5 text-sm font-semibold text-[#4A6030] shadow-lg">
-          <span class="h-5 w-5 animate-spin rounded-full border-2 border-[#C5DFB0] border-t-[#4D9830]"></span>
+      <div id="pengurus-loading" class="hidden fixed inset-0 z-[100] items-center justify-center bg-[#FAF9F5]/80 backdrop-blur-[2px] transition-opacity duration-200">
+        <div class="flex items-center gap-3 rounded-2xl border border-stone-200 bg-white px-5 py-3.5 text-sm font-semibold text-stone-700 shadow-lg">
+          <span class="h-5 w-5 animate-spin rounded-full border-2 border-stone-300 border-t-[#4D9830]"></span>
           <span>Memuat halaman...</span>
         </div>
       </div>
@@ -143,16 +143,16 @@
           const linkPath = new URL(link.href, window.location.origin).pathname;
           const isActive = linkPath === currentPath;
 
-          link.classList.toggle('bg-[#EBF6E0]', isActive);
-          link.classList.toggle('text-[#4D9830]', isActive);
+          link.classList.toggle('bg-emerald-50', isActive);
+          link.classList.toggle('text-emerald-800', isActive);
           link.classList.toggle('font-semibold', isActive);
-          link.classList.toggle('text-[#4A6030]', !isActive);
+          link.classList.toggle('text-stone-600', !isActive);
 
           const icon = link.querySelector('[data-lucide]');
           if (icon) {
-            icon.classList.toggle('text-[#4D9830]', isActive);
-            icon.classList.toggle('text-[#4A6030]', !isActive);
-            icon.classList.toggle('group-hover:text-[#1A2D10]', !isActive);
+            icon.classList.toggle('text-emerald-700', isActive);
+            icon.classList.toggle('text-stone-600', !isActive);
+            icon.classList.toggle('group-hover:text-slate-900', !isActive);
           }
 
           if (isActive) {
@@ -186,8 +186,13 @@
         if (window.lucide) window.lucide.createIcons();
       }
 
+      const pengurusFullPagePaths = new Set(['/pengurus/anggota']);
+
       async function loadPengurusContent(url, addHistory = true) {
-        if (!pengurusContent) return;
+        if (!pengurusContent) {
+          window.location.assign(url);
+          return;
+        }
         pengurusContent.classList.add('opacity-60', 'pointer-events-none');
         if (pengurusLoading) {
           pengurusLoading.classList.remove('hidden');
@@ -212,8 +217,19 @@
             return;
           }
 
-          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          if (!response.ok) {
+            console.error('Pengurus partial load failed with status:', response.status);
+            window.location.assign(url);
+            return;
+          }
+
           const htmlText = await response.text();
+
+          if (!htmlText || htmlText.trim().length === 0) {
+            console.error('Pengurus partial load returned empty response');
+            window.location.assign(url);
+            return;
+          }
 
           // Deteksi pengaman: jika konten yang diterima adalah form login PawonTani
           if (htmlText.includes('Masuk ke PawonTani') || htmlText.includes('name="password"')) {
@@ -227,6 +243,7 @@
           updatePengurusNavigation(url);
           if (addHistory) window.history.pushState({}, '', url);
         } catch (error) {
+          console.error('Pengurus partial load error:', error);
           window.location.assign(url);
         } finally {
           pengurusContent.classList.remove('opacity-60', 'pointer-events-none');
@@ -242,6 +259,7 @@
           if (link.getAttribute('href') === '#') return;
           const url = new URL(link.href, window.location.origin);
           if (url.origin !== window.location.origin || !url.pathname.startsWith('/pengurus/')) return;
+          if (pengurusFullPagePaths.has(url.pathname)) return;
           event.preventDefault();
           loadPengurusContent(url.href);
           document.getElementById('sidebar-backdrop')?.classList.add('hidden');

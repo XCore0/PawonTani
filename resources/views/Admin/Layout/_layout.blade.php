@@ -29,7 +29,7 @@
   <style>
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #F5F8F1;
+      background-color: #FAF9F5;
     }
 
     /* Custom scrollbar for clean administrative tables */
@@ -38,21 +38,21 @@
       height: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #F5F8F1;
+      background: #FAF9F5;
     }
     ::-webkit-scrollbar-thumb {
-      background: #C5DFB0;
+      background: #d6d3d1;
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #9AB880;
+      background: #a8a29e;
     }
   </style>
 
   @stack('styles')
 </head>
 
-<body class="min-h-full flex bg-[#F5F8F1] text-slate-800 antialiased selection:bg-[#C5DFB0] selection:text-[#1A2D10]">
+<body class="min-h-full flex bg-[#FAF9F5] text-slate-800 antialiased selection:bg-emerald-200 selection:text-emerald-900">
 
   <!-- Include Sidebar (230px wide) -->
   @include('Admin.Layout._sidebar')
@@ -69,9 +69,9 @@
         @yield('content')
       </main>
 
-      <div id="admin-loading" class="hidden fixed inset-0 z-[100] items-center justify-center bg-[#F5F8F1]/80 backdrop-blur-[2px] transition-opacity duration-200">
-        <div class="flex items-center gap-3 rounded-2xl border border-[#E4F0D6] bg-white px-5 py-3.5 text-sm font-semibold text-[#4A6030] shadow-lg">
-          <span class="h-5 w-5 animate-spin rounded-full border-2 border-[#C5DFB0] border-t-[#4D9830]"></span>
+      <div id="admin-loading" class="hidden fixed inset-0 z-[100] items-center justify-center bg-[#FAF9F5]/80 backdrop-blur-[2px] transition-opacity duration-200">
+        <div class="flex items-center gap-3 rounded-2xl border border-stone-200 bg-white px-5 py-3.5 text-sm font-semibold text-stone-700 shadow-lg">
+          <span class="h-5 w-5 animate-spin rounded-full border-2 border-stone-300 border-t-[#4D9830]"></span>
           <span>Memuat halaman...</span>
         </div>
       </div>
@@ -132,10 +132,13 @@
 
       const adminContent = document.querySelector('[data-admin-content]');
       const adminLoading = document.getElementById('admin-loading');
+      const adminFullPagePaths = new Set(['/admin/pengurus', '/admin/anggota']);
       const isAdminNavigation = (link) => {
         if (!link || link.getAttribute('href') === '#') return false;
         const url = new URL(link.href, window.location.origin);
-        return url.origin === window.location.origin && url.pathname.startsWith('/admin/');
+        return url.origin === window.location.origin
+          && url.pathname.startsWith('/admin/')
+          && !adminFullPagePaths.has(url.pathname);
       };
 
       function updateAdminNavigation(url) {
@@ -147,16 +150,20 @@
           const linkPath = new URL(link.href, window.location.origin).pathname;
           const isActive = linkPath === currentPath || (linkPath === '/admin/edukasi/artikel' && currentPath.startsWith('/admin/edukasi/artikel/'));
 
-          link.classList.toggle('bg-[#EBF6E0]', isActive);
-          link.classList.toggle('text-[#4D9830]', isActive);
+          link.classList.remove('bg-[#EBF6E0]', 'text-[#4D9830]', 'text-[#4A6030]');
+          link.classList.toggle('bg-emerald-50', isActive);
+          link.classList.toggle('text-emerald-800', isActive);
           link.classList.toggle('font-semibold', isActive);
-          link.classList.toggle('text-[#4A6030]', !isActive);
+          link.classList.toggle('text-stone-600', !isActive);
+          link.classList.toggle('hover:bg-stone-100/80', !isActive);
+          link.classList.toggle('hover:text-slate-900', !isActive);
 
           const icon = link.querySelector('[data-lucide]');
           if (icon) {
-            icon.classList.toggle('text-[#4D9830]', isActive);
-            icon.classList.toggle('text-[#4A6030]', !isActive);
-            icon.classList.toggle('group-hover:text-[#1A2D10]', !isActive);
+            icon.classList.remove('text-[#4D9830]', 'text-[#4A6030]', 'group-hover:text-[#1A2D10]');
+            icon.classList.toggle('text-emerald-700', isActive);
+            icon.classList.toggle('text-stone-500', !isActive);
+            icon.classList.toggle('group-hover:text-slate-900', !isActive);
           }
 
           if (isActive) {
@@ -247,18 +254,39 @@
 
       document.addEventListener('click', (event) => {
         const link = event.target.closest('a[href]');
-        if (!isAdminNavigation(link)) return;
+        if (!link || link.getAttribute('href') === '#') return;
 
         // Jangan tangkap tautan file. Preview PDF/JPG harus terbuka di tab baru,
         // sedangkan unduhan harus diterima browser sebagai file, bukan HTML parsial.
         if (link.target === '_blank' || link.hasAttribute('download') || link.hasAttribute('data-no-admin-ajax')) return;
-
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-        event.preventDefault();
+
         const url = new URL(link.href, window.location.origin);
+        if (url.origin !== window.location.origin || !url.pathname.startsWith('/admin/')) return;
+
+        if (!isAdminNavigation(link)) {
+          if (adminContent) adminContent.classList.add('opacity-60', 'pointer-events-none');
+          if (adminLoading) {
+            adminLoading.classList.remove('hidden');
+            adminLoading.classList.add('flex');
+          }
+          document.getElementById('sidebar-backdrop')?.classList.add('hidden');
+          document.getElementById('sidebar')?.classList.add('-translate-x-full');
+          return;
+        }
+
+        event.preventDefault();
         loadAdminContent(url.href);
         document.getElementById('sidebar-backdrop')?.classList.add('hidden');
         document.getElementById('sidebar')?.classList.add('-translate-x-full');
+      });
+
+      window.addEventListener('pageshow', () => {
+        if (adminContent) adminContent.classList.remove('opacity-60', 'pointer-events-none');
+        if (adminLoading) {
+          adminLoading.classList.add('hidden');
+          adminLoading.classList.remove('flex');
+        }
       });
 
       window.addEventListener('popstate', () => loadAdminContent(window.location.href, false));

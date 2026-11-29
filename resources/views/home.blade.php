@@ -26,10 +26,10 @@
   <link rel="stylesheet" href="{{ asset('css/style.css') }}?v=2.0">
 </head>
 
-<body class="antialiased selection:bg-pawon-100 selection:text-pawon-900">
+<body class="antialiased bg-[#FAF9F5] text-slate-800 selection:bg-amber-100 selection:text-amber-900">
 
   <!-- ==================== 1. TOP NAVIGATION ==================== -->
-  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 transition-all duration-200">
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-amber-900/10 transition-all duration-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-18 md:h-20">
 
@@ -51,8 +51,8 @@
         <!-- CTA Buttons Desktop -->
         <div class="hidden md:flex items-center gap-3 shrink-0">
           <a href="{{ route('marketplace.home') }}"
-            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-bold text-pawon-800 bg-pawon-50 hover:bg-pawon-100 border border-[#C5DFB0] rounded-full transition-all hover:translate-y-[-1px]">
-            <svg class="w-4 h-4 text-pawon-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2">
+            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-bold text-amber-900 bg-amber-50 hover:bg-amber-100/80 border border-amber-300/80 rounded-full transition-all hover:translate-y-[-1px] shadow-2xs">
+            <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
             </svg>
             <span>Marketplace</span>
@@ -111,12 +111,12 @@
   <main>
     <!-- ==================== 2. HERO SECTION ==================== -->
     <section id="beranda" class="relative pt-3 pb-16 md:pt-5 md:pb-20 overflow-hidden">
-      <!-- Atmospheric decorative backdrop blurs -->
+      <!-- Atmospheric decorative backdrop blurs dengan sentuhan hangat -->
       <div
-        class="absolute top-0 right-0 -z-10 w-[480px] h-[480px] bg-emerald-100/40 rounded-full blur-3xl pointer-events-none">
+        class="absolute top-0 right-0 -z-10 w-[500px] h-[500px] bg-emerald-100/40 rounded-full blur-3xl pointer-events-none">
       </div>
       <div
-        class="absolute top-1/3 left-0 -z-10 w-[420px] h-[420px] bg-sky-100/50 rounded-full blur-3xl pointer-events-none">
+        class="absolute top-1/3 left-0 -z-10 w-[420px] h-[420px] bg-amber-100/35 rounded-full blur-3xl pointer-events-none">
       </div>
 
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -125,17 +125,17 @@
           <!-- Hero Left Column (7 Cols) -->
           <div class="lg:col-span-7 space-y-6 text-left reveal-on-scroll">
 
-            <!-- Top Tag Pill -->
+            <!-- Top Tag Pill: Golden Amber Harvest Accent -->
             <div
-              class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-800 text-xs font-semibold tracking-wide shadow-xs">
-              <span class="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50/90 border border-amber-300/80 text-amber-950 text-xs font-bold tracking-wide shadow-2xs">
+              <span class="flex h-2 w-2 rounded-full bg-amber-500 animate-pulse"></span>
               Ekosistem Digital Kelompok Tani
             </div>
 
             <!-- Hero Main Headline -->
             <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-slate-900 tracking-tight leading-[1.12]">
               Dari Olah Lahan Sampai Panen Terjual, <br class="hidden sm:inline">
-              Semua Tercatat di <span class="text-pawon-600 inline-block">PawonTani</span>
+              Semua Tercatat di <span class="text-pawon-700 inline-block">PawonTani</span>
             </h1>
 
             <!-- Subheading Description -->
@@ -146,7 +146,7 @@
               serta memantau statistik kelompok tani secara real-time.
             </p>
 
-            <!-- Hero Action Buttons -->
+            <!-- Hero Action Buttons: Dominan Hijau Pawon + Aksen Golden Marketplace -->
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
               <a href="{{ route('login') }}"
                 class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm sm:text-base font-bold text-white bg-pawon-700 hover:bg-pawon-800 rounded-full shadow-lg shadow-pawon-700/25 transition-all hover:translate-y-[-1px]">
@@ -156,8 +156,8 @@
                 <span>Masuk ke Sistem</span>
               </a>
               <a href="{{ route('marketplace.home') }}"
-                class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm sm:text-base font-bold text-pawon-900 bg-pawon-100 hover:bg-pawon-50 border border-pawon-600/40 rounded-full shadow-sm hover:shadow-md transition-all hover:translate-y-[-1px]">
-                <svg class="w-5 h-5 text-pawon-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm sm:text-base font-bold text-amber-950 bg-amber-400 hover:bg-amber-300 rounded-full shadow-md shadow-amber-400/25 transition-all hover:translate-y-[-1px]">
+                <svg class="w-5 h-5 text-amber-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
                 </svg>
                 <span>Belanja Hasil Bumi</span>
@@ -172,17 +172,17 @@
             </div>
 
             <!-- Stats Bar Row -->
-            <div class="pt-8 border-t border-slate-100 grid grid-cols-3 gap-4 sm:gap-8 max-w-lg">
+            <div class="pt-8 border-t border-slate-200/80 grid grid-cols-3 gap-4 sm:gap-8 max-w-lg">
               <div>
                 <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">2 Sisi</div>
                 <div class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">Mobile Anggota &amp; Web Pengurus</div>
               </div>
               <div>
-                <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">3 Tahap</div>
+                <div class="text-2xl sm:text-3xl font-extrabold text-amber-600 tracking-tight">3 Tahap</div>
                 <div class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">Verifikasi Panen</div>
               </div>
               <div>
-                <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">1 Pintu</div>
+                <div class="text-2xl sm:text-3xl font-extrabold text-pawon-700 tracking-tight">1 Pintu</div>
                 <div class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">Marketplace Hasil Bumi</div>
               </div>
             </div>
@@ -217,20 +217,20 @@
 
               <!-- 3 Metric Boxes -->
               <div class="grid grid-cols-3 gap-2.5 mb-5">
-                <div class="bg-slate-50/90 rounded-2xl p-3 text-center border border-slate-100">
-                  <div class="text-[11px] font-medium text-slate-500 mb-1">Tonase</div>
-                  <div class="text-lg font-bold text-slate-900">4,2 Ton</div>
-                  <span class="text-[10px] text-emerald-600 font-semibold">Sesuai Catatan</span>
+                <div class="bg-amber-50/60 rounded-2xl p-3 text-center border border-amber-200/80">
+                  <div class="text-[11px] font-medium text-amber-900/80 mb-1">Tonase</div>
+                  <div class="text-lg font-black text-amber-950">4,2 Ton</div>
+                  <span class="text-[10px] text-amber-700 font-bold">Sesuai Catatan</span>
                 </div>
-                <div class="bg-slate-50/90 rounded-2xl p-3 text-center border border-slate-100">
-                  <div class="text-[11px] font-medium text-slate-500 mb-1">Kualitas</div>
-                  <div class="text-lg font-bold text-slate-900">Grade A</div>
-                  <span class="text-[10px] text-slate-500 font-medium">Kadar air 14%</span>
+                <div class="bg-emerald-50/70 rounded-2xl p-3 text-center border border-emerald-200/80">
+                  <div class="text-[11px] font-medium text-emerald-900/80 mb-1">Kualitas</div>
+                  <div class="text-lg font-black text-emerald-950">Grade A</div>
+                  <span class="text-[10px] text-emerald-700 font-semibold">Kadar air 14%</span>
                 </div>
-                <div class="bg-slate-50/90 rounded-2xl p-3 text-center border border-slate-100">
-                  <div class="text-[11px] font-medium text-slate-500 mb-1">Foto Bukti</div>
-                  <div class="text-lg font-bold text-pawon-700">3</div>
-                  <span class="text-[10px] text-pawon-600 font-medium">Timbangan</span>
+                <div class="bg-orange-50/70 rounded-2xl p-3 text-center border border-orange-200/80">
+                  <div class="text-[11px] font-medium text-orange-900/80 mb-1">Foto Bukti</div>
+                  <div class="text-lg font-black text-orange-600">3</div>
+                  <span class="text-[10px] text-orange-700 font-semibold">Timbangan</span>
                 </div>
               </div>
 
@@ -314,7 +314,7 @@
     </section>
 
     <!-- ==================== 3. SECTION: TENTANG PAWONTANI ==================== -->
-    <section id="tentang" class="py-10 bg-gradient-to-b from-skycard/60 via-softblue/40 to-white relative reveal-on-scroll">
+    <section id="tentang" class="py-10 bg-gradient-to-b from-[#FAF9F5] via-stone-50 to-white relative reveal-on-scroll">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <!-- Header Text Centered -->
@@ -337,14 +337,14 @@
           <div
             class="feature-card bg-white rounded-2xl p-6 border border-slate-100 shadow-xs flex flex-col justify-between">
             <div>
-              <div class="w-11 h-11 rounded-xl bg-sky-50 text-pawon-700 flex items-center justify-center mb-5">
+              <div class="w-11 h-11 rounded-xl bg-emerald-50 text-pawon-700 flex items-center justify-center mb-5">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                   <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
                   <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
                   <path d="M8 7h8M8 11h5" />
                 </svg>
               </div>
-              <span class="text-[11px] font-bold text-pawon-700 uppercase tracking-wider block mb-1">MASALAH 01</span>
+              <span class="text-[11px] font-bold text-amber-700 uppercase tracking-wider block mb-1">MASALAH 01</span>
               <h3 class="text-lg font-bold text-slate-900 mb-2">Catatan Masih di Buku Tani</h3>
               <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Data lahan, pemupukan, dan panen ditulis tangan: mudah hilang, sulit direkap, dan tidak pernah
@@ -366,14 +366,14 @@
           <div
             class="feature-card bg-white rounded-2xl p-6 border border-slate-100 shadow-xs flex flex-col justify-between">
             <div>
-              <div class="w-11 h-11 rounded-xl bg-sky-50 text-pawon-700 flex items-center justify-center mb-5">
+              <div class="w-11 h-11 rounded-xl bg-emerald-50 text-pawon-700 flex items-center justify-center mb-5">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                   <circle cx="7" cy="17" r="3" />
                   <circle cx="17.5" cy="15.5" r="4.5" />
                   <path d="M10 17h3M5 14H3V9h7l3 3v2M14 9V5h3l3 4v3" />
                 </svg>
               </div>
-              <span class="text-[11px] font-bold text-pawon-700 uppercase tracking-wider block mb-1">MASALAH 02</span>
+              <span class="text-[11px] font-bold text-amber-700 uppercase tracking-wider block mb-1">MASALAH 02</span>
               <h3 class="text-lg font-bold text-slate-900 mb-2">Timbangan Panen Tanpa Bukti</h3>
               <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Klaim hasil panen sulit dicocokkan dengan kondisi lapangan karena tidak ada foto bukti dan angka
@@ -395,13 +395,13 @@
           <div
             class="feature-card bg-white rounded-2xl p-6 border border-slate-100 shadow-xs flex flex-col justify-between">
             <div>
-              <div class="w-11 h-11 rounded-xl bg-sky-50 text-pawon-700 flex items-center justify-center mb-5">
+              <div class="w-11 h-11 rounded-xl bg-emerald-50 text-pawon-700 flex items-center justify-center mb-5">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                   <path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
                   <path d="M9 14l6 6M15 14l-6 6" />
                 </svg>
               </div>
-              <span class="text-[11px] font-bold text-pawon-700 uppercase tracking-wider block mb-1">MASALAH 03</span>
+              <span class="text-[11px] font-bold text-amber-700 uppercase tracking-wider block mb-1">MASALAH 03</span>
               <h3 class="text-lg font-bold text-slate-900 mb-2">Rantai Tengkulak Terlalu Panjang</h3>
               <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Harga ditentukan pembeli perantara dan petani tidak punya kanal untuk menawarkan hasil panen
@@ -448,7 +448,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
           <!-- Sisi 1: Aplikasi Mobile Anggota -->
-          <div class="bg-softblue/60 hover:bg-softblue rounded-3xl p-8 border border-sky-100/80 transition-all">
+          <div class="bg-stone-50/80 hover:bg-white rounded-3xl p-8 border border-stone-200 transition-all shadow-xs">
             <div class="flex items-start justify-between mb-6">
               <div class="w-12 h-12 rounded-2xl bg-white text-pawon-700 shadow-xs flex items-center justify-center">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
@@ -494,7 +494,7 @@
           </div>
 
           <!-- Sisi 2: Dashboard Web Pengurus -->
-          <div class="bg-softblue/60 hover:bg-softblue rounded-3xl p-8 border border-sky-100/80 transition-all">
+          <div class="bg-stone-50/80 hover:bg-white rounded-3xl p-8 border border-stone-200 transition-all shadow-xs">
             <div class="flex items-start justify-between mb-6">
               <div class="w-12 h-12 rounded-2xl bg-white text-pawon-700 shadow-xs flex items-center justify-center">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
@@ -545,7 +545,7 @@
     </section>
 
     <!-- ==================== 5. SECTION: 4 PILAR FITUR UTAMA ==================== -->
-    <section id="fitur" class="py-10 bg-gradient-to-b from-skycard/50 to-softblue/80 relative reveal-on-scroll">
+    <section id="fitur" class="py-10 bg-gradient-to-b from-[#FAF9F5] via-stone-50 to-white relative reveal-on-scroll">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <!-- Header Text Centered -->
@@ -774,7 +774,7 @@
               <!-- Top Row: Badge Step & Icon -->
               <div class="flex items-center justify-between">
                 <span
-                  class="w-12 h-12 rounded-2xl bg-[#0a5c2b] text-white font-extrabold text-base flex items-center justify-center shadow-md shadow-[#0a5c2b]/20 group-hover:scale-105 transition-transform">
+                  class="w-12 h-12 rounded-2xl bg-pawon-700 text-white font-extrabold text-base flex items-center justify-center shadow-md shadow-pawon-700/20 group-hover:scale-105 transition-transform">
                   01
                 </span>
                 <div class="w-10 h-10 rounded-xl bg-pawon-100/70 text-pawon-700 flex items-center justify-center">
@@ -810,7 +810,7 @@
               <!-- Top Row: Badge Step & Icon -->
               <div class="flex items-center justify-between">
                 <span
-                  class="w-12 h-12 rounded-2xl bg-[#0a5c2b] text-white font-extrabold text-base flex items-center justify-center shadow-md shadow-[#0a5c2b]/20 group-hover:scale-105 transition-transform">
+                  class="w-12 h-12 rounded-2xl bg-emerald-800 text-white font-extrabold text-base flex items-center justify-center shadow-md shadow-emerald-800/20 group-hover:scale-105 transition-transform">
                   02
                 </span>
                 <div class="w-10 h-10 rounded-xl bg-emerald-100/70 text-emerald-700 flex items-center justify-center">
@@ -846,7 +846,7 @@
               <!-- Top Row: Badge Step & Icon -->
               <div class="flex items-center justify-between">
                 <span
-                  class="w-12 h-12 rounded-2xl bg-[#0a5c2b] text-white font-extrabold text-base flex items-center justify-center shadow-md shadow-[#0a5c2b]/20 group-hover:scale-105 transition-transform">
+                  class="w-12 h-12 rounded-2xl bg-amber-500 text-amber-950 font-extrabold text-base flex items-center justify-center shadow-md shadow-amber-500/20 group-hover:scale-105 transition-transform">
                   03
                 </span>
                 <div class="w-10 h-10 rounded-xl bg-amber-100/70 text-amber-700 flex items-center justify-center">
@@ -907,7 +907,7 @@
     </section>
 
     <!-- ==================== 7. SECTION: TARGET PENGGUNA ==================== -->
-    <section id="pengguna" class="py-12 md:py-16 bg-gradient-to-b from-skycard/50 via-softblue/30 to-white relative reveal-on-scroll">
+    <section id="pengguna" class="py-12 md:py-16 bg-gradient-to-b from-white via-[#FAF9F5] to-white relative reveal-on-scroll">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <!-- Header Text Centered -->
@@ -1025,8 +1025,14 @@
 
           <!-- Peran 3: Konsumen & Mitra -->
           <div
-            class="bg-white rounded-3xl p-8 border border-slate-100 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow">
-            <div>
+            class="bg-white rounded-3xl p-8 border border-slate-100 shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow relative">
+            <div class="absolute -top-3 left-8">
+              <span
+                class="inline-flex items-center gap-1 px-3 py-0.5 rounded-full text-[11px] font-bold uppercase bg-amber-50 text-amber-900 border border-amber-300 shadow-sm">
+                BELANJA LANGSUNG
+              </span>
+            </div>
+            <div class="mt-2">
               <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-pawon-700 flex items-center justify-center mb-6">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                   <path d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
@@ -1335,7 +1341,7 @@
                 </div>
                 <div class="mt-4 flex items-end justify-between">
                   <div>
-                    <div class="text-sm font-extrabold text-pawon-700">{{ $produk->harga_formatted }}</div>
+                    <div class="text-sm font-black text-orange-600">{{ $produk->harga_formatted }}</div>
                     <div class="text-[11px] text-slate-400">per {{ $produk->satuan ?? 'kg' }}</div>
                   </div>
                   <span class="text-[11px] font-bold text-pawon-700 inline-flex items-center gap-1">
@@ -1367,7 +1373,7 @@
 
           <!-- Kartu ajakan mengisi sisa kolom -->
           <a href="{{ route('marketplace.home') }}"
-            class="{{ $kelasAjakan }} group rounded-2xl p-6 sm:p-8 bg-gradient-to-br from-[#0c6b32] to-[#074b21] text-white shadow-xl shadow-pawon-900/15 flex flex-col justify-between min-h-[240px]">
+            class="{{ $kelasAjakan }} group rounded-2xl p-6 sm:p-8 bg-gradient-to-br from-[#183C23] to-[#122E1B] text-white shadow-xl shadow-pawon-900/15 flex flex-col justify-between min-h-[240px]">
             <div>
               <div class="w-11 h-11 rounded-xl bg-white/15 backdrop-blur text-white flex items-center justify-center mb-4 border border-white/10">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
@@ -1382,9 +1388,9 @@
             </div>
             <div class="pt-6 flex items-center justify-between border-t border-white/10 mt-6">
               <span class="text-xs font-semibold text-emerald-100">Buka katalog marketplace</span>
-              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-white">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300">
                 Mulai
-                <svg class="w-4 h-4 text-emerald-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                 </svg>
               </span>
@@ -1397,37 +1403,37 @@
     </section>
 
     <!-- ==================== 9. SECTION: CTA BANNER ==================== -->
-    <section id="kontak" class="py-16 bg-gradient-to-b from-white to-softblue/60 relative reveal-on-scroll">
+    <section id="kontak" class="py-16 bg-gradient-to-b from-white to-[#FAF9F5] relative reveal-on-scroll">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <div
-          class="relative rounded-3xl bg-gradient-to-b from-skycard via-softblue to-white border border-sky-200/70 p-8 sm:p-14 text-center overflow-hidden shadow-xl shadow-sky-900/5">
+          class="relative rounded-3xl bg-gradient-to-b from-[#183C23] via-[#24573A] to-[#122E1B] border border-emerald-800/80 p-8 sm:p-14 text-center overflow-hidden shadow-2xl text-white">
           <!-- Atmospheric decorative blurs -->
-          <div class="absolute -top-20 -left-20 w-64 h-64 bg-emerald-200/40 rounded-full blur-3xl pointer-events-none">
+          <div class="absolute -top-20 -left-20 w-64 h-64 bg-amber-400/15 rounded-full blur-3xl pointer-events-none">
           </div>
-          <div class="absolute -bottom-20 -right-20 w-64 h-64 bg-blue-200/40 rounded-full blur-3xl pointer-events-none">
+          <div class="absolute -bottom-20 -right-20 w-64 h-64 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none">
           </div>
 
           <div class="relative z-10 max-w-3xl mx-auto space-y-6">
 
             <div
-              class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-100/80 text-pawon-800 text-xs font-bold uppercase tracking-wider">
+              class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-800/80 text-emerald-100 text-xs font-bold uppercase tracking-wider border border-emerald-600/50">
               MULAI DARI SATU KELOMPOK TANI
             </div>
 
-            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
               Saatnya Data Petani <br class="hidden sm:inline">
-              Bisa Dibuktikan, Bukan Hanya Diceritakan
+              <span class="text-amber-400">Bisa Dibuktikan</span>, Bukan Hanya Diceritakan
             </h2>
 
-            <p class="text-base sm:text-lg text-slate-600 max-w-xl mx-auto leading-relaxed">
+            <p class="text-base sm:text-lg text-emerald-50/90 max-w-xl mx-auto leading-relaxed">
               Daftarkan kelompok tani Anda, ajak anggota mencatat lewat aplikasi mobile, dan buka hasil panen
               ke marketplace publik &mdash; semuanya dalam satu sistem.
             </p>
 
             <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
               <a href="https://wa.me/6281234567890?text=Halo%20Admin%20PawonTani,%20saya%20ingin%20mendaftarkan%20kelompok%20tani%20kami%20ke%20sistem%20PawonTani." target="_blank" rel="noopener noreferrer"
-                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 text-base font-bold text-white bg-pawon-700 hover:bg-pawon-800 rounded-full shadow-lg shadow-pawon-700/25 transition-all hover:scale-105">
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 text-base font-bold text-white bg-emerald-600 hover:bg-emerald-500 rounded-full shadow-lg shadow-emerald-900/30 transition-all hover:scale-105">
                 <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.634.053-.984-.047-.369-.105-.845-.262-1.488-.539-1.428-.616-2.378-2.033-2.457-2.14-.078-.106-.576-.767-.576-1.464 0-.698.362-1.042.491-1.185.129-.143.282-.179.376-.179.094 0 .188.001.27.006.088.004.205-.034.321.246.12.288.409 1.002.445 1.076.036.074.06.16.012.257-.048.096-.073.155-.144.24-.072.084-.15.187-.215.251-.072.072-.148.151-.064.296.084.144.374.618.802 1.001.551.493 1.015.646 1.159.718.144.072.228.06.312-.036.084-.096.36-419.456-.563.096-.144.192-.12.324-.072.132.048.841.396.985.468.144.072.24.108.276.168.036.06.036.348-.108.753z"/>
                 </svg>
@@ -1435,8 +1441,8 @@
                 <span aria-hidden="true">&rarr;</span>
               </a>
               <a href="{{ route('marketplace.home') }}"
-                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-bold text-emerald-900 bg-white hover:bg-slate-50 border border-slate-200 rounded-full transition-all">
-                <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-bold text-amber-950 bg-amber-400 hover:bg-amber-300 rounded-full transition-all shadow-md shadow-amber-400/20">
+                <svg class="w-5 h-5 text-amber-950" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                   stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
                 </svg>
@@ -1446,23 +1452,23 @@
 
             <!-- Trust Badges -->
             <div
-              class="pt-6 flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm text-slate-500 font-medium">
+              class="pt-6 flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm text-emerald-100 font-medium">
               <span class="flex items-center gap-1.5">
-                <svg class="w-4 h-4 text-pawon-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                   stroke-width="3">
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
                 Mobile untuk anggota, web untuk pengurus
               </span>
               <span class="flex items-center gap-1.5">
-                <svg class="w-4 h-4 text-pawon-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                   stroke-width="3">
                   <polyline points="20 6 9 17 4 12" />
                 </svg>
                 Panen tervalidasi &amp; berbukti foto
               </span>
               <span class="flex items-center gap-1.5">
-                <svg class="w-4 h-4 text-pawon-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"
                   stroke-width="3">
                   <polyline points="20 6 9 17 4 12" />
                 </svg>

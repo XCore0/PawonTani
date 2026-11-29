@@ -42,7 +42,7 @@
   </section>
 
   <!-- Product Detail Section: Modern Clean E-Commerce -->
-  <section class="py-8 sm:py-10 bg-[#F8FAFC]">
+  <section class="py-8 sm:py-10 bg-[#FAF9F5]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -96,7 +96,7 @@
             
             <div>
               @if($produk->komoditas)
-                <span class="inline-block px-2.5 py-1 rounded-md text-[11px] font-semibold bg-pawon-50 text-pawon-800 border border-pawon-200/70 mb-2">
+                <span class="inline-block px-2.5 py-1 rounded-md text-[11px] font-semibold bg-amber-50 text-amber-900 border border-amber-200/80 mb-2">
                   {{ $produk->komoditas->nama_komoditas }} &bull; {{ $produk->komoditas->kategori ?: 'Hasil Panen' }}
                 </span>
               @endif
@@ -109,7 +109,7 @@
             <div class="bg-slate-50 rounded-xl p-4 sm:p-5 border border-slate-200/80 flex flex-wrap items-baseline justify-between gap-3">
               <div>
                 <span class="text-xs text-slate-400 block font-medium">Harga Resmi Petani:</span>
-                <div class="text-2xl sm:text-3xl font-black text-pawon-800">
+                <div class="text-2xl sm:text-3xl font-black text-orange-600">
                   {{ $produk->harga_formatted }}
                   <span class="text-xs sm:text-sm font-normal text-slate-500">/ {{ $produk->satuan }}</span>
                 </div>
@@ -182,7 +182,7 @@
             
             <div class="flex items-start gap-3.5">
               <!-- Seller Avatar -->
-              <div class="w-12 h-12 rounded-xl bg-pawon-50 text-pawon-800 font-extrabold text-base flex items-center justify-center shrink-0 border border-pawon-200">
+              <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-900 font-extrabold text-base flex items-center justify-center shrink-0 border border-amber-200">
                 @if($produk->pengguna?->foto_profil)
                   <img src="{{ $produk->pengguna->foto_profil }}" alt="{{ $produk->pengguna->nama }}" class="w-full h-full object-cover rounded-xl">
                 @else
@@ -211,9 +211,9 @@
                 </div>
 
                 <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between">
-                  <a href="{{ route('marketplace.penjual', $produk->id_pengguna) }}" class="inline-flex items-center gap-1 text-xs font-semibold text-pawon-700 hover:text-pawon-800 transition-colors">
+                  <a href="{{ route('marketplace.penjual', $produk->id_pengguna) }}" class="inline-flex items-center gap-1 text-xs font-semibold text-amber-800 hover:text-amber-900 transition-colors">
                     <span>Lihat Semua Produk Penjual Ini</span>
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
                   </a>
                 </div>
               </div>
@@ -232,7 +232,7 @@
               <h3 class="text-base sm:text-lg font-bold text-slate-900">Produk Lain dari Penjual Ini</h3>
               <p class="text-xs text-slate-500">Komoditas panen lainnya yang ditawarkan petani bersangkutan.</p>
             </div>
-            <a href="{{ route('marketplace.penjual', $produk->id_pengguna) }}" class="text-xs font-semibold text-pawon-700 hover:text-pawon-800 transition-colors">
+            <a href="{{ route('marketplace.penjual', $produk->id_pengguna) }}" class="text-xs font-semibold text-amber-800 hover:text-amber-900 transition-colors">
               Lihat Profil Penjual &rarr;
             </a>
           </div>
@@ -250,10 +250,10 @@
                   @endif
                 </a>
                 <div class="p-3 flex flex-col flex-grow justify-between">
-                  <a href="{{ route('marketplace.detail', $item->id_produk) }}" class="text-xs font-semibold text-slate-900 hover:text-pawon-700 transition-colors line-clamp-1">
+                  <a href="{{ route('marketplace.detail', $item->id_produk) }}" class="text-xs font-semibold text-slate-900 hover:text-amber-800 transition-colors line-clamp-1">
                     {{ $item->nama_produk }}
                   </a>
-                  <div class="mt-1.5 text-xs sm:text-sm font-extrabold text-pawon-800">
+                  <div class="mt-1.5 text-xs sm:text-sm font-black text-orange-600">
                     {{ $item->harga_formatted }}
                   </div>
                 </div>

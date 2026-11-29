@@ -7,7 +7,7 @@
 
   <!-- ==================== FLASH ALERT NOTIFICATION ==================== -->
   @if(session('success'))
-    <div id="flash-banner" class="flex items-center justify-between p-4 rounded-2xl bg-[#EBF6E0] border border-[#C5DFB0] text-[#1A2D10] text-xs sm:text-sm shadow-xs transition-all">
+    <div id="flash-banner" class="flex items-center justify-between p-4 rounded-2xl bg-[#EBF6E0] border border-stone-300 text-[#1A2D10] text-xs sm:text-sm shadow-xs transition-all">
       <div class="flex items-center gap-3">
         <div class="w-8 h-8 rounded-xl bg-[#4D9830] text-white flex items-center justify-center shrink-0">
           <i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>
@@ -31,7 +31,7 @@
       <h1 class="text-2xl sm:text-[28px] font-extrabold text-[#1A2D10] tracking-tight">
         Pengurus
       </h1>
-      <p class="text-xs sm:text-sm text-[#9AB880] mt-1 font-medium">
+      <p class="text-xs sm:text-sm text-stone-500 mt-1 font-medium">
         Kelola dan pantau struktur pengurus kelompok tani di seluruh wilayah binaan.
       </p>
     </div>
@@ -40,7 +40,7 @@
     <div class="flex items-center gap-2.5 shrink-0">
       <!-- Export / Unduh Button -->
       <button type="button" onclick="exportData()"
-        class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-[#C5DFB0] bg-white text-xs sm:text-sm font-semibold text-[#4A6030] hover:bg-[#F5F8F1] hover:text-[#1A2D10] hover:border-[#9AB880] transition-all shadow-2xs cursor-pointer">
+        class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-xs sm:text-sm font-semibold text-[#4A6030] hover:bg-stone-50 hover:text-[#1A2D10] hover:border-[#9AB880] transition-all shadow-2xs cursor-pointer">
         <i data-lucide="download" class="w-4 h-4 text-[#4D9830]"></i>
         <span>Unduh Data</span>
       </button>
@@ -58,48 +58,48 @@
   <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
 
     <!-- Card 1: Total Pengurus -->
-    <div class="p-5 rounded-[18px] bg-white border border-[#E4F0D6] shadow-2xs hover:shadow-xs transition-shadow flex items-center gap-4">
+    <div class="p-5 rounded-[18px] bg-white border border-stone-200 shadow-2xs hover:shadow-xs transition-shadow flex items-center gap-4">
       <div class="w-12 h-12 rounded-2xl bg-[#EBF6E0] text-[#4D9830] flex items-center justify-center shrink-0">
         <i data-lucide="users" class="w-6 h-6"></i>
       </div>
       <div>
-        <span class="text-xs font-semibold text-[#9AB880] uppercase tracking-wider block">Total Pengurus</span>
+        <span class="text-xs font-semibold text-stone-500 uppercase tracking-wider block">Total Pengurus</span>
         <span class="text-2xl font-extrabold text-[#1A2D10] tracking-tight">{{ $totalPengurus ?? $pengurusList->count() }}</span>
         <span class="text-[11px] text-[#4A6030] block mt-0.5 font-medium">Tercatat di Database</span>
       </div>
     </div>
 
     <!-- Card 2: Pengurus Inti (Ketua) -->
-    <div class="p-5 rounded-[18px] bg-white border border-[#E4F0D6] shadow-2xs hover:shadow-xs transition-shadow flex items-center gap-4">
+    <div class="p-5 rounded-[18px] bg-white border border-stone-200 shadow-2xs hover:shadow-xs transition-shadow flex items-center gap-4">
       <div class="w-12 h-12 rounded-2xl bg-amber-50 text-[#F4A020] flex items-center justify-center shrink-0">
         <i data-lucide="shield-check" class="w-6 h-6"></i>
       </div>
       <div>
-        <span class="text-xs font-semibold text-[#9AB880] uppercase tracking-wider block">Ketua Kelompok</span>
+        <span class="text-xs font-semibold text-stone-500 uppercase tracking-wider block">Ketua Kelompok</span>
         <span class="text-2xl font-extrabold text-[#1A2D10] tracking-tight">{{ $ketuaCount ?? 0 }}</span>
         <span class="text-[11px] text-[#4A6030] block mt-0.5 font-medium">Pimpinan Poktan</span>
       </div>
     </div>
 
     <!-- Card 3: Kelompok Tani Binaan -->
-    <div class="p-5 rounded-[18px] bg-white border border-[#E4F0D6] shadow-2xs hover:shadow-xs transition-shadow flex items-center gap-4">
+    <div class="p-5 rounded-[18px] bg-white border border-stone-200 shadow-2xs hover:shadow-xs transition-shadow flex items-center gap-4">
       <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
         <i data-lucide="sprout" class="w-6 h-6"></i>
       </div>
       <div>
-        <span class="text-xs font-semibold text-[#9AB880] uppercase tracking-wider block">Kelompok Tani</span>
+        <span class="text-xs font-semibold text-stone-500 uppercase tracking-wider block">Kelompok Tani</span>
         <span class="text-2xl font-extrabold text-[#1A2D10] tracking-tight">{{ $kelompokList->count() }} Poktan</span>
         <span class="text-[11px] text-[#4A6030] block mt-0.5 font-medium">Wilayah Binaan</span>
       </div>
     </div>
 
     <!-- Card 4: Status Aktif -->
-    <div class="p-5 rounded-[18px] bg-white border border-[#E4F0D6] shadow-2xs hover:shadow-xs transition-shadow flex items-center gap-4">
+    <div class="p-5 rounded-[18px] bg-white border border-stone-200 shadow-2xs hover:shadow-xs transition-shadow flex items-center gap-4">
       <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
         <i data-lucide="user-check" class="w-6 h-6"></i>
       </div>
       <div>
-        <span class="text-xs font-semibold text-[#9AB880] uppercase tracking-wider block">Status Aktif</span>
+        <span class="text-xs font-semibold text-stone-500 uppercase tracking-wider block">Status Aktif</span>
         <span class="text-xl font-extrabold text-[#1A2D10] tracking-tight">{{ $aktifCount ?? 0 }} Orang</span>
         <span class="text-[11px] text-emerald-600 font-semibold block mt-0.5">● Siap Bertugas</span>
       </div>
@@ -108,21 +108,21 @@
   </div>
 
   <!-- ==================== 3. FILTER & SEARCH TOOLBAR ==================== -->
-  <div class="p-4 sm:p-5 rounded-[20px] bg-white border border-[#E4F0D6] shadow-2xs space-y-3">
+  <div class="p-4 sm:p-5 rounded-[20px] bg-white border border-stone-200 shadow-2xs space-y-3">
     <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
 
       <!-- Search Box (Col 4) -->
       <div class="md:col-span-4 relative">
-        <i data-lucide="search" class="w-4 h-4 text-[#9AB880] absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+        <i data-lucide="search" class="w-4 h-4 text-stone-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
         <input type="text" id="search-input" onkeyup="filterTable()"
           placeholder="Cari nama, NIK, username, atau ID..."
-          class="w-full h-11 pl-10 pr-4 rounded-xl border border-[#C5DFB0] bg-[#F5F8F1]/40 text-slate-800 placeholder-[#9AB880] text-xs sm:text-sm focus:outline-none focus:bg-white focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all">
+          class="w-full h-11 pl-10 pr-4 rounded-xl border border-stone-300 bg-stone-50/40 text-slate-800 placeholder-[#9AB880] text-xs sm:text-sm focus:outline-none focus:bg-white focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all">
       </div>
 
       <!-- Filter Jabatan (Col 3) -->
       <div class="md:col-span-3">
         <select id="filter-jabatan" onchange="filterTable()"
-          class="w-full h-11 px-3.5 rounded-xl border border-[#C5DFB0] bg-[#F5F8F1]/40 text-xs sm:text-sm text-slate-700 font-medium focus:outline-none focus:bg-white focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all cursor-pointer">
+          class="w-full h-11 px-3.5 rounded-xl border border-stone-300 bg-stone-50/40 text-xs sm:text-sm text-slate-700 font-medium focus:outline-none focus:bg-white focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all cursor-pointer">
           <option value="">Semua Jabatan</option>
           <option value="Ketua">Ketua Kelompok</option>
           <option value="Sekretaris">Sekretaris</option>
@@ -136,7 +136,7 @@
       <!-- Filter Kelompok Tani (Col 3) -->
       <div class="md:col-span-3">
         <select id="filter-poktan" onchange="filterTable()"
-          class="w-full h-11 px-3.5 rounded-xl border border-[#C5DFB0] bg-[#F5F8F1]/40 text-xs sm:text-sm text-slate-700 font-medium focus:outline-none focus:bg-white focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all cursor-pointer">
+          class="w-full h-11 px-3.5 rounded-xl border border-stone-300 bg-stone-50/40 text-xs sm:text-sm text-slate-700 font-medium focus:outline-none focus:bg-white focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all cursor-pointer">
           <option value="">Semua Kelompok Tani</option>
           @foreach($kelompokList as $k)
             <option value="{{ $k->id_kelompok }}">{{ $k->nama_kelompok }}</option>
@@ -147,7 +147,7 @@
       <!-- Filter Status (Col 2) -->
       <div class="md:col-span-2">
         <select id="filter-status" onchange="filterTable()"
-          class="w-full h-11 px-3.5 rounded-xl border border-[#C5DFB0] bg-[#F5F8F1]/40 text-xs sm:text-sm text-slate-700 font-medium focus:outline-none focus:bg-white focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all cursor-pointer">
+          class="w-full h-11 px-3.5 rounded-xl border border-stone-300 bg-stone-50/40 text-xs sm:text-sm text-slate-700 font-medium focus:outline-none focus:bg-white focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all cursor-pointer">
           <option value="">Semua Status</option>
           <option value="Aktif">Aktif</option>
           <option value="Tidak Aktif">Tidak Aktif</option>
@@ -158,13 +158,13 @@
   </div>
 
   <!-- ==================== 4. DATA TABLE ==================== -->
-  <div class="bg-white rounded-[20px] border border-[#E4F0D6] shadow-2xs overflow-hidden">
+  <div class="bg-white rounded-[20px] border border-stone-200 shadow-2xs overflow-hidden">
     
     <div class="overflow-x-auto">
       <table class="w-full text-left border-collapse text-xs sm:text-sm" id="pengurus-table">
         <!-- Table Header -->
         <thead>
-          <tr class="bg-[#F5F8F1] border-b border-[#E4F0D6] text-[#1A2D10] font-bold tracking-wider uppercase text-[11px]">
+          <tr class="bg-stone-50 border-b border-stone-200 text-[#1A2D10] font-bold tracking-wider uppercase text-[11px]">
             <th class="py-3.5 px-4 text-center w-12">No</th>
             <th class="py-3.5 px-4">Pengurus</th>
             <th class="py-3.5 px-4">Jabatan</th>
@@ -178,7 +178,7 @@
         <!-- Table Body (Loaded from database table `pengguna`) -->
         <tbody class="divide-y divide-[#E4F0D6]/60 text-slate-700" id="table-body">
           @forelse($pengurusList as $index => $p)
-            <tr class="hover:bg-[#F5F8F1]/50 transition-colors pengurus-row"
+            <tr class="hover:bg-stone-50/50 transition-colors pengurus-row"
                 data-id="{{ $p->id_pengguna }}"
                 data-nama="{{ $p->nama }}"
                 data-jabatan="{{ $p->jabatan ?? '-' }}"
@@ -205,7 +205,7 @@
                   @if($p->foto_profil)
                     <img src="{{ asset($p->foto_profil) }}" alt="{{ $p->nama }}"
                       loading="lazy" decoding="async"
-                      class="w-10 h-10 rounded-full object-cover border border-[#C5DFB0] shadow-2xs shrink-0">
+                      class="w-10 h-10 rounded-full object-cover border border-stone-300 shadow-2xs shrink-0">
                   @else
                     <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#4D9830] to-[#72BE4A] text-white font-bold flex items-center justify-center text-xs shrink-0 border border-emerald-200">
                       {{ strtoupper(substr($p->nama, 0, 2)) }}
@@ -213,7 +213,7 @@
                   @endif
                   <div>
                     <div class="font-bold text-[#1A2D10] text-sm item-nama">{{ $p->nama }}</div>
-                    <div class="flex items-center gap-1.5 text-[11px] text-[#9AB880] mt-0.5">
+                    <div class="flex items-center gap-1.5 text-[11px] text-stone-500 mt-0.5">
                       <span>@<span>{{ $p->username }}</span></span>
                     </div>
                   </div>
@@ -225,7 +225,7 @@
                 @php
                   $jabatan = $p->jabatan ?? 'Pengurus';
                   $badgeClasses = match($jabatan) {
-                    'Ketua' => 'bg-[#EBF6E0] text-[#4D9830] border-[#C5DFB0]',
+                    'Ketua' => 'bg-[#EBF6E0] text-[#4D9830] border-stone-300',
                     'Sekretaris' => 'bg-blue-50 text-blue-700 border-blue-200',
                     'Bendahara' => 'bg-amber-50 text-amber-700 border-amber-200',
                     default => 'bg-emerald-50 text-emerald-800 border-emerald-200',
@@ -243,7 +243,7 @@
                     <i data-lucide="sprout" class="w-3.5 h-3.5 text-[#4D9830] shrink-0"></i>
                     <span>{{ $p->kelompokTani->nama_kelompok }}</span>
                   </div>
-                  <div class="text-[11px] text-[#9AB880] truncate max-w-xs mt-0.5">
+                  <div class="text-[11px] text-stone-500 truncate max-w-xs mt-0.5">
                     {{ $p->kelompokTani->alamat }}
                   </div>
                 @else
@@ -314,11 +314,11 @@
           @empty
             <tr id="empty-row-initial">
               <td colspan="7" class="py-12 px-4 text-center text-slate-400">
-                <div class="w-12 h-12 mx-auto rounded-full bg-[#F5F8F1] text-[#9AB880] flex items-center justify-center mb-2">
+                <div class="w-12 h-12 mx-auto rounded-full bg-stone-50 text-stone-500 flex items-center justify-center mb-2">
                   <i data-lucide="users" class="w-6 h-6"></i>
                 </div>
                 <p class="font-bold text-[#1A2D10]">Belum ada data pengurus</p>
-                <p class="text-xs text-[#9AB880] mt-0.5">Klik tombol "+ Tambah Pengurus" di atas untuk menambahkan pengurus baru.</p>
+                <p class="text-xs text-stone-500 mt-0.5">Klik tombol "+ Tambah Pengurus" di atas untuk menambahkan pengurus baru.</p>
               </td>
             </tr>
           @endforelse
@@ -332,7 +332,7 @@
         <i data-lucide="search-x" class="w-6 h-6"></i>
       </div>
       <h3 class="text-sm font-bold text-[#1A2D10]">Tidak ada pengurus ditemukan</h3>
-      <p class="text-xs text-[#9AB880] mt-0.5">Coba sesuaikan kata kunci pencarian, jabatan, atau filter kelompok tani.</p>
+      <p class="text-xs text-stone-500 mt-0.5">Coba sesuaikan kata kunci pencarian, jabatan, atau filter kelompok tani.</p>
       <button type="button" onclick="resetFilters()"
         class="mt-3 px-3.5 py-1.5 rounded-xl bg-[#EBF6E0] text-xs font-semibold text-[#4D9830] hover:bg-[#dff0d0] transition-colors cursor-pointer">
         Reset Pencarian
@@ -340,18 +340,18 @@
     </div>
 
     <!-- Table Pagination Footer -->
-    <div class="p-4 sm:p-5 border-t border-[#E4F0D6] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs sm:text-sm text-slate-600">
-      <div class="font-medium text-[#9AB880]">
+    <div class="p-4 sm:p-5 border-t border-stone-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs sm:text-sm text-slate-600">
+      <div class="font-medium text-stone-500">
         Menampilkan <span class="font-bold text-[#1A2D10]">1</span> - <span id="showing-count" class="font-bold text-[#1A2D10]">{{ $pengurusList->count() }}</span> dari <span class="font-bold text-[#1A2D10]">{{ $totalPengurus ?? $pengurusList->count() }}</span> pengurus
       </div>
       <div class="flex items-center gap-1.5 self-end sm:self-auto">
-        <button type="button" disabled class="px-3 py-1.5 rounded-lg border border-[#E4F0D6] bg-white text-slate-400 text-xs font-medium cursor-not-allowed">
+        <button type="button" disabled class="px-3 py-1.5 rounded-lg border border-stone-200 bg-white text-slate-400 text-xs font-medium cursor-not-allowed">
           Sebelumnya
         </button>
         <button type="button" class="w-8 h-8 rounded-lg bg-[#4D9830] text-white text-xs font-bold flex items-center justify-center shadow-xs">
           1
         </button>
-        <button type="button" disabled class="px-3 py-1.5 rounded-lg border border-[#E4F0D6] bg-white text-slate-400 text-xs font-medium cursor-not-allowed">
+        <button type="button" disabled class="px-3 py-1.5 rounded-lg border border-stone-200 bg-white text-slate-400 text-xs font-medium cursor-not-allowed">
           Selanjutnya
         </button>
       </div>
@@ -363,17 +363,17 @@
 
 <!-- ==================== 5. MODAL TAMBAH PENGURUS (CREATE ONLY) ==================== -->
 <div id="modal-tambah" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden flex items-center justify-center p-4">
-  <div class="bg-white w-full max-w-xl rounded-[22px] border border-[#E4F0D6] shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+  <div class="bg-white w-full max-w-xl rounded-[22px] border border-stone-200 shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
     
     <!-- Modal Header -->
-    <div class="px-6 py-4 border-b border-[#E4F0D6] flex items-center justify-between bg-[#F5F8F1]">
+    <div class="px-6 py-4 border-b border-stone-200 flex items-center justify-between bg-stone-50">
       <div class="flex items-center gap-2.5">
         <div class="w-8 h-8 rounded-xl bg-[#EBF6E0] text-[#4D9830] flex items-center justify-center">
           <i data-lucide="user-plus" class="w-4 h-4"></i>
         </div>
         <div>
           <h3 class="text-base font-bold text-[#1A2D10]">Tambah Data Pengurus</h3>
-          <p class="text-xs text-[#9AB880]">Simpan data pengurus ke database pengguna</p>
+          <p class="text-xs text-stone-500">Simpan data pengurus ke database pengguna</p>
         </div>
       </div>
       <button onclick="closeModalTambah()" class="p-1 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-white transition-colors cursor-pointer" aria-label="Tutup">
@@ -408,7 +408,7 @@
           Nama Lengkap Pengurus <span class="text-red-500">*</span>
         </label>
         <input type="text" name="nama" id="form-nama" required pattern="[\p{L} .-]+" title="Nama hanya boleh berisi huruf, spasi, titik, dan strip." placeholder="Contoh: Bpk. Sutrisno, S.P." value="{{ old('nama') }}"
-          class="w-full h-10.5 px-3.5 rounded-xl border border-[#C5DFB0] bg-white text-slate-800 placeholder-[#9AB880] focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all">
+          class="w-full h-10.5 px-3.5 rounded-xl border border-stone-300 bg-white text-slate-800 placeholder-[#9AB880] focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all">
       </div>
 
       <!-- Grid 2 Cols: Jabatan & Kelompok Tani -->
@@ -419,7 +419,7 @@
             Jabatan Pengurus <span class="text-red-500">*</span>
           </label>
           <select name="jabatan" id="form-jabatan" required
-            class="w-full h-10.5 px-3.5 rounded-xl border border-[#C5DFB0] bg-white text-slate-800 focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all cursor-pointer">
+            class="w-full h-10.5 px-3.5 rounded-xl border border-stone-300 bg-white text-slate-800 focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all cursor-pointer">
             <option value="">Pilih Jabatan</option>
             <option value="Ketua" {{ old('jabatan') === 'Ketua' ? 'selected' : '' }}>Ketua Kelompok</option>
             <option value="Sekretaris" {{ old('jabatan') === 'Sekretaris' ? 'selected' : '' }}>Sekretaris</option>
@@ -436,7 +436,7 @@
             Kelompok Tani <span class="text-red-500">*</span>
           </label>
           <select name="id_kelompok" id="form-kelompok" required
-            class="w-full h-10.5 px-3.5 rounded-xl border border-[#C5DFB0] bg-white text-slate-800 focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all cursor-pointer">
+            class="w-full h-10.5 px-3.5 rounded-xl border border-stone-300 bg-white text-slate-800 focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all cursor-pointer">
             <option value="">Pilih Kelompok Tani</option>
             @foreach($kelompokList as $k)
               <option value="{{ $k->id_kelompok }}" {{ old('id_kelompok') === $k->id_kelompok ? 'selected' : '' }}>
@@ -454,14 +454,14 @@
             NIK (16 Digit)
           </label>
           <input type="text" name="nik" id="form-nik" required inputmode="numeric" pattern="[0-9]{16}" minlength="16" maxlength="16" title="NIK harus tepat 16 digit angka." placeholder="3302xxxxxxxxxxxx" value="{{ old('nik') }}"
-            class="w-full h-10.5 px-3.5 rounded-xl border border-[#C5DFB0] bg-white text-slate-800 placeholder-[#9AB880] focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all">
+            class="w-full h-10.5 px-3.5 rounded-xl border border-stone-300 bg-white text-slate-800 placeholder-[#9AB880] focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all">
         </div>
         <div>
           <label for="form-telepon" class="block font-semibold text-[#1A2D10] mb-1">
             No. WhatsApp / HP
           </label>
           <input type="tel" name="no_telepon" id="form-telepon" required inputmode="numeric" pattern="[0-9]{11,15}" minlength="11" maxlength="15" title="Nomor WhatsApp / HP harus 11 sampai 15 digit angka." placeholder="08xxxxxxxxxx" value="{{ old('no_telepon') }}"
-            class="w-full h-10.5 px-3.5 rounded-xl border border-[#C5DFB0] bg-white text-slate-800 placeholder-[#9AB880] focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all">
+            class="w-full h-10.5 px-3.5 rounded-xl border border-stone-300 bg-white text-slate-800 placeholder-[#9AB880] focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all">
         </div>
       </div>
 
@@ -472,7 +472,7 @@
             Username Login <span class="text-red-500">*</span>
           </label>
           <input type="text" name="username" id="form-username" required placeholder="sutrisno123" value="{{ old('username') }}"
-            class="w-full h-10.5 px-3.5 rounded-xl border border-[#C5DFB0] bg-white text-slate-800 placeholder-[#9AB880] focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all">
+            class="w-full h-10.5 px-3.5 rounded-xl border border-stone-300 bg-white text-slate-800 placeholder-[#9AB880] focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all">
           <span id="form-username-feedback" class="text-[11px] mt-1 hidden"></span>
         </div>
         <div>
@@ -480,7 +480,7 @@
             Password Login <span class="text-red-500">*</span>
           </label>
           <input type="password" name="password" id="form-password" required placeholder="Minimal 6 karakter"
-            class="w-full h-10.5 px-3.5 rounded-xl border border-[#C5DFB0] bg-white text-slate-800 placeholder-[#9AB880] focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all">
+            class="w-full h-10.5 px-3.5 rounded-xl border border-stone-300 bg-white text-slate-800 placeholder-[#9AB880] focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all">
         </div>
       </div>
 
@@ -491,14 +491,14 @@
             Alamat Email
           </label>
           <input type="email" name="email" id="form-email" pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}" title="Format email tidak valid. Contoh: nama@gmail.com (tidak boleh ada angka atau karakter lain setelah ekstensi domain seperti .com)" placeholder="pengurus@pawontani.id" value="{{ old('email') }}"
-            class="w-full h-10.5 px-3.5 rounded-xl border border-[#C5DFB0] bg-white text-slate-800 placeholder-[#9AB880] focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all">
+            class="w-full h-10.5 px-3.5 rounded-xl border border-stone-300 bg-white text-slate-800 placeholder-[#9AB880] focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all">
         </div>
         <div>
           <label for="form-status" class="block font-semibold text-[#1A2D10] mb-1">
             Status Pengurus <span class="text-red-500">*</span>
           </label>
           <select name="status" id="form-status" required
-            class="w-full h-10.5 px-3.5 rounded-xl border border-[#C5DFB0] bg-white text-slate-800 focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all cursor-pointer">
+            class="w-full h-10.5 px-3.5 rounded-xl border border-stone-300 bg-white text-slate-800 focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all cursor-pointer">
             <option value="Aktif" {{ old('status', 'Aktif') === 'Aktif' ? 'selected' : '' }}>Aktif</option>
             <option value="Tidak Aktif" {{ old('status') === 'Tidak Aktif' ? 'selected' : '' }}>Tidak Aktif</option>
           </select>
@@ -509,21 +509,21 @@
       <div>
         <label for="form-alamat" class="block font-semibold text-[#1A2D10] mb-1">Alamat Tempat Tinggal</label>
         <textarea name="alamat" id="form-alamat" rows="2" required placeholder="Dusun, RT/RW, Desa, Kecamatan..."
-          class="w-full p-3 rounded-xl border border-[#C5DFB0] bg-white text-slate-800 placeholder-[#9AB880] focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all resize-none">{{ old('alamat') }}</textarea>
+          class="w-full p-3 rounded-xl border border-stone-300 bg-white text-slate-800 placeholder-[#9AB880] focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all resize-none">{{ old('alamat') }}</textarea>
       </div>
 
       <!-- Foto Profil Upload -->
       <div>
         <label for="form-foto" class="block font-semibold text-[#1A2D10] mb-1">Foto Profil (Opsional)</label>
         <input type="file" name="foto_profil" id="form-foto" accept="image/*"
-          class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#EBF6E0] file:text-[#4D9830] hover:file:bg-[#dff0d0] file:cursor-pointer border border-[#C5DFB0] rounded-xl p-1 bg-white cursor-pointer">
-        <p class="text-[11px] text-[#9AB880] mt-1">Format: JPG, PNG, WEBP (Maksimal 2MB).</p>
+          class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#EBF6E0] file:text-[#4D9830] hover:file:bg-[#dff0d0] file:cursor-pointer border border-stone-300 rounded-xl p-1 bg-white cursor-pointer">
+        <p class="text-[11px] text-stone-500 mt-1">Format: JPG, PNG, WEBP (Maksimal 2MB).</p>
       </div>
 
       <!-- Modal Footer Buttons -->
-      <div class="pt-3 border-t border-[#E4F0D6] flex items-center justify-end gap-2.5">
+      <div class="pt-3 border-t border-stone-200 flex items-center justify-end gap-2.5">
         <button type="button" onclick="closeModalTambah()"
-          class="px-4 py-2.5 rounded-xl border border-[#C5DFB0] text-[#4A6030] hover:bg-[#F5F8F1] font-semibold transition-colors cursor-pointer">
+          class="px-4 py-2.5 rounded-xl border border-stone-300 text-[#4A6030] hover:bg-stone-50 font-semibold transition-colors cursor-pointer">
           Batal
         </button>
         <button type="submit"
@@ -538,9 +538,9 @@
 
 <!-- ==================== 6. MODAL DETAIL PENGURUS ==================== -->
 <div id="modal-detail" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden flex items-center justify-center p-4">
-  <div class="bg-white w-full max-w-md rounded-[22px] border border-[#E4F0D6] shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+  <div class="bg-white w-full max-w-md rounded-[22px] border border-stone-200 shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
     
-    <div class="px-6 py-4 border-b border-[#E4F0D6] flex items-center justify-between bg-[#F5F8F1]">
+    <div class="px-6 py-4 border-b border-stone-200 flex items-center justify-between bg-stone-50">
       <h3 class="text-base font-bold text-[#1A2D10] flex items-center gap-2">
         <i data-lucide="user" class="w-4 h-4 text-[#4D9830]"></i>
         <span>Detail Profil Pengurus</span>
@@ -551,14 +551,14 @@
     </div>
 
     <div class="p-6 space-y-4 text-xs sm:text-sm">
-      <div class="flex items-center gap-3.5 pb-4 border-b border-[#E4F0D6]">
+      <div class="flex items-center gap-3.5 pb-4 border-b border-stone-200">
         <div id="detail-avatar-container" class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#4D9830] to-[#72BE4A] text-white font-bold text-base flex items-center justify-center shadow-xs overflow-hidden shrink-0">
           <span id="detail-initial">P</span>
         </div>
         <div>
           <h4 id="detail-nama" class="text-base font-bold text-[#1A2D10]">-</h4>
           <div class="flex items-center gap-2 mt-0.5">
-            <span id="detail-jabatan-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EBF6E0] text-[#4D9830] border border-[#C5DFB0]">
+            <span id="detail-jabatan-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#EBF6E0] text-[#4D9830] border border-stone-300">
               Ketua
             </span>
             <span id="detail-status-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -570,28 +570,28 @@
 
       <div class="space-y-2.5">
         <div class="flex justify-between py-1 border-b border-slate-100">
-          <span class="text-[#9AB880]">Kelompok Tani</span>
+          <span class="text-stone-500">Kelompok Tani</span>
           <span id="detail-poktan" class="font-semibold text-[#1A2D10]">-</span>
         </div>
         <div class="flex justify-between py-1 border-b border-slate-100">
-          <span class="text-[#9AB880]">Username</span>
+          <span class="text-stone-500">Username</span>
           <span id="detail-username" class="font-semibold text-slate-800">-</span>
         </div>
         <div class="flex justify-between py-1 border-b border-slate-100">
-          <span class="text-[#9AB880]">NIK</span>
+          <span class="text-stone-500">NIK</span>
           <span id="detail-nik" class="font-semibold text-slate-800 font-mono">-</span>
         </div>
         <div class="flex justify-between py-1 border-b border-slate-100">
-          <span class="text-[#9AB880]">No. Telepon</span>
+          <span class="text-stone-500">No. Telepon</span>
           <span id="detail-telepon" class="font-semibold text-slate-800">-</span>
         </div>
         <div class="flex justify-between py-1 border-b border-slate-100">
-          <span class="text-[#9AB880]">Email</span>
+          <span class="text-stone-500">Email</span>
           <span id="detail-email" class="font-semibold text-slate-800">-</span>
         </div>
         <div class="py-1">
-          <span class="text-[#9AB880] block mb-1">Alamat Tempat Tinggal</span>
-          <p id="detail-alamat" class="font-medium text-slate-700 leading-relaxed bg-[#F5F8F1] p-2.5 rounded-xl border border-[#E4F0D6]">
+          <span class="text-stone-500 block mb-1">Alamat Tempat Tinggal</span>
+          <p id="detail-alamat" class="font-medium text-slate-700 leading-relaxed bg-stone-50 p-2.5 rounded-xl border border-stone-200">
             -
           </p>
         </div>
@@ -599,7 +599,7 @@
 
       <div class="pt-2 flex items-center justify-end gap-2.5">
         <button type="button" onclick="closeModalDetail()"
-          class="px-4 py-2 rounded-xl border border-[#C5DFB0] text-[#4A6030] hover:bg-[#F5F8F1] font-semibold transition-colors cursor-pointer">
+          class="px-4 py-2 rounded-xl border border-stone-300 text-[#4A6030] hover:bg-stone-50 font-semibold transition-colors cursor-pointer">
           Tutup
         </button>
         <button type="button" onclick="editFromDetail()"
@@ -614,17 +614,17 @@
 
 <!-- ==================== 7. MODAL EDIT PENGURUS ==================== -->
 <div id="modal-edit" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden flex items-center justify-center p-4">
-  <div class="bg-white w-full max-w-xl rounded-[22px] border border-[#E4F0D6] shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+  <div class="bg-white w-full max-w-xl rounded-[22px] border border-stone-200 shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
     
     <!-- Modal Header -->
-    <div class="px-6 py-4 border-b border-[#E4F0D6] flex items-center justify-between bg-[#F5F8F1]">
+    <div class="px-6 py-4 border-b border-stone-200 flex items-center justify-between bg-stone-50">
       <div class="flex items-center gap-2.5">
         <div class="w-8 h-8 rounded-xl bg-[#EBF6E0] text-[#4D9830] flex items-center justify-center">
           <i data-lucide="edit-3" class="w-4 h-4"></i>
         </div>
         <div>
           <h3 class="text-base font-bold text-[#1A2D10]">Edit Data Pengurus</h3>
-          <p class="text-xs text-[#9AB880]">Perbarui informasi dan penugasan kelompok tani</p>
+          <p class="text-xs text-stone-500">Perbarui informasi dan penugasan kelompok tani</p>
         </div>
       </div>
       <button type="button" onclick="closeModalEdit()" class="p-1 text-slate-400 hover:text-slate-700 rounded-lg hover:bg-white transition-colors cursor-pointer" aria-label="Tutup">
@@ -659,7 +659,7 @@
           Nama Lengkap Pengurus <span class="text-red-500">*</span>
         </label>
         <input type="text" name="nama" id="edit-nama" required pattern="[\p{L} .-]+" title="Nama hanya boleh berisi huruf, spasi, titik, dan strip." placeholder="Contoh: Bpk. Sutrisno, S.P."
-          class="w-full h-10.5 px-3.5 rounded-xl border border-[#C5DFB0] bg-white text-slate-800 placeholder-[#9AB880] focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all">
+          class="w-full h-10.5 px-3.5 rounded-xl border border-stone-300 bg-white text-slate-800 placeholder-[#9AB880] focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all">
       </div>
 
       <!-- Grid 2 Cols: Jabatan & Kelompok Tani -->
@@ -670,7 +670,7 @@
             Jabatan Pengurus <span class="text-red-500">*</span>
           </label>
           <select name="jabatan" id="edit-jabatan" required
-            class="w-full h-10.5 px-3.5 rounded-xl border border-[#C5DFB0] bg-white text-slate-800 focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all cursor-pointer">
+            class="w-full h-10.5 px-3.5 rounded-xl border border-stone-300 bg-white text-slate-800 focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all cursor-pointer">
             <option value="">Pilih Jabatan</option>
             <option value="Ketua">Ketua Kelompok</option>
             <option value="Sekretaris">Sekretaris</option>
@@ -687,7 +687,7 @@
             Kelompok Tani <span class="text-red-500">*</span>
           </label>
           <select name="id_kelompok" id="edit-kelompok" required
-            class="w-full h-10.5 px-3.5 rounded-xl border border-[#C5DFB0] bg-white text-slate-800 focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all cursor-pointer">
+            class="w-full h-10.5 px-3.5 rounded-xl border border-stone-300 bg-white text-slate-800 focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all cursor-pointer">
             <option value="">Pilih Kelompok Tani</option>
             @foreach($kelompokList as $k)
               <option value="{{ $k->id_kelompok }}">{{ $k->nama_kelompok }}</option>
@@ -703,14 +703,14 @@
             NIK (16 Digit)
           </label>
           <input type="text" name="nik" id="edit-nik" required inputmode="numeric" pattern="[0-9]{16}" minlength="16" maxlength="16" title="NIK harus tepat 16 digit angka." placeholder="3302xxxxxxxxxxxx"
-            class="w-full h-10.5 px-3.5 rounded-xl border border-[#C5DFB0] bg-white text-slate-800 placeholder-[#9AB880] focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all font-mono">
+            class="w-full h-10.5 px-3.5 rounded-xl border border-stone-300 bg-white text-slate-800 placeholder-[#9AB880] focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all font-mono">
         </div>
         <div>
           <label for="edit-telepon" class="block font-semibold text-[#1A2D10] mb-1">
             No. WhatsApp / HP
           </label>
           <input type="tel" name="no_telepon" id="edit-telepon" required inputmode="numeric" pattern="[0-9]{11,15}" minlength="11" maxlength="15" title="Nomor WhatsApp / HP harus 11 sampai 15 digit angka."
-            class="w-full h-10.5 px-3.5 rounded-xl border border-[#C5DFB0] bg-white text-slate-800 placeholder-[#9AB880] focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all">
+            class="w-full h-10.5 px-3.5 rounded-xl border border-stone-300 bg-white text-slate-800 placeholder-[#9AB880] focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all">
         </div>
       </div>
 
@@ -721,7 +721,7 @@
             Username Login <span class="text-red-500">*</span>
           </label>
           <input type="text" name="username" id="edit-username" required placeholder="sutrisno123"
-            class="w-full h-10.5 px-3.5 rounded-xl border border-[#C5DFB0] bg-white text-slate-800 placeholder-[#9AB880] focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all">
+            class="w-full h-10.5 px-3.5 rounded-xl border border-stone-300 bg-white text-slate-800 placeholder-[#9AB880] focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all">
           <span id="edit-username-feedback" class="text-[11px] mt-1 hidden"></span>
         </div>
         <div>
@@ -729,7 +729,7 @@
             Password Baru <span class="text-xs font-normal text-slate-400">(Opsional)</span>
           </label>
           <input type="password" name="password" id="edit-password" placeholder="Kosongkan jika tidak diubah"
-            class="w-full h-10.5 px-3.5 rounded-xl border border-[#C5DFB0] bg-white text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all">
+            class="w-full h-10.5 px-3.5 rounded-xl border border-stone-300 bg-white text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all">
         </div>
       </div>
 
@@ -740,14 +740,14 @@
             Alamat Email
           </label>
           <input type="email" name="email" id="edit-email" pattern="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}" title="Format email tidak valid. Contoh: nama@gmail.com (tidak boleh ada angka atau karakter lain setelah ekstensi domain seperti .com)" placeholder="pengurus@pawontani.id"
-            class="w-full h-10.5 px-3.5 rounded-xl border border-[#C5DFB0] bg-white text-slate-800 placeholder-[#9AB880] focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all">
+            class="w-full h-10.5 px-3.5 rounded-xl border border-stone-300 bg-white text-slate-800 placeholder-[#9AB880] focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all">
         </div>
         <div>
           <label for="edit-status" class="block font-semibold text-[#1A2D10] mb-1">
             Status Pengurus <span class="text-red-500">*</span>
           </label>
           <select name="status" id="edit-status" required
-            class="w-full h-10.5 px-3.5 rounded-xl border border-[#C5DFB0] bg-white text-slate-800 focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all cursor-pointer">
+            class="w-full h-10.5 px-3.5 rounded-xl border border-stone-300 bg-white text-slate-800 focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all cursor-pointer">
             <option value="Aktif">Aktif</option>
             <option value="Tidak Aktif">Tidak Aktif</option>
           </select>
@@ -758,29 +758,29 @@
       <div>
         <label for="edit-alamat" class="block font-semibold text-[#1A2D10] mb-1">Alamat Tempat Tinggal</label>
         <textarea name="alamat" id="edit-alamat" rows="2" required placeholder="Dusun, RT/RW, Desa, Kecamatan..."
-          class="w-full p-3 rounded-xl border border-[#C5DFB0] bg-white text-slate-800 placeholder-[#9AB880] focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all resize-none"></textarea>
+          class="w-full p-3 rounded-xl border border-stone-300 bg-white text-slate-800 placeholder-[#9AB880] focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all resize-none"></textarea>
       </div>
 
       <!-- Foto Profil Upload -->
       <div>
         <label for="edit-foto" class="block font-semibold text-[#1A2D10] mb-1">Foto Profil (Ganti jika diperlukan)</label>
         <div class="flex items-center gap-3">
-          <div id="edit-foto-preview-box" class="w-11 h-11 rounded-xl bg-[#F5F8F1] border border-[#C5DFB0] overflow-hidden flex items-center justify-center shrink-0">
-            <i data-lucide="user" class="w-5 h-5 text-[#9AB880]" id="edit-foto-icon"></i>
+          <div id="edit-foto-preview-box" class="w-11 h-11 rounded-xl bg-stone-50 border border-stone-300 overflow-hidden flex items-center justify-center shrink-0">
+            <i data-lucide="user" class="w-5 h-5 text-stone-500" id="edit-foto-icon"></i>
             <img id="edit-foto-img" src="" alt="Foto Profil" class="w-full h-full object-cover hidden">
           </div>
           <div class="flex-1">
             <input type="file" name="foto_profil" id="edit-foto" accept="image/*"
-              class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#EBF6E0] file:text-[#4D9830] hover:file:bg-[#dff0d0] file:cursor-pointer border border-[#C5DFB0] rounded-xl p-1 bg-white cursor-pointer">
+              class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#EBF6E0] file:text-[#4D9830] hover:file:bg-[#dff0d0] file:cursor-pointer border border-stone-300 rounded-xl p-1 bg-white cursor-pointer">
           </div>
         </div>
-        <p class="text-[11px] text-[#9AB880] mt-1">Kosongkan jika tidak ingin mengubah foto profil.</p>
+        <p class="text-[11px] text-stone-500 mt-1">Kosongkan jika tidak ingin mengubah foto profil.</p>
       </div>
 
       <!-- Modal Footer Buttons -->
-      <div class="pt-3 border-t border-[#E4F0D6] flex items-center justify-end gap-2.5">
+      <div class="pt-3 border-t border-stone-200 flex items-center justify-end gap-2.5">
         <button type="button" onclick="closeModalEdit()"
-          class="px-4 py-2.5 rounded-xl border border-[#C5DFB0] text-[#4A6030] hover:bg-[#F5F8F1] font-semibold transition-colors cursor-pointer">
+          class="px-4 py-2.5 rounded-xl border border-stone-300 text-[#4A6030] hover:bg-stone-50 font-semibold transition-colors cursor-pointer">
           Batal
         </button>
         <button type="submit"
@@ -1106,7 +1106,7 @@
     window.print();
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
+  function initPengurusPage() {
     if (window.lucide) {
       lucide.createIcons();
     }
@@ -1222,6 +1222,12 @@
         }
       });
     });
-  });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPengurusPage);
+  } else {
+    initPengurusPage();
+  }
 </script>
 @endsection

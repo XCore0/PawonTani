@@ -7,7 +7,7 @@
 
   <!-- ==================== FLASH ALERT NOTIFICATION ==================== -->
   @if(session('success'))
-    <div id="flash-banner" class="flex items-center justify-between p-4 rounded-2xl bg-[#EBF6E0] border border-[#C5DFB0] text-[#1A2D10] text-xs sm:text-sm shadow-xs transition-all">
+    <div id="flash-banner" class="flex items-center justify-between p-4 rounded-2xl bg-[#EBF6E0] border border-stone-300 text-[#1A2D10] text-xs sm:text-sm shadow-xs transition-all">
       <div class="flex items-center gap-3">
         <div class="w-8 h-8 rounded-xl bg-[#4D9830] text-white flex items-center justify-center shrink-0">
           <i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>
@@ -28,10 +28,10 @@
   <!-- ==================== 1. TOP HEADER & ACTION BUTTONS ==================== -->
   <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
     <div>
-      <h1 class="text-2xl sm:text-[28px] font-extrabold text-[#1A2D10] tracking-tight">
+      <h1 class="text-2xl sm:text-[28px] font-extrabold text-slate-900 tracking-tight">
         Kelompok Tani
       </h1>
-      <p class="text-xs sm:text-sm text-[#9AB880] mt-1 font-medium">
+      <p class="text-xs sm:text-sm text-stone-500 mt-1 font-medium">
         Kelola data kelompok tani yang terdaftar
       </p>
     </div>
@@ -40,28 +40,28 @@
     <div class="flex items-center gap-2.5 shrink-0">
       <!-- Cetak halaman yang sedang tampil -->
       <button type="button" onclick="exportData()"
-        class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-[#C5DFB0] bg-white text-xs sm:text-sm font-semibold text-[#4A6030] hover:bg-[#F5F8F1] transition-all shadow-2xs cursor-pointer">
-        <i data-lucide="printer" class="w-4 h-4 text-[#4D9830]"></i>
+        class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-stone-200 bg-white text-xs sm:text-sm font-semibold text-slate-700 hover:bg-stone-50 transition-all shadow-2xs cursor-pointer">
+        <i data-lucide="printer" class="w-4 h-4 text-stone-500"></i>
         <span>Cetak</span>
       </button>
 
       <!-- Ekspor Excel -->
       <button type="button" onclick="exportExcel()"
-        class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-[#C5DFB0] bg-[#EBF6E0] text-xs sm:text-sm font-semibold text-[#4D9830] hover:bg-[#e0f1d2] transition-all shadow-2xs cursor-pointer">
-        <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+        class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-amber-300/80 bg-amber-50 text-xs sm:text-sm font-bold text-amber-900 hover:bg-amber-100/80 transition-all shadow-2xs cursor-pointer">
+        <i data-lucide="file-spreadsheet" class="w-4 h-4 text-amber-700"></i>
         <span>Excel</span>
       </button>
 
       <!-- Ekspor PDF -->
       <button type="button" onclick="exportPdf()"
-        class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-[#C5DFB0] bg-white text-xs sm:text-sm font-semibold text-[#4A6030] hover:bg-[#F5F8F1] transition-all shadow-2xs cursor-pointer">
-        <i data-lucide="file-pdf" class="w-4 h-4 text-[#4D9830]"></i>
+        class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-stone-200 bg-white text-xs sm:text-sm font-semibold text-slate-700 hover:bg-stone-50 transition-all shadow-2xs cursor-pointer">
+        <i data-lucide="file-pdf" class="w-4 h-4 text-orange-600"></i>
         <span>PDF</span>
       </button>
 
-      <!-- + Tambah Kelompok Button (matching SVG: bg #4D9830, text white, plus icon) -->
+      <!-- + Tambah Kelompok Button -->
       <button type="button" onclick="openModalTambah()"
-        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#4D9830] hover:bg-[#3D8024] active:scale-[0.99] text-white text-xs sm:text-sm font-bold shadow-sm shadow-[#4D9830]/20 hover:shadow-md hover:shadow-[#4D9830]/30 transition-all cursor-pointer">
+        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-pawon-700 hover:bg-pawon-800 active:scale-[0.99] text-white text-xs sm:text-sm font-bold shadow-sm shadow-pawon-700/20 hover:shadow-md hover:shadow-pawon-700/30 transition-all cursor-pointer">
         <i data-lucide="plus" class="w-4 h-4 stroke-[2.5]"></i>
         <span>Tambah Kelompok</span>
       </button>
@@ -69,24 +69,24 @@
   </div>
 
   <!-- ==================== 2. MAIN CARD: FILTER TOOLBAR & TABLE ==================== -->
-  <div class="rounded-2xl bg-white border border-[#E4F0D6] shadow-[0_2px_12px_rgba(26,45,16,0.04)] overflow-hidden">
+  <div class="rounded-2xl bg-white border border-stone-200 shadow-[0_2px_12px_rgba(26,45,16,0.04)] overflow-hidden">
 
     <!-- Search & Filter Toolbar (matching SVG layout inside the card top) -->
-    <div class="p-4 sm:p-5 border-b border-[#F0F7E8] flex flex-col md:flex-row md:items-center justify-between gap-3.5">
+    <div class="p-4 sm:p-5 border-b border-stone-100 flex flex-col md:flex-row md:items-center justify-between gap-3.5">
       <div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
 
         <!-- Search Box -->
         <div class="relative w-full sm:w-[280px]">
-          <i data-lucide="search" class="w-4 h-4 text-[#9AB880] absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <i data-lucide="search" class="w-4 h-4 text-stone-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
           <input type="text" id="search-input" onkeyup="filterTable()"
             placeholder="Cari nama, alamat, atau ID..."
-            class="w-full h-10.5 pl-10 pr-4 rounded-xl border border-[#C5DFB0] bg-white text-slate-800 placeholder-[#9AB880] text-xs sm:text-sm focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all">
+            class="w-full h-10.5 pl-10 pr-4 rounded-xl border border-stone-300 bg-white text-slate-800 placeholder-[#9AB880] text-xs sm:text-sm focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all">
         </div>
 
         <!-- Filter Status Dropdown -->
         <div class="w-full sm:w-auto">
           <select id="filter-status" onchange="filterTable()"
-            class="w-full sm:w-[160px] h-10.5 px-3.5 rounded-xl border border-[#C5DFB0] bg-white text-xs sm:text-sm text-[#1A2D10] font-medium focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all cursor-pointer">
+            class="w-full sm:w-[160px] h-10.5 px-3.5 rounded-xl border border-stone-300 bg-white text-xs sm:text-sm text-[#1A2D10] font-medium focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all cursor-pointer">
             <option value="">Semua Status</option>
             <option value="Aktif">Aktif</option>
             <option value="Tidak Aktif">Tidak Aktif</option>
@@ -95,14 +95,14 @@
 
         <!-- Reset Button -->
         <button type="button" onclick="resetFilters()"
-          class="h-10.5 px-3 rounded-xl border border-[#C5DFB0] bg-white hover:bg-[#F5F8F1] text-[#4A6030] hover:text-[#1A2D10] flex items-center justify-center transition-colors cursor-pointer"
+          class="h-10.5 px-3 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-[#4A6030] hover:text-[#1A2D10] flex items-center justify-center transition-colors cursor-pointer"
           title="Reset Pencarian">
           <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
         </button>
       </div>
 
       <!-- Counter Info (matching SVG right-side text "X kelompok tani") -->
-      <div class="text-xs sm:text-sm text-[#9AB880] font-medium shrink-0 self-end md:self-center">
+      <div class="text-xs sm:text-sm text-stone-500 font-medium shrink-0 self-end md:self-center">
         <span id="counter-text" class="font-semibold text-[#4A6030]">{{ $kelompokList->count() }}</span> kelompok tani
       </div>
     </div>
@@ -110,9 +110,9 @@
     <!-- Data Table -->
     <div class="overflow-x-auto">
       <table class="w-full text-left border-collapse text-xs sm:text-sm" id="kelompok-table">
-        <!-- Table Header (matching SVG: bg #EBF6E0, text #4A6030, uppercase) -->
+        <!-- Table Header -->
         <thead>
-          <tr class="bg-[#EBF6E0] border-b border-[#E4F0D6] text-[#4A6030] font-bold tracking-wider uppercase text-[11px]">
+          <tr class="bg-[#FAF9F5] border-b border-stone-200 text-stone-600 font-bold tracking-wider uppercase text-[11px]">
             <th class="py-3.5 px-4 text-center w-12">No</th>
             <th class="py-3.5 px-4">Nama Kelompok</th>
             <th class="py-3.5 px-4">Alamat</th>
@@ -124,7 +124,7 @@
         <!-- Table Body (Loaded from PostgreSQL Database) -->
         <tbody class="divide-y divide-[#F0F7E8]" id="table-body">
           @forelse($kelompokList as $index => $item)
-            <tr class="table-row-item hover:bg-[#F5F8F1]/60 transition-colors"
+            <tr class="table-row-item hover:bg-stone-50/60 transition-colors"
                 data-id="{{ $item->id_kelompok }}"
                 data-nama="{{ $item->nama_kelompok }}"
                 data-alamat="{{ $item->alamat }}"
@@ -132,7 +132,7 @@
                 data-created="{{ $item->created_at ? $item->created_at->translatedFormat('d F Y, H:i') : '-' }}">
               
               <!-- NO -->
-              <td class="py-3.5 px-4 text-center font-medium text-[#9AB880] row-number">
+              <td class="py-3.5 px-4 text-center font-medium text-stone-500 row-number">
                 {{ $loop->iteration }}
               </td>
 
@@ -156,7 +156,7 @@
               <!-- STATUS -->
               <td class="py-3.5 px-4 item-status">
                 @if($item->status === 'Aktif')
-                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#EBF6E0] text-[#4D9830] border border-[#C5DFB0]">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#EBF6E0] text-[#4D9830] border border-stone-300">
                     <span class="w-1.5 h-1.5 rounded-full bg-[#4D9830]"></span>
                     Aktif
                   </span>
@@ -193,8 +193,8 @@
             </tr>
           @empty
             <tr id="initial-empty-row">
-              <td colspan="6" class="py-12 px-4 text-center text-[#9AB880]">
-                <div class="w-12 h-12 mx-auto rounded-full bg-[#F5F8F1] text-[#9AB880] flex items-center justify-center mb-2">
+              <td colspan="6" class="py-12 px-4 text-center text-stone-500">
+                <div class="w-12 h-12 mx-auto rounded-full bg-stone-50 text-stone-500 flex items-center justify-center mb-2">
                   <i data-lucide="inbox" class="w-6 h-6"></i>
                 </div>
                 <p class="font-bold text-[#1A2D10]">Belum ada data kelompok tani</p>
@@ -212,7 +212,7 @@
         <i data-lucide="search-x" class="w-7 h-7"></i>
       </div>
       <h3 class="text-sm font-bold text-[#1A2D10]">Tidak ada data kelompok tani ditemukan</h3>
-      <p class="text-xs text-[#9AB880] mt-1">Coba gunakan kata kunci pencarian atau filter status yang lain.</p>
+      <p class="text-xs text-stone-500 mt-1">Coba gunakan kata kunci pencarian atau filter status yang lain.</p>
       <button type="button" onclick="resetFilters()"
         class="mt-4 px-4 py-2 rounded-xl bg-[#EBF6E0] text-xs font-semibold text-[#4D9830] hover:bg-[#e0f1d2] transition-colors cursor-pointer">
         Reset Pencarian
@@ -220,15 +220,15 @@
     </div>
 
     <!-- Table Pagination Footer -->
-    <div class="p-4 sm:p-5 border-t border-[#F0F7E8] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs sm:text-sm text-[#4A6030]">
-      <span id="pagination-info" class="font-medium text-[#9AB880]">
+    <div class="p-4 sm:p-5 border-t border-stone-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs sm:text-sm text-[#4A6030]">
+      <span id="pagination-info" class="font-medium text-stone-500">
         Menampilkan <span class="font-bold text-[#1A2D10]">1</span> - <span id="showing-count" class="font-bold text-[#1A2D10]">{{ $kelompokList->count() }}</span> dari <span id="total-count" class="font-bold text-[#1A2D10]">{{ $kelompokList->count() }}</span> kelompok tani
       </span>
 
       <!-- Pagination Buttons -->
       <div class="flex items-center gap-1.5 self-end sm:self-auto">
         <button type="button" disabled
-          class="px-3 py-1.5 rounded-lg border border-[#E4F0D6] bg-white text-slate-400 text-xs font-medium cursor-not-allowed">
+          class="px-3 py-1.5 rounded-lg border border-stone-200 bg-white text-slate-400 text-xs font-medium cursor-not-allowed">
           Sebelumnya
         </button>
         <button type="button"
@@ -236,7 +236,7 @@
           1
         </button>
         <button type="button" disabled
-          class="px-3 py-1.5 rounded-lg border border-[#E4F0D6] bg-white text-slate-400 text-xs font-medium cursor-not-allowed">
+          class="px-3 py-1.5 rounded-lg border border-stone-200 bg-white text-slate-400 text-xs font-medium cursor-not-allowed">
           Selanjutnya
         </button>
       </div>
@@ -248,20 +248,20 @@
 
 <!-- ==================== 3. MODAL TAMBAH KELOMPOK TANI ==================== -->
 <div id="modal-tambah" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs transition-opacity duration-300">
-  <div class="w-full max-w-lg rounded-2xl bg-white border border-[#E4F0D6] shadow-xl overflow-hidden transform transition-transform duration-300 scale-95" id="modal-tambah-container">
+  <div class="w-full max-w-lg rounded-2xl bg-white border border-stone-200 shadow-xl overflow-hidden transform transition-transform duration-300 scale-95" id="modal-tambah-container">
     
     <!-- Modal Header -->
-    <div class="p-5 border-b border-[#F0F7E8] flex items-center justify-between bg-[#F5F8F1]">
+    <div class="p-5 border-b border-stone-100 flex items-center justify-between bg-stone-50">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-[#EBF6E0] text-[#4D9830] flex items-center justify-center font-bold">
           <i data-lucide="users" class="w-5 h-5"></i>
         </div>
         <div>
           <h3 class="text-base font-bold text-[#1A2D10]">Tambah Kelompok Tani</h3>
-          <p class="text-xs text-[#9AB880]">Input data kelompok tani ke database</p>
+          <p class="text-xs text-stone-500">Input data kelompok tani ke database</p>
         </div>
       </div>
-      <button type="button" onclick="closeModalTambah()" class="p-1 text-[#9AB880] hover:text-slate-700 rounded-lg hover:bg-white transition-colors cursor-pointer">
+      <button type="button" onclick="closeModalTambah()" class="p-1 text-stone-500 hover:text-slate-700 rounded-lg hover:bg-white transition-colors cursor-pointer">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
     </div>
@@ -290,7 +290,7 @@
           Nama Kelompok Tani <span class="text-red-500">*</span>
         </label>
         <input type="text" name="nama_kelompok" id="input-nama" required placeholder="Contoh: Kelompok Tani Maju Bersama"
-          class="w-full h-10.5 px-3.5 rounded-xl border border-[#C5DFB0] bg-white text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all">
+          class="w-full h-10.5 px-3.5 rounded-xl border border-stone-300 bg-white text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all">
       </div>
 
       <!-- Alamat Lengkap -->
@@ -299,7 +299,7 @@
           Alamat Lengkap <span class="text-red-500">*</span>
         </label>
         <textarea name="alamat" id="input-alamat" required rows="3" placeholder="Contoh: Desa Sukamaju, RT 02 / RW 04, Kec. Ciawi, Bogor"
-          class="w-full p-3.5 rounded-xl border border-[#C5DFB0] bg-white text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all resize-none"></textarea>
+          class="w-full p-3.5 rounded-xl border border-stone-300 bg-white text-xs sm:text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all resize-none"></textarea>
       </div>
 
       <!-- Status -->
@@ -308,16 +308,16 @@
           Status <span class="text-red-500">*</span>
         </label>
         <select name="status" id="input-status" required
-          class="w-full h-10.5 px-3.5 rounded-xl border border-[#C5DFB0] bg-white text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all cursor-pointer">
+          class="w-full h-10.5 px-3.5 rounded-xl border border-stone-300 bg-white text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all cursor-pointer">
           <option value="Aktif" selected>Aktif</option>
           <option value="Tidak Aktif">Tidak Aktif</option>
         </select>
       </div>
 
       <!-- Modal Footer Action -->
-      <div class="pt-4 border-t border-[#F0F7E8] flex items-center justify-end gap-2.5">
+      <div class="pt-4 border-t border-stone-100 flex items-center justify-end gap-2.5">
         <button type="button" onclick="closeModalTambah()"
-          class="px-4 py-2.5 rounded-xl border border-[#C5DFB0] bg-white text-xs font-semibold text-[#4A6030] hover:bg-[#F5F8F1] transition-colors cursor-pointer">
+          class="px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-xs font-semibold text-[#4A6030] hover:bg-stone-50 transition-colors cursor-pointer">
           Batal
         </button>
         <button type="submit"
@@ -332,20 +332,20 @@
 
 <!-- ==================== 4. MODAL EDIT KELOMPOK TANI ==================== -->
 <div id="modal-edit" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs transition-opacity duration-300">
-  <div class="w-full max-w-lg rounded-2xl bg-white border border-[#E4F0D6] shadow-xl overflow-hidden transform transition-transform duration-300 scale-95" id="modal-edit-container">
+  <div class="w-full max-w-lg rounded-2xl bg-white border border-stone-200 shadow-xl overflow-hidden transform transition-transform duration-300 scale-95" id="modal-edit-container">
     
     <!-- Modal Header -->
-    <div class="p-5 border-b border-[#F0F7E8] flex items-center justify-between bg-[#F5F8F1]">
+    <div class="p-5 border-b border-stone-100 flex items-center justify-between bg-stone-50">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-[#EBF6E0] text-[#4D9830] flex items-center justify-center font-bold">
           <i data-lucide="edit-3" class="w-5 h-5"></i>
         </div>
         <div>
           <h3 class="text-base font-bold text-[#1A2D10]">Edit Kelompok Tani</h3>
-          <p class="text-xs text-[#9AB880]" id="edit-header-sub">Perbarui informasi kelompok tani</p>
+          <p class="text-xs text-stone-500" id="edit-header-sub">Perbarui informasi kelompok tani</p>
         </div>
       </div>
-      <button type="button" onclick="closeModalEdit()" class="p-1 text-[#9AB880] hover:text-slate-700 rounded-lg hover:bg-white transition-colors cursor-pointer">
+      <button type="button" onclick="closeModalEdit()" class="p-1 text-stone-500 hover:text-slate-700 rounded-lg hover:bg-white transition-colors cursor-pointer">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
     </div>
@@ -377,7 +377,7 @@
           Nama Kelompok Tani <span class="text-red-500">*</span>
         </label>
         <input type="text" name="nama_kelompok" id="edit-nama" required
-          class="w-full h-10.5 px-3.5 rounded-xl border border-[#C5DFB0] bg-white text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all">
+          class="w-full h-10.5 px-3.5 rounded-xl border border-stone-300 bg-white text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all">
       </div>
 
       <!-- Alamat Lengkap -->
@@ -386,7 +386,7 @@
           Alamat Lengkap <span class="text-red-500">*</span>
         </label>
         <textarea name="alamat" id="edit-alamat" required rows="3"
-          class="w-full p-3.5 rounded-xl border border-[#C5DFB0] bg-white text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all resize-none"></textarea>
+          class="w-full p-3.5 rounded-xl border border-stone-300 bg-white text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all resize-none"></textarea>
       </div>
 
       <!-- Status -->
@@ -395,16 +395,16 @@
           Status <span class="text-red-500">*</span>
         </label>
         <select name="status" id="edit-status" required
-          class="w-full h-10.5 px-3.5 rounded-xl border border-[#C5DFB0] bg-white text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all cursor-pointer">
+          class="w-full h-10.5 px-3.5 rounded-xl border border-stone-300 bg-white text-xs sm:text-sm text-slate-800 focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all cursor-pointer">
           <option value="Aktif">Aktif</option>
           <option value="Tidak Aktif">Tidak Aktif</option>
         </select>
       </div>
 
       <!-- Modal Footer Action -->
-      <div class="pt-4 border-t border-[#F0F7E8] flex items-center justify-end gap-2.5">
+      <div class="pt-4 border-t border-stone-100 flex items-center justify-end gap-2.5">
         <button type="button" onclick="closeModalEdit()"
-          class="px-4 py-2.5 rounded-xl border border-[#C5DFB0] bg-white text-xs font-semibold text-[#4A6030] hover:bg-[#F5F8F1] transition-colors cursor-pointer">
+          class="px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-xs font-semibold text-[#4A6030] hover:bg-stone-50 transition-colors cursor-pointer">
           Batal
         </button>
         <button type="submit"
@@ -419,41 +419,41 @@
 
 <!-- ==================== 5. MODAL DETAIL KELOMPOK TANI ==================== -->
 <div id="modal-detail" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs transition-opacity duration-300">
-  <div class="w-full max-w-md rounded-2xl bg-white border border-[#E4F0D6] shadow-xl overflow-hidden transform transition-transform duration-300 scale-95" id="modal-detail-container">
-    <div class="p-5 border-b border-[#F0F7E8] flex items-center justify-between bg-[#F5F8F1]">
+  <div class="w-full max-w-md rounded-2xl bg-white border border-stone-200 shadow-xl overflow-hidden transform transition-transform duration-300 scale-95" id="modal-detail-container">
+    <div class="p-5 border-b border-stone-100 flex items-center justify-between bg-stone-50">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-[#EBF6E0] text-[#4D9830] flex items-center justify-center font-bold">
           <i data-lucide="info" class="w-5 h-5"></i>
         </div>
         <div>
           <h3 class="text-base font-bold text-[#1A2D10]">Detail Kelompok Tani</h3>
-          <p class="text-xs text-[#9AB880]">Informasi lengkap kelompok binaan</p>
+          <p class="text-xs text-stone-500">Informasi lengkap kelompok binaan</p>
         </div>
       </div>
-      <button type="button" onclick="closeModalDetail()" class="p-1 text-[#9AB880] hover:text-slate-700 rounded-lg hover:bg-white transition-colors cursor-pointer">
+      <button type="button" onclick="closeModalDetail()" class="p-1 text-stone-500 hover:text-slate-700 rounded-lg hover:bg-white transition-colors cursor-pointer">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
     </div>
 
     <div class="p-5 space-y-4 text-xs sm:text-sm">
-      <div class="p-4 rounded-xl bg-[#F5F8F1] border border-[#E4F0D6]">
-        <span class="text-[11px] font-semibold text-[#9AB880] uppercase tracking-wider block">Nama Kelompok Tani</span>
+      <div class="p-4 rounded-xl bg-stone-50 border border-stone-200">
+        <span class="text-[11px] font-semibold text-stone-500 uppercase tracking-wider block">Nama Kelompok Tani</span>
         <h4 id="detail-nama" class="text-base font-bold text-[#1A2D10] mt-1">-</h4>
         <div class="mt-2.5">
-          <span id="detail-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#EBF6E0] text-[#4D9830] border border-[#C5DFB0]">
+          <span id="detail-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#EBF6E0] text-[#4D9830] border border-stone-300">
             <span class="w-1.5 h-1.5 rounded-full bg-[#4D9830]"></span>
             Aktif
           </span>
         </div>
       </div>
 
-      <div class="p-3.5 rounded-xl border border-[#E4F0D6] bg-white space-y-1">
-        <span class="text-[11px] text-[#9AB880] block font-semibold uppercase tracking-wider">Alamat / Lokasi</span>
+      <div class="p-3.5 rounded-xl border border-stone-200 bg-white space-y-1">
+        <span class="text-[11px] text-stone-500 block font-semibold uppercase tracking-wider">Alamat / Lokasi</span>
         <p id="detail-alamat" class="text-[#1A2D10] font-medium leading-relaxed">-</p>
       </div>
 
-      <div class="p-3.5 rounded-xl border border-[#E4F0D6] bg-white space-y-1">
-        <span class="text-[11px] text-[#9AB880] block font-semibold uppercase tracking-wider">Waktu Pendaftaran</span>
+      <div class="p-3.5 rounded-xl border border-stone-200 bg-white space-y-1">
+        <span class="text-[11px] text-stone-500 block font-semibold uppercase tracking-wider">Waktu Pendaftaran</span>
         <p id="detail-created" class="text-[#4A6030] font-medium">-</p>
       </div>
 
@@ -670,7 +670,7 @@
     const badge = document.getElementById('detail-status-badge');
     if (badge) {
       if (status === 'Aktif') {
-        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#EBF6E0] text-[#4D9830] border border-[#C5DFB0]';
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#EBF6E0] text-[#4D9830] border border-stone-300';
         badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-[#4D9830]"></span>Aktif';
       } else {
         badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200';
@@ -753,7 +753,7 @@
     window.open(buildExportUrl(@json(route('admin.kelompok.export.pdf'))), '_blank', 'noopener');
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
+  function initKelompokPage() {
     if (window.lucide) {
       lucide.createIcons();
     }
@@ -829,6 +829,12 @@
         }
       });
     });
-  });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initKelompokPage);
+  } else {
+    initKelompokPage();
+  }
 </script>
 @endsection

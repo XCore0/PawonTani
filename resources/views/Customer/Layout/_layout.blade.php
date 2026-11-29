@@ -23,10 +23,10 @@
   <link rel="stylesheet" href="{{ asset('css/style.css') }}?v=2.0">
 </head>
 
-<body class="font-sans antialiased bg-[#F5F8F1] text-slate-800 selection:bg-pawon-100 selection:text-pawon-900 flex flex-col min-h-screen">
+<body class="font-sans antialiased bg-[#FAF9F5] text-slate-800 selection:bg-amber-100 selection:text-amber-900 flex flex-col min-h-screen">
 
   <!-- ==================== 1. NAVBAR CUSTOMER ==================== -->
-  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#E4F0D6]">
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-stone-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between gap-4 h-16 sm:h-18 lg:h-20">
 
@@ -34,7 +34,7 @@
         <a href="{{ route('marketplace.home') }}" class="flex items-center gap-2.5 sm:gap-3 shrink-0 group">
           <img src="{{ asset('images/Logo2.png') }}" alt="Logo PawonTani"
             class="h-8 sm:h-10 lg:h-11 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]">
-          <span class="hidden lg:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold leading-none whitespace-nowrap bg-pawon-100 text-pawon-800 border border-[#C5DFB0]">
+          <span class="hidden lg:inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold leading-none whitespace-nowrap bg-amber-50 text-amber-900 border border-amber-300/80">
             Marketplace
           </span>
         </a>
@@ -66,8 +66,8 @@
         {{-- Tombol Aksi Kanan (Desktop) --}}
         <div class="hidden md:flex items-center gap-3 shrink-0">
           <a href="{{ route('home') }}"
-             class="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-bold text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 hover:border-slate-300 rounded-full transition-all duration-200">
-            <svg class="w-4 h-4 shrink-0 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+             class="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-bold text-pawon-800 bg-emerald-50 hover:bg-emerald-100/80 border border-emerald-200 rounded-full transition-all duration-200">
+            <svg class="w-4 h-4 shrink-0 text-pawon-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
             </svg>
             <span>Portal Utama</span>
@@ -94,7 +94,7 @@
     </div>
 
     {{-- Drawer Menu Mobile --}}
-    <div id="customer-mobile-menu" class="hidden md:hidden border-t border-[#E4F0D6] bg-white px-4 pt-2 pb-5 shadow-xl">
+    <div id="customer-mobile-menu" class="hidden md:hidden border-t border-stone-200/80 bg-white px-4 pt-2 pb-5 shadow-xl">
       <nav class="flex flex-col divide-y divide-slate-100" aria-label="Navigasi mobile">
         <a href="{{ route('marketplace.home') }}"
            class="flex items-center justify-between gap-3 px-2 py-3.5 text-[15px] font-semibold {{ $isBeranda ? 'text-pawon-700 font-bold' : 'text-slate-700' }}">

@@ -20,74 +20,68 @@
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest" defer></script>
 
-
   <style>
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: linear-gradient(135deg, #EBF6E0 0%, #F5F8F1 50%, #FDF9F0 100%);
+      background: linear-gradient(135deg, #FFFDF9 0%, #FBF9F4 50%, #FAF8F2 100%);
       min-height: 100vh;
-    }
-
-    /* Custom drop shadow matching SVG filter0_d_92_2 (dy=8, blur=20, #4D9830 at 12% opacity) */
-    .svg-card-shadow {
-      box-shadow: 0 8px 30px rgba(77, 152, 48, 0.12), 0 2px 8px rgba(77, 152, 48, 0.04);
     }
   </style>
 </head>
 
-<body class="min-h-screen flex flex-col justify-center items-center py-8 sm:py-12 px-4 relative overflow-x-hidden selection:bg-[#C5DFB0] selection:text-[#1A2D10]">
+<body class="min-h-screen flex flex-col justify-center items-center py-8 sm:py-12 px-4 relative overflow-x-hidden selection:bg-amber-100 selection:text-amber-900">
 
-  <!-- Atmospheric Background Ambient Elements (from SVG design) -->
-  <div class="fixed top-[-100px] right-[-60px] w-[400px] h-[400px] rounded-full bg-[#4D9830]/[0.06] blur-3xl pointer-events-none -z-10"></div>
-  <div class="fixed bottom-[-60px] left-[-60px] w-[320px] h-[320px] rounded-full bg-[#72BE4A]/[0.08] blur-3xl pointer-events-none -z-10"></div>
+  <!-- Atmospheric Background Ambient Elements -->
+  <div class="fixed top-[-100px] right-[-60px] w-[400px] h-[400px] rounded-full bg-amber-200/30 blur-3xl pointer-events-none -z-10"></div>
+  <div class="fixed bottom-[-60px] left-[-60px] w-[320px] h-[320px] rounded-full bg-emerald-200/25 blur-3xl pointer-events-none -z-10"></div>
 
-  <!-- Main Container (max-width 440px matching SVG width=440) -->
+  <!-- Main Container -->
   <div class="w-full max-w-[440px] flex flex-col items-center">
 
     <!-- Top Return to Home Button -->
     <div class="w-full mb-3 px-1 flex items-center justify-between">
       <a href="{{ route('home') }}"
-        class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4D9830] hover:text-[#3D8024] transition-all hover:-translate-x-0.5 group">
+        class="text-xs font-bold text-slate-700 hover:text-pawon-800 transition-colors inline-flex items-center gap-1.5 group">
         <i data-lucide="arrow-left" class="w-3.5 h-3.5 transition-transform group-hover:-translate-x-0.5"></i>
         <span>Kembali ke Beranda</span>
       </a>
-      <span class="text-[11px] font-medium text-[#9AB880]">PawonTani v1.0</span>
+      <span class="text-[11px] font-semibold text-amber-900 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200/80">PawonTani v1.0</span>
     </div>
 
-    <!-- Login Card (width: 440px, rounded-3xl / 20px, border #E4F0D6, white bg) -->
-    <div class="w-full bg-white rounded-[20px] border border-[#E4F0D6] svg-card-shadow px-8 py-9 sm:px-10 sm:py-10 relative">
+    <!-- Login Card -->
+    <div class="w-full bg-white rounded-3xl border border-stone-200/90 shadow-xl shadow-stone-900/5 px-8 py-9 sm:px-10 sm:py-10 relative">
 
-      <!-- Logo Section (Emblem photo uploaded by user) -->
+      <!-- Logo Section -->
       <div class="flex flex-col items-center text-center">
         <div class="relative group mb-3">
           <!-- Soft hover glow -->
-          <div class="absolute -inset-1.5 rounded-full bg-gradient-to-tr from-[#72BE4A]/20 to-[#4D9830]/20 blur-md opacity-70 group-hover:opacity-100 transition-opacity"></div>
+          <div class="absolute -inset-1.5 rounded-full bg-gradient-to-tr from-emerald-500/15 to-amber-500/15 blur-md opacity-70 group-hover:opacity-100 transition-opacity"></div>
           
-          <!-- Logo Image (Crisp, large and unobstructed) -->
+          <!-- Logo Image -->
           <img src="{{ asset('images/Logo.png') }}" alt="PawonTani Logo"
             class="relative w-20 h-20 sm:w-24 sm:h-24 object-contain drop-shadow-sm transition-transform duration-300 group-hover:scale-105">
         </div>
 
-        <!-- Headline & Subtitle (from SVG) -->
-        <h1 class="text-xl sm:text-[22px] font-bold tracking-tight text-[#1A2D10]">
+        <!-- Headline & Subtitle -->
+        <h1 class="text-2xl font-black text-slate-900 tracking-tight">
           Masuk ke PawonTani
         </h1>
-        <p class="text-xs sm:text-[13px] font-normal text-[#9AB880] mt-1">
+        <p class="text-xs sm:text-sm font-medium text-slate-500 mt-1">
           Sistem Informasi Kelompok Tani
         </p>
       </div>
 
       <!-- Optional Flash Notification Message -->
       @if(session('info'))
-        <div class="mt-4 p-3 rounded-lg bg-[#EBF6E0] border border-[#C5DFB0] text-[#1A2D10] text-xs flex items-center gap-2">
-          <i data-lucide="info" class="w-4 h-4 text-[#4D9830] shrink-0"></i>
+        <div class="mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-xs flex items-center gap-2">
+          <i data-lucide="info" class="w-4 h-4 text-amber-700 shrink-0"></i>
           <span>{{ session('info') }}</span>
         </div>
       @endif
 
       <!-- Error Messages -->
       @if($errors->any())
-        <div class="mt-4 p-3 rounded-lg bg-red-50 border border-red-200 text-red-800 text-xs flex items-start gap-2">
+        <div class="mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs flex items-start gap-2">
           <i data-lucide="alert-circle" class="w-4 h-4 text-red-600 shrink-0 mt-0.5"></i>
           <div>
             @foreach($errors->all() as $error)
@@ -101,29 +95,29 @@
       <form id="login-form" method="POST" action="{{ route('login') }}" class="mt-6 space-y-4">
         @csrf
 
-        <!-- Email / Username Input (from SVG: label with red asterisk, rounded-lg border #C5DFB0) -->
+        <!-- Email / Username Input -->
         <div>
-          <label for="login" class="block text-xs font-semibold text-[#1A2D10] mb-1.5">
-            Email / Username <span class="text-[#DC2626]">*</span>
+          <label for="login" class="block text-xs font-bold text-slate-800 mb-1.5">
+            Email / Username <span class="text-red-600">*</span>
           </label>
           <input type="text" id="login" name="login" required autocomplete="username"
             placeholder="Masukkan email atau username"
-            class="w-full h-[44px] px-3.5 rounded-lg border border-[#C5DFB0] bg-white text-slate-800 placeholder-[#9AB880] text-xs sm:text-sm focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all">
+            class="w-full h-[46px] px-3.5 rounded-xl border border-stone-200 bg-stone-50/50 text-slate-900 placeholder-slate-400 text-xs sm:text-sm focus:bg-white focus:border-pawon-700 focus:ring-3 focus:ring-pawon-700/15 transition-all">
         </div>
 
-        <!-- Password Input (from SVG: label with red asterisk, eye toggle icon, rounded-lg border #C5DFB0) -->
+        <!-- Password Input -->
         <div>
-          <label for="password" class="block text-xs font-semibold text-[#1A2D10] mb-1.5">
-            Password <span class="text-[#DC2626]">*</span>
+          <label for="password" class="block text-xs font-bold text-slate-800 mb-1.5">
+            Password <span class="text-red-600">*</span>
           </label>
           <div class="relative">
             <input type="password" id="password" name="password" required autocomplete="current-password"
               placeholder="Masukkan password"
-              class="w-full h-[44px] px-3.5 pr-10 rounded-lg border border-[#C5DFB0] bg-white text-slate-800 placeholder-[#9AB880] text-xs sm:text-sm focus:outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 transition-all">
+              class="w-full h-[46px] px-3.5 pr-10 rounded-xl border border-stone-200 bg-stone-50/50 text-slate-900 placeholder-slate-400 text-xs sm:text-sm focus:bg-white focus:border-pawon-700 focus:ring-3 focus:ring-pawon-700/15 transition-all">
             
             <!-- Eye Toggle Button -->
             <button type="button" id="toggle-password"
-              class="absolute right-3 top-1/2 -translate-y-1/2 text-[#9AB880] hover:text-[#4D9830] focus:outline-none transition-colors p-1"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-pawon-700 focus:outline-none transition-colors p-1"
               aria-label="Tampilkan / Sembunyikan Password">
               <i data-lucide="eye" id="eye-icon" class="w-4 h-4"></i>
               <i data-lucide="eye-off" id="eye-off-icon" class="w-4 h-4 hidden"></i>
@@ -131,33 +125,33 @@
           </div>
         </div>
 
-        <!-- Options: Ingat saya & Lupa Password? (from SVG) -->
+        <!-- Options: Ingat saya & Lupa Password? -->
         <div class="flex items-center justify-between pt-0.5">
           <label class="flex items-center gap-2 cursor-pointer select-none">
             <input type="checkbox" name="remember" id="remember"
-              class="w-3.5 h-3.5 rounded border-[#C5DFB0] text-[#4D9830] accent-[#4D9830] focus:ring-[#4D9830]/30 cursor-pointer">
-            <span class="text-xs font-medium text-[#4A6030]">Ingat saya</span>
+              class="w-4 h-4 rounded border-stone-300 text-pawon-700 accent-pawon-700 focus:ring-pawon-700/30 cursor-pointer">
+            <span class="text-xs font-semibold text-slate-700">Ingat saya</span>
           </label>
 
           <a href="#" onclick="alert('Silakan hubungi Pengurus / Admin Kelompok Tani Anda untuk mereset kata sandi.'); return false;"
-            class="text-xs font-semibold text-[#4D9830] hover:text-[#3D8024] hover:underline transition-colors">
+            class="text-xs font-bold text-amber-700 hover:text-amber-800 hover:underline transition-colors">
             Lupa Password?
           </a>
         </div>
 
-        <!-- Submit Button: Masuk (from SVG: bg #4D9830, rounded-lg, height ~46px, text white font-bold) -->
+        <!-- Submit Button: Masuk -->
         <div class="pt-2">
           <button type="submit" id="submit-btn"
-            class="w-full h-[46px] rounded-lg bg-[#4D9830] hover:bg-[#3D8024] active:scale-[0.99] text-white font-bold text-sm shadow-sm hover:shadow transition-all flex items-center justify-center gap-2 cursor-pointer">
+            class="w-full h-[48px] rounded-xl bg-pawon-700 hover:bg-pawon-800 active:scale-[0.99] text-white font-extrabold text-sm shadow-md shadow-pawon-700/25 transition-all flex items-center justify-center gap-2 cursor-pointer">
             <span>Masuk</span>
           </button>
         </div>
       </form>
 
-      <!-- Bottom Separator & Copyright Line (exactly from SVG) -->
-      <div class="mt-8 pt-5 border-t border-[#E4F0D6] text-center">
-        <p class="text-[11px] text-[#9AB880] tracking-wide">
-          &copy; 2024 PawonTani. Sistem Informasi Kelompok Tani.
+      <!-- Bottom Separator & Copyright Line -->
+      <div class="mt-8 pt-5 border-t border-stone-100 text-center">
+        <p class="text-[11px] text-slate-400 tracking-wide">
+          &copy; 2026 PawonTani. Sistem Informasi Kelompok Tani.
         </p>
       </div>
 
@@ -165,9 +159,9 @@
 
     <!-- Sub-footer Support Link -->
     <div class="mt-4 text-center">
-      <p class="text-xs text-[#7A9860]">
+      <p class="text-xs text-slate-500">
         Belum terdaftar?
-        <a href="{{ route('home') }}#kontak" class="font-semibold text-[#4D9830] hover:text-[#3D8024] hover:underline">
+        <a href="{{ route('home') }}#kontak" class="font-bold text-pawon-700 hover:text-pawon-800 hover:underline">
           Hubungi Pengurus Kelompok Tani
         </a>
       </p>

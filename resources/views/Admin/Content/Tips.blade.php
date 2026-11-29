@@ -21,7 +21,7 @@
 
   <!-- ==================== FLASH NOTIFICATIONS ==================== -->
   @if(session('success'))
-    <div id="flash-banner" class="flex items-center justify-between p-4 rounded-2xl bg-[#EBF6E0] border border-[#C5DFB0] text-[#1A2D10] text-xs sm:text-sm shadow-xs transition-all animate-fadeIn">
+    <div id="flash-banner" class="flex items-center justify-between p-4 rounded-2xl bg-[#EBF6E0] border border-stone-300 text-[#1A2D10] text-xs sm:text-sm shadow-xs transition-all animate-fadeIn">
       <div class="flex items-center gap-3">
         <div class="w-8 h-8 rounded-xl bg-[#4D9830] text-white flex items-center justify-center shrink-0">
           <i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>
@@ -48,7 +48,7 @@
       </div>
       <div>
         <h1 class="text-xl font-extrabold tracking-tight text-[#1A2D10] sm:text-2xl">Manajemen Tips</h1>
-        <p class="mt-1 text-xs font-medium text-[#9AB880]">Kelola tips praktis, panduan cepat, dan trik budidaya pertanian.</p>
+        <p class="mt-1 text-xs font-medium text-stone-500">Kelola tips praktis, panduan cepat, dan trik budidaya pertanian.</p>
       </div>
     </div>
 
@@ -82,21 +82,21 @@
   </div>
 
   <!-- ==================== 3. MAIN CARD: FILTER & TIPS TABLE ==================== -->
-  <div class="overflow-hidden rounded-2xl border border-[#C5DFB0] bg-white shadow-2xs">
+  <div class="overflow-hidden rounded-2xl border border-stone-300 bg-white shadow-2xs">
     
     <!-- Filter Toolbar -->
-    <div class="flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between border-b border-[#F0F7E8]">
+    <div class="flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between border-b border-stone-100">
       <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
         <!-- Search Input with icon -->
         <div class="relative">
-          <i data-lucide="search" class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9AB880]"></i>
+          <i data-lucide="search" class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-stone-500"></i>
           <input type="search" id="tips-search" placeholder="Cari judul tips..."
-            class="h-9 w-full rounded-lg border border-[#C5DFB0] bg-white pl-9 pr-3 text-xs text-slate-700 outline-none transition focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 sm:w-56">
+            class="h-9 w-full rounded-lg border border-stone-300 bg-white pl-9 pr-3 text-xs text-slate-700 outline-none transition focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20 sm:w-56">
         </div>
 
         <!-- Filter Kategori Tips -->
         <select id="tips-filter-category"
-          class="h-9 rounded-lg border border-[#C5DFB0] bg-white px-3 text-xs text-slate-700 outline-none focus:border-[#4D9830] transition cursor-pointer">
+          class="h-9 rounded-lg border border-stone-300 bg-white px-3 text-xs text-slate-700 outline-none focus:border-[#4D9830] transition cursor-pointer">
           <option value="">Semua Kategori</option>
           <option value="Budidaya Tanaman">Budidaya Tanaman</option>
           <option value="Hama & Penyakit">Hama & Penyakit</option>
@@ -108,7 +108,7 @@
 
         <!-- Filter Status -->
         <select id="tips-filter-status"
-          class="h-9 rounded-lg border border-[#C5DFB0] bg-white px-3 text-xs text-slate-700 outline-none focus:border-[#4D9830] transition cursor-pointer">
+          class="h-9 rounded-lg border border-stone-300 bg-white px-3 text-xs text-slate-700 outline-none focus:border-[#4D9830] transition cursor-pointer">
           <option value="">Semua Status</option>
           <option value="Publik">Publik</option>
           <option value="Draft">Draft</option>
@@ -116,7 +116,7 @@
       </div>
 
       <!-- Live Count -->
-      <span class="text-xs text-[#9AB880]">
+      <span class="text-xs text-stone-500">
         <strong id="tips-count" class="font-bold text-[#1A2D10]">{{ count($tips) }}</strong> tips
       </span>
     </div>
@@ -125,7 +125,7 @@
     <div class="overflow-x-auto">
       <table class="w-full min-w-[860px] border-collapse text-left text-xs" id="tips-table">
         <thead>
-          <tr class="bg-[#EBF6E0] text-[10px] font-bold uppercase tracking-wider text-[#4A6030]">
+          <tr class="bg-[#FAF9F5] border-b border-stone-200 text-[10px] font-bold uppercase tracking-wider text-stone-600">
             <th class="w-12 px-3 py-3 text-center">No</th>
             <th class="px-3 py-3">Judul & Inti Tips</th>
             <th class="w-36 px-3 py-3">Kategori</th>
@@ -150,7 +150,7 @@
               $tanggal = $tip->tanggal ?? null;
               $status = $tip->status ?? 'Publik';
 
-              $catStyle = $categoryColorMap[$kategori] ?? ['bg' => 'bg-[#EBF6E0]', 'text' => 'text-[#4D9830]', 'border' => 'border-[#C5DFB0]', 'icon' => 'lightbulb'];
+              $catStyle = $categoryColorMap[$kategori] ?? ['bg' => 'bg-[#EBF6E0]', 'text' => 'text-[#4D9830]', 'border' => 'border-stone-300', 'icon' => 'lightbulb'];
               
               // Check if image file actually exists locally
               $hasLocalImage = false;
@@ -165,7 +165,7 @@
                 }
               }
             @endphp
-            <tr class="transition-colors hover:bg-[#F5F8F1]/60 tips-row"
+            <tr class="transition-colors hover:bg-stone-50/60 tips-row"
                 data-id="{{ $idTips }}"
                 data-title="{{ strtolower($judul) }}"
                 data-category="{{ $kategori }}"
@@ -182,7 +182,7 @@
                 data-raw-created-at="{{ $tip->created_at ? $tip->created_at->format('d M Y') : '-' }}">
               
               <!-- No -->
-              <td class="px-3 py-3.5 text-center text-[#9AB880] font-medium row-number">
+              <td class="px-3 py-3.5 text-center text-stone-500 font-medium row-number">
                 {{ $index + 1 }}
               </td>
 
@@ -224,13 +224,13 @@
               <td class="px-3 py-3.5">
                 <div class="flex items-center gap-2">
                   @if($hasLocalImage)
-                    <img src="{{ $imageUrl }}" alt="{{ $judul }}" class="h-8 w-8 shrink-0 rounded-md object-cover border border-[#C5DFB0]">
+                    <img src="{{ $imageUrl }}" alt="{{ $judul }}" class="h-8 w-8 shrink-0 rounded-md object-cover border border-stone-300">
                   @else
                     <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[#FFF4D6] text-[#D97706] border border-[#F6E0B0]">
                       <i data-lucide="image" class="h-4 w-4"></i>
                     </span>
                   @endif
-                  <span class="max-w-16 truncate text-[10px] font-mono text-[#9AB880]" title="{{ basename($gambar) }}">
+                  <span class="max-w-16 truncate text-[10px] font-mono text-stone-500" title="{{ basename($gambar) }}">
                     {{ basename($gambar) }}
                   </span>
                 </div>
@@ -244,7 +244,7 @@
                     <span>{{ \Carbon\Carbon::parse($tanggal)->format('d M Y') }}</span>
                   </span>
                 @else
-                  <span class="font-mono text-[11px] text-[#9AB880]">-</span>
+                  <span class="font-mono text-[11px] text-stone-500">-</span>
                 @endif
               </td>
 
@@ -289,12 +289,12 @@
             </tr>
           @empty
             <tr id="tips-empty-row">
-              <td colspan="8" class="px-4 py-12 text-center text-xs text-[#9AB880]">
-                <div class="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-[#F5F8F1] text-[#9AB880]">
+              <td colspan="8" class="px-4 py-12 text-center text-xs text-stone-500">
+                <div class="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-stone-50 text-stone-500">
                   <i data-lucide="book-open" class="h-6 w-6"></i>
                 </div>
                 <p class="font-semibold text-slate-600">Belum ada tips pertanian yang tersimpan di database.</p>
-                <p class="mt-1 text-[11px] text-[#9AB880]">Klik tombol "+ Tambah Tips" untuk membuat tips pertama.</p>
+                <p class="mt-1 text-[11px] text-stone-500">Klik tombol "+ Tambah Tips" untuk membuat tips pertama.</p>
               </td>
             </tr>
           @endforelse
@@ -302,13 +302,13 @@
       </table>
 
       <!-- Empty State for JS Filter -->
-      <div id="tips-empty" class="hidden px-4 py-12 text-center text-xs text-[#9AB880]">
-        <div class="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-[#F5F8F1] text-[#9AB880]">
+      <div id="tips-empty" class="hidden px-4 py-12 text-center text-xs text-stone-500">
+        <div class="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-stone-50 text-stone-500">
           <i data-lucide="search-x" class="h-6 w-6"></i>
         </div>
         <p class="font-semibold text-slate-600">Tidak ada tips yang cocok dengan filter atau pencarian.</p>
-        <p class="mt-1 text-[11px] text-[#9AB880]">Coba atur ulang kata kunci pencarian atau ubah filter status & kategori.</p>
-        <button type="button" onclick="resetFilterTips()" class="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-[#C5DFB0] bg-white px-3 py-1.5 text-xs font-semibold text-[#4D9830] hover:bg-[#EBF6E0] transition cursor-pointer">
+        <p class="mt-1 text-[11px] text-stone-500">Coba atur ulang kata kunci pencarian atau ubah filter status & kategori.</p>
+        <button type="button" onclick="resetFilterTips()" class="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-[#4D9830] hover:bg-[#EBF6E0] transition cursor-pointer">
           <i data-lucide="rotate-ccw" class="h-3.5 w-3.5"></i>
           <span>Reset Filter</span>
         </button>
@@ -319,16 +319,16 @@
 
 <!-- ==================== 4. MODAL TAMBAH / EDIT TIPS (DATABASE FORM) ==================== -->
 <div id="modal-tips" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4 transition-opacity">
-  <div id="modal-tips-container" class="w-full max-w-xl rounded-2xl bg-white shadow-2xl border border-[#E4F0D6] overflow-hidden flex flex-col max-h-[90vh]">
+  <div id="modal-tips-container" class="w-full max-w-xl rounded-2xl bg-white shadow-2xl border border-stone-200 overflow-hidden flex flex-col max-h-[90vh]">
     <!-- Header -->
-    <div class="flex items-center justify-between border-b border-[#F0F7E8] px-5 py-4 bg-[#F5F8F1]">
+    <div class="flex items-center justify-between border-b border-stone-100 px-5 py-4 bg-stone-50">
       <div class="flex items-center gap-2.5">
         <div id="tips-modal-icon-box" class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#EBF6E0] text-[#4D9830]">
           <i id="tips-modal-icon" data-lucide="lightbulb" class="h-4 w-4"></i>
         </div>
         <div>
           <h2 id="tips-modal-title" class="text-sm font-bold text-[#1A2D10]">Tambah Tips Pertanian Baru</h2>
-          <p id="tips-modal-subtitle" class="text-[11px] text-[#9AB880]">Buat tips praktis dan trik budidaya untuk petani</p>
+          <p id="tips-modal-subtitle" class="text-[11px] text-stone-500">Buat tips praktis dan trik budidaya untuk petani</p>
         </div>
       </div>
       <button type="button" onclick="closeTipsModal()" class="rounded-lg p-1 text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer">
@@ -360,13 +360,13 @@
       <div>
         <label class="block font-semibold text-[#1A2D10] mb-1">Judul Tips <span class="text-red-500">*</span></label>
         <input type="text" name="judul" id="tips-judul" required minlength="5" maxlength="255" placeholder="Contoh: 5 Tips Mengatasi Hama Wereng Alami"
-          class="w-full h-9 rounded-lg border border-[#C5DFB0] px-3 text-xs text-slate-800 outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20">
+          class="w-full h-9 rounded-lg border border-stone-300 px-3 text-xs text-slate-800 outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20">
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
           <label class="block font-semibold text-[#1A2D10] mb-1">Kategori Tips <span class="text-red-500">*</span></label>
-          <select name="kategori" id="tips-kategori" required class="w-full h-9 rounded-lg border border-[#C5DFB0] px-3 text-xs text-slate-800 outline-none focus:border-[#4D9830]">
+          <select name="kategori" id="tips-kategori" required class="w-full h-9 rounded-lg border border-stone-300 px-3 text-xs text-slate-800 outline-none focus:border-[#4D9830]">
             <option value="Budidaya Tanaman">Budidaya Tanaman</option>
             <option value="Hama & Penyakit">Hama & Penyakit</option>
             <option value="Irigasi & Air">Irigasi & Air</option>
@@ -384,7 +384,7 @@
               <span>+ Tambah Baru</span>
             </button>
           </div>
-          <select id="tips-commodity" name="komoditas_id" class="w-full h-9 rounded-lg border border-[#C5DFB0] px-3 text-xs text-slate-800 outline-none focus:border-[#4D9830]">
+          <select id="tips-commodity" name="komoditas_id" class="w-full h-9 rounded-lg border border-stone-300 px-3 text-xs text-slate-800 outline-none focus:border-[#4D9830]">
             <option value="">Semua Komoditas (Umum)</option>
             @php
               $categoryIcons = [
@@ -410,36 +410,36 @@
       <div>
         <div class="flex items-center justify-between gap-3 mb-1">
           <label class="block font-semibold text-[#1A2D10]">Ringkasan / Inti Tips (1 Kalimat Actionable) <span class="text-red-500">*</span></label>
-          <span id="tips-ringkasan-count" class="text-[10px] text-[#9AB880]">0/1000</span>
+          <span id="tips-ringkasan-count" class="text-[10px] text-stone-500">0/1000</span>
         </div>
         <textarea name="ringkasan" id="tips-ringkasan" rows="2" required minlength="10" maxlength="1000" placeholder="Tuliskan rangkuman tips yang langsung bisa dipraktikkan petani..."
-          class="w-full rounded-lg border border-[#C5DFB0] p-2.5 text-xs text-slate-800 outline-none focus:border-[#4D9830]"></textarea>
+          class="w-full rounded-lg border border-stone-300 p-2.5 text-xs text-slate-800 outline-none focus:border-[#4D9830]"></textarea>
       </div>
 
       <div>
         <div class="flex items-center justify-between gap-3 mb-1">
           <label class="block font-semibold text-[#1A2D10]">Langkah-langkah / Rincian Tips <span class="text-red-500">*</span></label>
-          <span id="tips-isi-count" class="text-[10px] text-[#9AB880]">0 karakter</span>
+          <span id="tips-isi-count" class="text-[10px] text-stone-500">0 karakter</span>
         </div>
         <textarea name="isi" id="tips-isi" rows="4" required minlength="20" placeholder="1. Siapkan bahan...&#10;2. Aplikasikan di sore hari...&#10;3. Ulangi tiap 5 hari..."
-          class="w-full rounded-lg border border-[#C5DFB0] p-2.5 text-xs text-slate-800 outline-none focus:border-[#4D9830]"></textarea>
+          class="w-full rounded-lg border border-stone-300 p-2.5 text-xs text-slate-800 outline-none focus:border-[#4D9830]"></textarea>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
           <label class="block font-semibold text-[#1A2D10] mb-1">Upload File Gambar Ilustrasi</label>
           <input type="file" name="gambar_file" id="tips-gambar" accept=".jpg,.jpeg,.png,.webp,.svg,image/*"
-            class="w-full rounded-lg border border-[#C5DFB0] p-1.5 text-xs text-slate-700 file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-[#EBF6E0] file:text-[#4D9830] hover:file:bg-[#dff0cc] cursor-pointer">
-          <p class="mt-0.5 text-[10px] text-[#9AB880]">Format: JPG, JPEG, PNG, WEBP, SVG (Maks 2MB). Biarkan kosong jika tidak ingin mengubah.</p>
+            class="w-full rounded-lg border border-stone-300 p-1.5 text-xs text-slate-700 file:mr-2 file:py-1 file:px-2.5 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-[#EBF6E0] file:text-[#4D9830] hover:file:bg-[#dff0cc] cursor-pointer">
+          <p class="mt-0.5 text-[10px] text-stone-500">Format: JPG, JPEG, PNG, WEBP, SVG (Maks 2MB). Biarkan kosong jika tidak ingin mengubah.</p>
           <div id="tips-current-image" class="mt-2 hidden items-center gap-2">
-            <img id="tips-current-image-preview" src="" alt="Gambar tips" class="h-12 w-16 rounded-lg object-cover border border-[#E4F0D6]">
+            <img id="tips-current-image-preview" src="" alt="Gambar tips" class="h-12 w-16 rounded-lg object-cover border border-stone-200">
             <span class="text-[10px] text-[#6B7F5B]">Gambar saat ini. Upload baru untuk mengganti.</span>
           </div>
         </div>
 
         <div>
           <label class="block font-semibold text-[#1A2D10] mb-1">Status Publikasi <span class="text-red-500">*</span></label>
-          <select name="status" id="tips-status" required class="w-full h-9 rounded-lg border border-[#C5DFB0] px-3 text-xs text-slate-800 outline-none focus:border-[#4D9830]">
+          <select name="status" id="tips-status" required class="w-full h-9 rounded-lg border border-stone-300 px-3 text-xs text-slate-800 outline-none focus:border-[#4D9830]">
             <option value="Publik">Publik</option>
             <option value="Draft">Draft</option>
           </select>
@@ -447,9 +447,9 @@
       </div>
 
       <!-- Footer Buttons -->
-      <div class="flex items-center justify-end gap-2 pt-3 border-t border-[#F0F7E8]">
+      <div class="flex items-center justify-end gap-2 pt-3 border-t border-stone-100">
         <button type="button" onclick="closeTipsModal()"
-          class="rounded-xl border border-[#C5DFB0] px-4 py-2 text-xs font-semibold text-[#4A6030] hover:bg-[#F5F8F1] transition cursor-pointer">
+          class="rounded-xl border border-stone-300 px-4 py-2 text-xs font-semibold text-[#4A6030] hover:bg-stone-50 transition cursor-pointer">
           Batal
         </button>
         <button id="tips-submit-button" type="submit"
@@ -464,9 +464,9 @@
 
 <!-- ==================== 5. MODAL DETAIL TIPS ==================== -->
 <div id="modal-detail-tips" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4 transition-opacity">
-  <div class="w-full max-w-xl rounded-2xl bg-white shadow-2xl border border-[#E4F0D6] overflow-hidden flex flex-col max-h-[90vh]">
+  <div class="w-full max-w-xl rounded-2xl bg-white shadow-2xl border border-stone-200 overflow-hidden flex flex-col max-h-[90vh]">
     <!-- Header -->
-    <div class="flex items-center justify-between border-b border-[#F0F7E8] px-5 py-4 bg-[#F5F8F1]">
+    <div class="flex items-center justify-between border-b border-stone-100 px-5 py-4 bg-stone-50">
       <div class="flex items-center gap-2">
         <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-[#EBF6E0] text-[#4D9830]">
           <i data-lucide="lightbulb" class="h-4 w-4"></i>
@@ -488,7 +488,7 @@
         <span id="detail-status-badge" class="rounded-full px-2.5 py-1 text-[10px] font-bold bg-[#DFF7E7] text-[#287442]">
           Publik
         </span>
-        <span class="inline-flex items-center gap-1.5 rounded-full bg-[#F5F8F1] border border-[#E4F0D6] px-2.5 py-1 text-[10px] text-[#4A6030]">
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-stone-50 border border-stone-200 px-2.5 py-1 text-[10px] text-[#4A6030]">
           <i data-lucide="calendar" class="h-3 w-3 text-[#4D9830]"></i>
           <span class="font-medium text-[#6B7F5B]">Tanggal:</span>
           <span id="detail-date" class="font-mono font-semibold text-[#1A2D10]">-</span>
@@ -501,13 +501,13 @@
       </h3>
 
       <!-- Target & Komoditas Info -->
-      <div class="flex flex-wrap gap-4 p-3 rounded-xl bg-[#F5F8F1] border border-[#E4F0D6] text-[11px]">
+      <div class="flex flex-wrap gap-4 p-3 rounded-xl bg-stone-50 border border-stone-200 text-[11px]">
         <div>
-          <span class="text-[#9AB880] block text-[10px]">Komoditas Sasaran:</span>
+          <span class="text-stone-500 block text-[10px]">Komoditas Sasaran:</span>
           <strong id="detail-commodity" class="text-[#1A2D10] font-semibold">Padi Sawah</strong>
         </div>
         <div>
-          <span class="text-[#9AB880] block text-[10px]">Berkas Gambar:</span>
+          <span class="text-stone-500 block text-[10px]">Berkas Gambar:</span>
           <strong id="detail-image" class="font-mono text-[#4A6030]">wereng.jpg</strong>
         </div>
       </div>
@@ -527,14 +527,14 @@
           <i data-lucide="list-checks" class="h-4 w-4 text-[#4D9830]"></i>
           <span>Langkah-langkah & Panduan Aksi:</span>
         </h4>
-        <div id="detail-content" class="whitespace-pre-line rounded-xl border border-[#E4F0D6] bg-white p-3.5 text-xs text-[#4A6030] leading-relaxed"></div>
+        <div id="detail-content" class="whitespace-pre-line rounded-xl border border-stone-200 bg-white p-3.5 text-xs text-[#4A6030] leading-relaxed"></div>
       </div>
     </div>
 
     <!-- Footer -->
-    <div class="flex items-center justify-end gap-2 border-t border-[#F0F7E8] px-5 py-3 bg-[#F5F8F1]">
+    <div class="flex items-center justify-end gap-2 border-t border-stone-100 px-5 py-3 bg-stone-50">
       <button type="button" onclick="closeModal('modal-detail-tips')"
-        class="rounded-xl border border-[#C5DFB0] bg-white px-4 py-2 text-xs font-semibold text-[#4A6030] hover:bg-[#EBF6E0] transition cursor-pointer">
+        class="rounded-xl border border-stone-300 bg-white px-4 py-2 text-xs font-semibold text-[#4A6030] hover:bg-[#EBF6E0] transition cursor-pointer">
         Tutup
       </button>
       <button type="button" id="detail-btn-edit"
@@ -562,9 +562,9 @@
           Apakah Anda yakin ingin menghapus tips <span id="hapus-tips-title" class="font-bold text-[#1A2D10]"></span>? Tindakan ini akan menghapus data secara permanen dari database.
         </p>
       </div>
-      <div class="flex items-center justify-center gap-2 border-t border-[#F0F7E8] bg-[#F5F8F1] px-5 py-3.5">
+      <div class="flex items-center justify-center gap-2 border-t border-stone-100 bg-stone-50 px-5 py-3.5">
         <button type="button" onclick="closeModal('modal-hapus-tips')"
-          class="rounded-xl border border-[#C5DFB0] bg-white px-4 py-2 text-xs font-semibold text-[#4A6030] hover:bg-slate-100 transition cursor-pointer">
+          class="rounded-xl border border-stone-300 bg-white px-4 py-2 text-xs font-semibold text-[#4A6030] hover:bg-slate-100 transition cursor-pointer">
           Batal
         </button>
         <button type="submit"
@@ -579,15 +579,15 @@
 
 <!-- ==================== 7. MODAL TAMBAH KOMODITAS BARU (ADMIN PPL) ==================== -->
 <div id="modal-tambah-komoditas" class="fixed inset-0 z-[60] hidden flex items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4 transition-opacity">
-  <div class="w-full max-w-md rounded-2xl bg-white shadow-2xl border border-[#C5DFB0] overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-    <div class="flex items-center justify-between px-5 py-4 bg-[#F5F8F1] border-b border-[#C5DFB0]">
+  <div class="w-full max-w-md rounded-2xl bg-white shadow-2xl border border-stone-300 overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+    <div class="flex items-center justify-between px-5 py-4 bg-stone-50 border-b border-stone-300">
       <div class="flex items-center gap-2.5">
         <div class="w-8 h-8 rounded-lg bg-[#EBF6E0] text-[#4D9830] flex items-center justify-center">
           <i data-lucide="sprout" class="w-4 h-4"></i>
         </div>
         <div>
           <h3 class="font-bold text-sm text-[#1A2D10]">Tambah Tanaman Baru</h3>
-          <p class="text-[11px] text-[#9AB880]">Daftarkan komoditas tanaman budidaya baru</p>
+          <p class="text-[11px] text-stone-500">Daftarkan komoditas tanaman budidaya baru</p>
         </div>
       </div>
       <button type="button" onclick="closeModal('modal-tambah-komoditas')" class="text-slate-400 hover:text-slate-600 p-1 cursor-pointer">
@@ -607,13 +607,13 @@
           title="Nama komoditas hanya boleh berisi huruf, tanda hubung (-), dan garis miring (/)."
           placeholder="Contoh: Padi Sawah, Cabai/Lombok, Kacang-kacangan"
           oninput="this.value = this.value.replace(/[^a-zA-ZÀ-öø-ÿ\s\-\/]/g, '')"
-          class="w-full h-9 rounded-lg border border-[#C5DFB0] px-3 text-xs text-slate-800 outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20">
-        <p class="mt-1 text-[10px] text-[#9AB880]">Hanya huruf, tanda hubung <span class="font-mono font-bold">-</span>, dan garis miring <span class="font-mono font-bold">/</span> yang diperbolehkan.</p>
+          class="w-full h-9 rounded-lg border border-stone-300 px-3 text-xs text-slate-800 outline-none focus:border-[#4D9830] focus:ring-2 focus:ring-[#4D9830]/20">
+        <p class="mt-1 text-[10px] text-stone-500">Hanya huruf, tanda hubung <span class="font-mono font-bold">-</span>, dan garis miring <span class="font-mono font-bold">/</span> yang diperbolehkan.</p>
       </div>
 
       <div>
         <label class="block font-semibold text-[#1A2D10] mb-1">Kelompok Tanaman <span class="text-red-500">*</span></label>
-        <select id="input-kategori-komoditas" name="kategori" required class="w-full h-9 rounded-lg border border-[#C5DFB0] px-3 text-xs text-slate-800 outline-none focus:border-[#4D9830]">
+        <select id="input-kategori-komoditas" name="kategori" required class="w-full h-9 rounded-lg border border-stone-300 px-3 text-xs text-slate-800 outline-none focus:border-[#4D9830]">
           <option value="Tanaman Pangan">🌾 Tanaman Pangan</option>
           <option value="Hortikultura & Sayuran" selected>🌶️ Hortikultura & Sayuran</option>
           <option value="Buah-buahan">🍉 Buah-buahan</option>
