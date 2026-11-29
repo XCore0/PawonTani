@@ -10,22 +10,28 @@ use App\Models\AktivitasTanam;
 use App\Models\Lahan;
 use App\Models\SiklusTanam;
 use App\Services\AuditLogger;
+use App\Services\SaprotanService;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
+use InvalidArgumentException;
 use Throwable;
 
 class AktivitasController extends Controller
 {
+    public function __construct(
+        protected SaprotanService $saprotanService
+    ) {}
+
     public function index(Request $request): JsonResponse
     {
         $user = $request->user();
         abort_unless($user && $user->role === 'Anggota' && $user->status === 'Aktif' && $user->anggota?->status_keanggotaan === 'Aktif', 403);
 
-        $query = AktivitasTanam::with(['lahan.komoditas', 'pengguna', 'siklusTanam'])
+        $query = AktivitasTanam::with(['lahan.komoditas', 'pengguna', 'siklusTanam', 'saprotan'])
             ->where('id_pengguna', $user->id_pengguna)
             ->where('id_kelompok', $user->id_kelompok);
 
@@ -131,9 +137,22 @@ class AktivitasController extends Controller
                     default => 'sehat',
                 };
 
+                $idSaprotan = $request->input('id_saprotan');
+                $jumlahPakai = $request->input('jumlah_pakai') !== null ? (float) $request->input('jumlah_pakai') : null;
+                $biaya = (float) $request->input('biaya', 0);
+
+                if (!empty($idSaprotan)) {
+                    if ($jumlahPakai === null || $jumlahPakai <= 0) {
+                        throw new InvalidArgumentException('Jumlah pemakaian stok saprotan wajib diisi lebih dari 0.');
+                    }
+                    $biaya = $this->saprotanService->pakaiStokUntukAktivitas($user, (string) $idSaprotan, $jumlahPakai);
+                }
+
                 $activity = new AktivitasTanam();
                 $activity->id_lahan = $land->id_lahan;
                 $activity->id_siklus = $siklus->id_siklus;
+                $activity->id_saprotan = !empty($idSaprotan) ? (string) $idSaprotan : null;
+                $activity->jumlah_pakai = !empty($idSaprotan) ? $jumlahPakai : null;
                 $activity->id_pengguna = $user->id_pengguna;
                 $activity->id_kelompok = $land->id_kelompok;
                 $activity->kategori = $category;
@@ -145,14 +164,16 @@ class AktivitasController extends Controller
                 $activity->catatan = $request->input('catatan');
                 $activity->foto_aktivitas = $photoPath;
                 $activity->foto_aktivitas_list = !empty($photoList) ? $photoList : null;
-                $activity->biaya = (float) $request->input('biaya', 0);
+                $activity->biaya = $biaya;
                 $activity->saveWithUniqueRetry();
-                $activity->load(['lahan.komoditas', 'pengguna', 'siklusTanam']);
+                $activity->load(['lahan.komoditas', 'pengguna', 'siklusTanam', 'saprotan']);
 
                 AuditLogger::log('aktivitas.tambah', 'Anggota menambahkan aktivitas ' . $activity->judul, 'AktivitasTanam', $activity->id_aktivitas, $land->id_kelompok, $request);
 
                 return response()->json(['success' => true, 'message' => 'Aktivitas tanam berhasil dicatat.', 'data' => new AktivitasResource($activity)], 201);
             });
+        } catch (InvalidArgumentException $exception) {
+            return response()->json(['success' => false, 'message' => $exception->getMessage()], 422);
         } catch (Throwable $exception) {
             Log::error('Gagal menyimpan aktivitas tanam.', ['exception' => $exception]);
             return response()->json(['success' => false, 'message' => 'Terjadi kesalahan sistem saat menyimpan aktivitas.'], 500);
@@ -164,7 +185,7 @@ class AktivitasController extends Controller
         $user = $request->user();
         abort_unless($user && $user->role === 'Anggota' && $user->status === 'Aktif' && $user->anggota?->status_keanggotaan === 'Aktif', 403);
 
-        $activity = AktivitasTanam::with(['lahan.komoditas', 'pengguna', 'siklusTanam'])
+        $activity = AktivitasTanam::with(['lahan.komoditas', 'pengguna', 'siklusTanam', 'saprotan'])
             ->where('id_pengguna', $user->id_pengguna)
             ->where('id_kelompok', $user->id_kelompok)
             ->findOrFail($id);
@@ -274,11 +295,39 @@ class AktivitasController extends Controller
                 $activity->foto_aktivitas = $finalPhotos[0] ?? null;
             }
 
+            if ($request->has('id_saprotan') || $request->has('jumlah_pakai')) {
+                DB::transaction(function () use ($request, $user, $activity) {
+                    if (!empty($activity->id_saprotan) && (float) ($activity->jumlah_pakai ?? 0) > 0) {
+                        $this->saprotanService->kembalikanStokDariAktivitas(
+                            $activity->id_saprotan,
+                            (float) $activity->jumlah_pakai
+                        );
+                    }
+
+                    $newIdSaprotan = $request->input('id_saprotan');
+                    $newJumlahPakai = $request->input('jumlah_pakai') !== null ? (float) $request->input('jumlah_pakai') : null;
+
+                    if (!empty($newIdSaprotan)) {
+                        if ($newJumlahPakai === null || $newJumlahPakai <= 0) {
+                            throw new InvalidArgumentException('Jumlah pemakaian stok saprotan wajib diisi lebih dari 0.');
+                        }
+                        $activity->id_saprotan = (string) $newIdSaprotan;
+                        $activity->jumlah_pakai = $newJumlahPakai;
+                        $activity->biaya = $this->saprotanService->pakaiStokUntukAktivitas($user, (string) $newIdSaprotan, $newJumlahPakai);
+                    } else {
+                        $activity->id_saprotan = null;
+                        $activity->jumlah_pakai = null;
+                    }
+                });
+            }
+
             $activity->save();
-            $activity->load(['lahan.komoditas', 'pengguna', 'siklusTanam']);
+            $activity->load(['lahan.komoditas', 'pengguna', 'siklusTanam', 'saprotan']);
 
             AuditLogger::log('aktivitas.ubah', 'Anggota memperbarui aktivitas ' . $activity->judul, 'AktivitasTanam', $activity->id_aktivitas, $activity->id_kelompok, $request);
             return response()->json(['success' => true, 'message' => 'Aktivitas tanam berhasil diperbarui.', 'data' => new AktivitasResource($activity)]);
+        } catch (InvalidArgumentException $exception) {
+            return response()->json(['success' => false, 'message' => $exception->getMessage()], 422);
         } catch (Throwable $exception) {
             Log::error('Gagal memperbarui aktivitas tanam.', ['exception' => $exception]);
             return response()->json(['success' => false, 'message' => 'Terjadi kesalahan sistem saat memperbarui aktivitas.'], 500);
@@ -303,7 +352,15 @@ class AktivitasController extends Controller
             }
         }
 
-        $activity->delete();
+        DB::transaction(function () use ($activity) {
+            if (!empty($activity->id_saprotan) && (float) ($activity->jumlah_pakai ?? 0) > 0) {
+                $this->saprotanService->kembalikanStokDariAktivitas(
+                    $activity->id_saprotan,
+                    (float) $activity->jumlah_pakai
+                );
+            }
+            $activity->delete();
+        });
 
         AuditLogger::log('aktivitas.hapus', 'Anggota menghapus aktivitas ' . $activity->judul, 'AktivitasTanam', $activity->id_aktivitas, $activity->id_kelompok, $request);
 

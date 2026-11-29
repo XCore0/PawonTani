@@ -111,17 +111,12 @@
           </div>
         </div>
 
-        {{-- Biaya & Nilai --}}
-        <div class="border-t border-stone-200 pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {{-- Biaya Pemanenan --}}
+        <div class="border-t border-stone-200 pt-4">
           <div>
-            <span class="text-[11px] text-stone-500 block font-medium">Estimasi Biaya Panen / Tebas</span>
+            <span class="text-[11px] text-stone-500 block font-medium">Biaya Petik / Pemanenan</span>
             <span class="font-bold text-slate-900 text-sm">Rp {{ number_format((float)$panen->biaya_panen, 0, ',', '.') }}</span>
             <p class="text-[11px] text-stone-600 mt-0.5">{{ $panen->keterangan_tenaga_kerja ?? 'Tenaga kerja mandiri/kelompok' }}</p>
-          </div>
-          <div>
-            <span class="text-[11px] text-stone-500 block font-medium">Harga Jual / Perkiraan Pasar</span>
-            <span class="font-bold text-emerald-800 text-sm">Rp {{ number_format((float)$panen->harga_per_kg, 0, ',', '.') }} / kg</span>
-            <p class="text-[11px] text-stone-600 mt-0.5">Estimasi bruto: Rp {{ number_format(((float)$panen->berat_kg) * ((float)$panen->harga_per_kg), 0, ',', '.') }}</p>
           </div>
         </div>
 

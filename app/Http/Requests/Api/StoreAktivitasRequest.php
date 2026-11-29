@@ -62,6 +62,8 @@ class StoreAktivitasRequest extends FormRequest
             'waktu' => ['nullable', 'string', 'max:30'],
             'hari_setelah_tanam' => ['nullable', 'integer', 'min:0'],
             'catatan' => ['nullable', 'string'],
+            'id_saprotan' => ['nullable', 'string', 'exists:stok_saprotan,id_saprotan'],
+            'jumlah_pakai' => ['nullable', 'numeric', 'min:0.01'],
             'biaya' => ['nullable', 'numeric', 'min:0'],
             'foto_aktivitas' => $this->hasFile('foto_aktivitas')
                 ? ['nullable', 'file', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120']

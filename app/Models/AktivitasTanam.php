@@ -23,6 +23,8 @@ class AktivitasTanam extends Model
         'id_aktivitas',
         'id_lahan',
         'id_siklus',
+        'id_saprotan',
+        'jumlah_pakai',
         'id_pengguna',
         'id_kelompok',
         'kategori',
@@ -42,6 +44,7 @@ class AktivitasTanam extends Model
         return [
             'tanggal' => 'date',
             'hari_setelah_tanam' => 'integer',
+            'jumlah_pakai' => 'decimal:2',
             'biaya' => 'decimal:2',
             'foto_aktivitas_list' => 'array',
         ];
@@ -121,6 +124,11 @@ class AktivitasTanam extends Model
     public function siklusTanam(): BelongsTo
     {
         return $this->belongsTo(SiklusTanam::class, 'id_siklus', 'id_siklus');
+    }
+
+    public function saprotan(): BelongsTo
+    {
+        return $this->belongsTo(StokSaprotan::class, 'id_saprotan', 'id_saprotan');
     }
 
     public function scopeForSiklus($query, string $idSiklus)

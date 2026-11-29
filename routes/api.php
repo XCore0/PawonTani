@@ -12,6 +12,8 @@ use App\Http\Controllers\Api\V1\MarketplaceController;
 use App\Http\Controllers\Api\V1\NotifikasiController;
 use App\Http\Controllers\Api\V1\PenjualanController;
 use App\Http\Controllers\Api\V1\PermintaanKeanggotaanController;
+use App\Http\Controllers\Api\V1\RekapKeuanganController;
+use App\Http\Controllers\Api\V1\SaprotanController;
 use App\Http\Controllers\DokumenController;
 use Illuminate\Support\Facades\Route;
 
@@ -151,6 +153,11 @@ Route::prefix('v1')->group(function () {
             Route::post('/penjualan/{id}/lunas', [PenjualanController::class, 'tandaiLunas'])->name('api.v1.penjualan.lunas');
             Route::post('/penjualan/{id}/batalkan', [PenjualanController::class, 'batalkan'])->name('api.v1.penjualan.batalkan');
             Route::post('/penjualan/{id}/serahkan', [PenjualanController::class, 'tandaiDiserahkan'])->name('api.v1.penjualan.serahkan');
+
+            // --- Stok Saprotan & Rekap Keuangan ---
+            Route::get('/saprotan', [SaprotanController::class, 'index'])->name('api.v1.saprotan.index');
+            Route::post('/saprotan/pembelian', [SaprotanController::class, 'storePembelian'])->name('api.v1.saprotan.pembelian.store');
+            Route::get('/keuangan/rekap', [RekapKeuanganController::class, 'index'])->name('api.v1.keuangan.rekap');
         });
     });
 });

@@ -92,10 +92,10 @@
     <div class="p-5 rounded-[22px] bg-white border border-stone-200 shadow-2xs">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center"><i data-lucide="wallet" class="w-5 h-5"></i></div>
-        <div><h2 class="text-sm font-bold text-slate-900">Ringkasan Biaya Aktivitas</h2><p class="text-[11px] text-stone-500">Jumlah biaya yang dicatat selama periode laporan</p></div>
+        <div><h2 class="text-sm font-bold text-slate-900">Ringkasan Biaya Operasional</h2><p class="text-[11px] text-stone-500">Biaya aktivitas tanam + biaya petik/pemanenan periode laporan</p></div>
       </div>
-      <p class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 mt-4">Rp{{ number_format($totalBiayaAktivitas, 0, ',', '.') }}</p>
-      <p class="text-[11px] text-[#6B7F5B] mt-1">Berdasarkan kolom biaya pada catatan aktivitas pertanian.</p>
+      <p class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 mt-4">Rp{{ number_format($totalPengeluaranOperasional ?? $totalBiayaAktivitas, 0, ',', '.') }}</p>
+      <p class="text-[11px] text-[#6B7F5B] mt-1">Aktivitas: Rp{{ number_format($totalBiayaAktivitas, 0, ',', '.') }} · Biaya Petik/Panen: Rp{{ number_format($totalBiayaPanen ?? 0, 0, ',', '.') }}</p>
     </div>
     <div class="p-5 rounded-[22px] bg-white border border-stone-200 shadow-2xs">
       <div class="flex items-center gap-3">

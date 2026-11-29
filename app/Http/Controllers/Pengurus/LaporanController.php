@@ -95,6 +95,8 @@ class LaporanController extends Controller
         $totalPanenDisetujui = (clone $panenBase)->where('status', 'disetujui')->count();
         $totalBeratPanen = (float) (clone $panenBase)->sum('berat_kg');
         $totalBeratPanenDisetujui = (float) (clone $panenBase)->where('status', 'disetujui')->sum('berat_kg');
+        $totalBiayaPanen = (float) (clone $panenBase)->sum('biaya_panen');
+        $totalPengeluaranOperasional = $totalBiayaAktivitas + $totalBiayaPanen;
         $estimasiNilaiPanen = (float) (clone $panenBase)
             ->where('status', 'disetujui')
             ->sum(DB::raw('berat_kg * harga_per_kg'));
@@ -149,6 +151,8 @@ class LaporanController extends Controller
             'aktivitas' => $aktivitas,
             'totalAktivitas' => $totalAktivitas,
             'totalBiayaAktivitas' => $totalBiayaAktivitas,
+            'totalBiayaPanen' => $totalBiayaPanen,
+            'totalPengeluaranOperasional' => $totalPengeluaranOperasional,
             'panen' => $panen,
             'totalPanen' => $totalPanen,
             'totalPanenDisetujui' => $totalPanenDisetujui,

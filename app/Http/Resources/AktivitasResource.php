@@ -121,6 +121,16 @@ class AktivitasResource extends JsonResource
             'photos' => $fotoAktivitasListUrls,
             'day_number' => $this->hari_setelah_tanam,
             'dayNumber' => $this->hari_setelah_tanam,
+            'id_saprotan' => $this->id_saprotan,
+            'jumlah_pakai' => $this->jumlah_pakai !== null ? (float) $this->jumlah_pakai : null,
+            'saprotan' => $this->whenLoaded('saprotan', function () {
+                return $this->saprotan ? [
+                    'id_saprotan' => $this->saprotan->id_saprotan,
+                    'nama_barang' => $this->saprotan->nama_barang,
+                    'kategori' => $this->saprotan->kategori,
+                    'satuan' => $this->saprotan->satuan,
+                ] : null;
+            }),
             'biaya' => (float) ($this->biaya ?? 0),
             'id_pengguna' => $this->id_pengguna,
             'nama_petani' => $this->pengguna?->nama,
