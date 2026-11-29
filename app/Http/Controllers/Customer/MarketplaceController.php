@@ -48,10 +48,12 @@ class MarketplaceController extends Controller
     {
         $produkList = $this->marketplaceService->getPublicCatalog($request, 12);
         $komoditasList = Komoditas::orderBy('nama_komoditas')->get();
+        $kategoriList = Komoditas::whereNotNull('kategori')->where('kategori', '!=', '')->distinct()->pluck('kategori');
 
         return view('Customer.Katalog', compact(
             'produkList',
-            'komoditasList'
+            'komoditasList',
+            'kategoriList'
         ));
     }
 

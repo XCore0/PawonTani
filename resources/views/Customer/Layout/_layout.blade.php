@@ -44,7 +44,7 @@
           $isKatalog = request()->routeIs('marketplace.katalog') || request()->routeIs('marketplace.detail');
         @endphp
 
-        {{-- Navigasi Tengah (Desktop) dengan Animasi Garis Bawah seperti Home --}}
+        {{-- Navigasi Tengah (Desktop) Konsisten & Fokus Marketplace --}}
         <nav class="hidden md:flex flex-1 items-center justify-center gap-7 lg:gap-9 text-[15px]" aria-label="Navigasi utama">
           <a href="{{ route('marketplace.home') }}"
              class="nav-link {{ $isBeranda ? 'active' : '' }}"
@@ -54,26 +54,23 @@
              class="nav-link {{ $isKatalog ? 'active' : '' }}"
              @if($isKatalog) aria-current="page" @endif>Katalog Hasil Bumi</a>
 
-          <a href="javascript:void(0)" onclick="openPanduanModal()"
-             class="nav-link gap-1.5 cursor-pointer">
+          <a href="{{ route('marketplace.home') }}#panduan-beli"
+             class="nav-link gap-1.5">
             <svg class="w-4 h-4 shrink-0 text-pawon-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
             </svg>
-            <span>Alur Transaksi</span>
+            <span>Cara Pemesanan</span>
           </a>
-
-          <a href="{{ route('home') }}"
-             class="nav-link">Tentang PawonTani</a>
         </nav>
 
-        {{-- Tombol Aksi Kanan (Desktop) - Hanya 1 CTA Fokus: Langsung ke Sistem / Daftar Kelompok --}}
+        {{-- Tombol Aksi Kanan (Desktop) --}}
         <div class="hidden md:flex items-center gap-3 shrink-0">
           <a href="{{ route('home') }}"
              class="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-bold text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 hover:border-slate-300 rounded-full transition-all duration-200">
             <svg class="w-4 h-4 shrink-0 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
             </svg>
-            <span>Web Utama</span>
+            <span>Portal Utama</span>
           </a>
 
           <a href="{{ route('login') }}"
@@ -111,19 +108,13 @@
           <svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
         </a>
 
-        <a href="javascript:void(0)" onclick="openPanduanModal()"
+        <a href="{{ route('marketplace.home') }}#panduan-beli"
            class="flex items-center gap-2 px-2 py-3.5 text-[15px] font-semibold text-slate-700">
           <svg class="w-4 h-4 shrink-0 text-pawon-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
           </svg>
-          <span>Alur Transaksi &amp; Cara Beli</span>
+          <span>Cara Pemesanan</span>
           <svg class="w-4 h-4 text-slate-300 ml-auto" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-        </a>
-
-        <a href="{{ route('home') }}"
-           class="flex items-center justify-between gap-3 px-2 py-3.5 text-[15px] font-semibold text-slate-700">
-          <span>Tentang PawonTani</span>
-          <svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
         </a>
       </nav>
 

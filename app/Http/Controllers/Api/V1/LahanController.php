@@ -47,7 +47,16 @@ class LahanController extends Controller
             ->with([
                 'komoditas:id_komoditas,nama_komoditas,kategori',
                 'verifikator:id_pengguna,nama,jabatan',
+                'siklusBerjalan.komoditas',
             ]);
+
+        // Filter opsional: hanya lahan yang sedang aktif ditanami (memiliki siklus aktif dan status operasional aktif)
+        if ($request->boolean('hanya_ditanami') || $request->query('status_operasional') === 'aktif') {
+            $query->where('status_operasional', 'aktif')
+                  ->whereHas('siklusBerjalan', function ($q) {
+                      $q->where('status', 'aktif');
+                  });
+        }
 
         // 2. Filter opsional berdasarkan status verifikasi
         if ($status = $request->query('status_verifikasi')) {

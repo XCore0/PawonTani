@@ -109,7 +109,7 @@ class BerandaController extends Controller
                     "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_mean" .
                     "&timezone=Asia%2FJakarta&forecast_days=7";
 
-                $response = Http::timeout(6)->get($url);
+                $response = Http::timeout(3)->get($url);
 
                 if ($response->successful()) {
                     $json = $response->json();

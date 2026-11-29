@@ -42,7 +42,40 @@ class MarketplaceService
             $query->where('id_komoditas', $idKomoditas);
         }
 
-        // 3. Pengurutan
+        if ($kategori = $request->query('kategori')) {
+            $query->whereHas('komoditas', function ($q) use ($kategori) {
+                $q->where('kategori', $kategori);
+            });
+        }
+
+        // 3. Filter ketersediaan stok
+        if ($stok = $request->query('stok')) {
+            if ($stok === 'tersedia') {
+                $query->where('status', 'aktif')
+                      ->whereRaw('(stok_fisik - COALESCE(stok_ditahan, 0)) > 0');
+            } elseif ($stok === 'habis') {
+                $query->where(function ($q) {
+                    $q->where('status', 'stok_habis')
+                      ->orWhereRaw('(stok_fisik - COALESCE(stok_ditahan, 0)) <= 0');
+                });
+            }
+        }
+
+        // 4. Filter rentang harga
+        if ($minHarga = $request->query('min_harga')) {
+            $query->where(function ($q) use ($minHarga) {
+                $q->where('harga', '>=', (float)$minHarga)
+                  ->orWhere('harga_min', '>=', (float)$minHarga);
+            });
+        }
+        if ($maxHarga = $request->query('max_harga')) {
+            $query->where(function ($q) use ($maxHarga) {
+                $q->where('harga', '<=', (float)$maxHarga)
+                  ->orWhere('harga_max', '<=', (float)$maxHarga);
+            });
+        }
+
+        // 5. Pengurutan
         $sort = $request->query('sort', 'terbaru');
         match ($sort) {
             'nama_asc' => $query->orderBy('nama_produk', 'asc'),

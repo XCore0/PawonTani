@@ -51,15 +51,18 @@
         <!-- CTA Buttons Desktop -->
         <div class="hidden md:flex items-center gap-3 shrink-0">
           <a href="{{ route('marketplace.home') }}"
-            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold text-pawon-800 bg-pawon-50 hover:bg-pawon-100 border border-[#C5DFB0] rounded-full transition-all hover:translate-y-[-1px]">
+            class="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-bold text-pawon-800 bg-pawon-50 hover:bg-pawon-100 border border-[#C5DFB0] rounded-full transition-all hover:translate-y-[-1px]">
             <svg class="w-4 h-4 text-pawon-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
             </svg>
             <span>Marketplace</span>
           </a>
           <a href="{{ route('login') }}"
-            class="inline-flex items-center justify-center px-6 py-2.5 text-sm font-bold text-white bg-pawon-700 hover:bg-pawon-800 rounded-full shadow-sm hover:shadow-md hover:shadow-pawon-700/25 transition-all hover:translate-y-[-1px]">
-            Masuk ke Sistem
+            class="inline-flex items-center justify-center gap-2 px-6 py-2.5 text-xs sm:text-sm font-bold text-white bg-pawon-700 hover:bg-pawon-800 rounded-full shadow-sm hover:shadow-md hover:shadow-pawon-700/25 transition-all hover:translate-y-[-1px] whitespace-nowrap">
+            <span>Masuk ke Sistem</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+            </svg>
           </a>
         </div>
 
@@ -120,7 +123,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
 
           <!-- Hero Left Column (7 Cols) -->
-          <div class="lg:col-span-7 space-y-6 text-left">
+          <div class="lg:col-span-7 space-y-6 text-left reveal-on-scroll">
 
             <!-- Top Tag Pill -->
             <div
@@ -146,22 +149,25 @@
             <!-- Hero Action Buttons -->
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
               <a href="{{ route('login') }}"
-                class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-base font-bold text-white bg-pawon-700 hover:bg-pawon-800 rounded-full shadow-lg shadow-pawon-700/25 transition-all hover:translate-y-[-1px]">
+                class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm sm:text-base font-bold text-white bg-pawon-700 hover:bg-pawon-800 rounded-full shadow-lg shadow-pawon-700/25 transition-all hover:translate-y-[-1px]">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
                 </svg>
                 <span>Masuk ke Sistem</span>
               </a>
               <a href="{{ route('marketplace.home') }}"
-                class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-base font-bold text-pawon-900 bg-pawon-100 hover:bg-pawon-50 border border-pawon-600/40 rounded-full shadow-sm hover:shadow-md transition-all hover:translate-y-[-1px]">
+                class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm sm:text-base font-bold text-pawon-900 bg-pawon-100 hover:bg-pawon-50 border border-pawon-600/40 rounded-full shadow-sm hover:shadow-md transition-all hover:translate-y-[-1px]">
                 <svg class="w-5 h-5 text-pawon-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
                 </svg>
                 <span>Belanja Hasil Bumi</span>
               </a>
-              <a href="javascript:void(0)" onclick="openRegistrationModal()"
-                class="inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold text-slate-600 hover:text-slate-900 bg-slate-50 hover:bg-slate-100/90 border border-slate-200/80 rounded-full transition-all">
-                <span>Daftar Kelompok</span>
+              <a href="https://wa.me/6281234567890?text=Halo%20Admin%20PawonTani,%20saya%20ingin%20mendaftarkan%20kelompok%20tani%20kami%20ke%20sistem%20PawonTani." target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold text-slate-700 hover:text-slate-900 bg-white hover:bg-slate-50 border border-slate-200/90 rounded-full shadow-2xs hover:shadow-sm transition-all">
+                <svg class="w-4 h-4 text-[#25D366]" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.634.053-.984-.047-.369-.105-.845-.262-1.488-.539-1.428-.616-2.378-2.033-2.457-2.14-.078-.106-.576-.767-.576-1.464 0-.698.362-1.042.491-1.185.129-.143.282-.179.376-.179.094 0 .188.001.27.006.088.004.205-.034.321.246.12.288.409 1.002.445 1.076.036.074.06.16.012.257-.048.096-.073.155-.144.24-.072.084-.15.187-.215.251-.072.072-.148.151-.064.296.084.144.374.618.802 1.001.551.493 1.015.646 1.159.718.144.072.228.06.312-.036.084-.096.36-419.456-.563.096-.144.192-.12.324-.072.132.048.841.396.985.468.144.072.24.108.276.168.036.06.036.348-.108.753z"/>
+                </svg>
+                <span>Daftar via WhatsApp</span>
               </a>
             </div>
 
@@ -184,7 +190,7 @@
           </div>
 
           <!-- Hero Right Column: Dashboard Preview Card (5 Cols) -->
-          <div class="lg:col-span-5 relative">
+          <div class="lg:col-span-5 relative reveal-on-scroll reveal-delay-2">
 
             <div
               class="relative mx-auto max-w-md bg-white/95 rounded-3xl p-6 shadow-2xl shadow-slate-200/90 border border-slate-100 backdrop-blur-sm">
@@ -308,7 +314,7 @@
     </section>
 
     <!-- ==================== 3. SECTION: TENTANG PAWONTANI ==================== -->
-    <section id="tentang" class="py-10 bg-gradient-to-b from-skycard/60 via-softblue/40 to-white relative">
+    <section id="tentang" class="py-10 bg-gradient-to-b from-skycard/60 via-softblue/40 to-white relative reveal-on-scroll">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <!-- Header Text Centered -->
@@ -419,7 +425,7 @@
     </section>
 
     <!-- ==================== 4. SECTION: EKOSISTEM DUA SISI ==================== -->
-    <section id="keunggulan" class="py-10 bg-white relative">
+    <section id="keunggulan" class="py-10 bg-white relative reveal-on-scroll">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <!-- Two Column Header -->
@@ -539,7 +545,7 @@
     </section>
 
     <!-- ==================== 5. SECTION: 4 PILAR FITUR UTAMA ==================== -->
-    <section id="fitur" class="py-10 bg-gradient-to-b from-skycard/50 to-softblue/80 relative">
+    <section id="fitur" class="py-10 bg-gradient-to-b from-skycard/50 to-softblue/80 relative reveal-on-scroll">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <!-- Header Text Centered -->
@@ -743,7 +749,7 @@
     </section>
 
     <!-- ==================== 6. SECTION: CARA KERJA ==================== -->
-    <section id="cara-kerja" class="py-14 md:py-20 bg-white relative">
+    <section id="cara-kerja" class="py-14 md:py-20 bg-white relative reveal-on-scroll">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <!-- Header Text Centered -->
@@ -901,7 +907,7 @@
     </section>
 
     <!-- ==================== 7. SECTION: TARGET PENGGUNA ==================== -->
-    <section id="pengguna" class="py-12 md:py-16 bg-gradient-to-b from-skycard/50 via-softblue/30 to-white relative">
+    <section id="pengguna" class="py-12 md:py-16 bg-gradient-to-b from-skycard/50 via-softblue/30 to-white relative reveal-on-scroll">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <!-- Header Text Centered -->
@@ -1067,7 +1073,7 @@
     </section>
 
     <!-- ==================== 8. SECTION: EDUKASI PERTANIAN ==================== -->
-    <section id="edukasi" class="py-10 bg-white relative">
+    <section id="edukasi" class="py-10 bg-white relative reveal-on-scroll">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <!-- Header Edukasi: disamakan dengan gaya heading section Target Pengguna -->
@@ -1259,7 +1265,7 @@
     </section>
 
     <!-- ==================== 8b. SECTION: TEASER MARKETPLACE ==================== -->
-    <section id="marketplace-teaser" class="py-10 bg-gradient-to-b from-white to-softblue/50 relative">
+    <section id="marketplace-teaser" class="py-10 bg-gradient-to-b from-white to-softblue/50 relative reveal-on-scroll">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <!-- Header -->
@@ -1391,7 +1397,7 @@
     </section>
 
     <!-- ==================== 9. SECTION: CTA BANNER ==================== -->
-    <section id="kontak" class="py-16 bg-gradient-to-b from-white to-softblue/60 relative">
+    <section id="kontak" class="py-16 bg-gradient-to-b from-white to-softblue/60 relative reveal-on-scroll">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <div
@@ -1420,9 +1426,12 @@
             </p>
 
             <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <a href="javascript:void(0)" onclick="openRegistrationModal()"
+              <a href="https://wa.me/6281234567890?text=Halo%20Admin%20PawonTani,%20saya%20ingin%20mendaftarkan%20kelompok%20tani%20kami%20ke%20sistem%20PawonTani." target="_blank" rel="noopener noreferrer"
                 class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 text-base font-bold text-white bg-pawon-700 hover:bg-pawon-800 rounded-full shadow-lg shadow-pawon-700/25 transition-all hover:scale-105">
-                <span>Daftarkan Kelompok Tani</span>
+                <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.634.053-.984-.047-.369-.105-.845-.262-1.488-.539-1.428-.616-2.378-2.033-2.457-2.14-.078-.106-.576-.767-.576-1.464 0-.698.362-1.042.491-1.185.129-.143.282-.179.376-.179.094 0 .188.001.27.006.088.004.205-.034.321.246.12.288.409 1.002.445 1.076.036.074.06.16.012.257-.048.096-.073.155-.144.24-.072.084-.15.187-.215.251-.072.072-.148.151-.064.296.084.144.374.618.802 1.001.551.493 1.015.646 1.159.718.144.072.228.06.312-.036.084-.096.36-419.456-.563.096-.144.192-.12.324-.072.132.048.841.396.985.468.144.072.24.108.276.168.036.06.036.348-.108.753z"/>
+                </svg>
+                <span>Daftar via WhatsApp Admin</span>
                 <span aria-hidden="true">&rarr;</span>
               </a>
               <a href="{{ route('marketplace.home') }}"
@@ -1728,153 +1737,6 @@
         }
       });
     });
-  </script>
-
-  <!-- Modal Formulir Pendaftaran Kelompok Tani -->
-<div id="registration-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
-  <!-- Backdrop blur -->
-  <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity" onclick="closeRegistrationModal()"></div>
-
-  <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
-    <div class="relative transform overflow-hidden rounded-3xl bg-white text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-lg border border-slate-100">
-      
-      <!-- Modal Header with gradient -->
-      <div class="bg-gradient-to-r from-emerald-700 to-pawon-700 px-6 py-6 text-white relative">
-        <button type="button" onclick="closeRegistrationModal()" class="absolute top-5 right-5 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 rounded-full p-1.5 transition-colors focus:outline-none">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-          </svg>
-        </button>
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-xs font-semibold tracking-wide mb-2">
-          <span>🌾 Pendaftaran Poktan</span>
-        </div>
-        <h3 class="text-xl font-bold" id="modal-title">Daftarkan Kelompok Tani</h3>
-        <p class="text-emerald-100 text-xs sm:text-sm mt-1">
-          Bergabung bersama ribuan kelompok tani dalam ekosistem digital PawonTani.
-        </p>
-      </div>
-
-      <!-- Modal Body / Form -->
-      <form id="registration-form" action="javascript:void(0)" method="POST" class="p-6 sm:p-8 space-y-4">
-        @csrf
-
-        <!-- Notification container -->
-        <div id="modal-alert" class="hidden p-4 rounded-xl text-sm font-medium"></div>
-
-        <div>
-          <label for="nama_lengkap" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Nama Lengkap Penanggung Jawab *</label>
-          <input type="text" id="nama_lengkap" name="nama_lengkap" required placeholder="Contoh: Bpk. Sugeng Wibowo"
-            class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-slate-800 text-sm focus:border-pawon-600 focus:ring-2 focus:ring-pawon-600/20 outline-none transition-all">
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label for="nama_kelompok" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Nama Poktan / Gapoktan *</label>
-            <input type="text" id="nama_kelompok" name="nama_kelompok" required placeholder="Contoh: Poktan Makmur Jaya"
-              class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-slate-800 text-sm focus:border-pawon-600 focus:ring-2 focus:ring-pawon-600/20 outline-none transition-all">
-          </div>
-          <div>
-            <label for="nomor_wa" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Nomor WhatsApp *</label>
-            <input type="text" id="nomor_wa" name="nomor_wa" required placeholder="Contoh: 081234567890"
-              class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-slate-800 text-sm focus:border-pawon-600 focus:ring-2 focus:ring-pawon-600/20 outline-none transition-all">
-          </div>
-        </div>
-
-        <div>
-          <label for="daerah" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Lokasi Wilayah (Desa, Kecamatan, Kab/Kota)</label>
-          <input type="text" id="daerah" name="daerah" placeholder="Contoh: Sukamaju, Kec. Ciawi, Kab. Bogor"
-            class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-slate-800 text-sm focus:border-pawon-600 focus:ring-2 focus:ring-pawon-600/20 outline-none transition-all">
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label for="luas_lahan" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Estimasi Luas Lahan</label>
-            <input type="text" id="luas_lahan" name="luas_lahan" placeholder="Contoh: 15 Hektar"
-              class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-slate-800 text-sm focus:border-pawon-600 focus:ring-2 focus:ring-pawon-600/20 outline-none transition-all">
-          </div>
-          <div>
-            <label for="komoditas" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Komoditas Utama</label>
-            <input type="text" id="komoditas" name="komoditas" placeholder="Contoh: Padi & Jagung"
-              class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-slate-800 text-sm focus:border-pawon-600 focus:ring-2 focus:ring-pawon-600/20 outline-none transition-all">
-          </div>
-        </div>
-
-        <div>
-          <label for="catatan" class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">Kebutuhan / Catatan Tambahan</label>
-          <textarea id="catatan" name="catatan" rows="2" placeholder="Tuliskan kendala atau modul yang paling dibutuhkan..."
-            class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-slate-800 text-sm focus:border-pawon-600 focus:ring-2 focus:ring-pawon-600/20 outline-none transition-all"></textarea>
-        </div>
-
-        <!-- Submit Buttons -->
-        <div class="pt-3 flex items-center justify-end gap-3">
-          <button type="button" onclick="closeRegistrationModal()"
-            class="px-5 py-2.5 text-sm font-semibold text-slate-600 hover:text-slate-800 hover:bg-slate-100 rounded-xl transition-all">
-            Batal
-          </button>
-          <button type="submit" id="btn-submit-reg"
-            class="inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-bold text-white bg-pawon-700 hover:bg-pawon-800 rounded-xl shadow-md hover:shadow-pawon-700/25 transition-all">
-            <span id="btn-text">Kirim Pendaftaran</span>
-            <svg id="btn-spinner" class="hidden animate-spin h-4 w-4 text-white" fill="none" viewBox="0 0 24 24">
-              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-            </svg>
-          </button>
-        </div>
-      </form>
-
-    </div>
-  </div>
-</div>
-
-  <script>
-    // ==================== MODAL PENDAFTARAN ====================
-    function openRegistrationModal() {
-      const modal = document.getElementById('registration-modal');
-      if (modal) {
-        modal.classList.remove('hidden');
-        document.body.style.overflow = 'hidden';
-      }
-    }
-
-    function closeRegistrationModal() {
-      const modal = document.getElementById('registration-modal');
-      if (modal) {
-        modal.classList.add('hidden');
-        document.body.style.overflow = 'auto';
-        const alert = document.getElementById('modal-alert');
-        if (alert) alert.classList.add('hidden');
-      }
-    }
-
-    // Handle AJAX Registration Form
-    const regForm = document.getElementById('registration-form');
-    if (regForm) {
-      regForm.addEventListener('submit', async function(e) {
-        e.preventDefault();
-        const alertEl = document.getElementById('modal-alert');
-        const submitBtn = document.getElementById('btn-submit-reg');
-        const btnText = document.getElementById('btn-text');
-        const btnSpinner = document.getElementById('btn-spinner');
-
-        submitBtn.disabled = true;
-        btnText.textContent = 'Memproses...';
-        btnSpinner.classList.remove('hidden');
-        alertEl.classList.add('hidden');
-
-        setTimeout(() => {
-          alertEl.className = 'p-4 rounded-xl text-sm font-medium bg-emerald-50 text-emerald-800 border border-emerald-200';
-          alertEl.innerHTML = '<strong>Alhamdulillah!</strong> Pendaftaran kelompok tani Anda telah kami terima. Tim konsultan PawonTani akan segera menghubungi Anda.';
-          alertEl.classList.remove('hidden');
-          regForm.reset();
-          submitBtn.disabled = false;
-          btnText.textContent = 'Kirim Pendaftaran';
-          btnSpinner.classList.add('hidden');
-          setTimeout(() => {
-            closeRegistrationModal();
-          }, 2500);
-        }, 500);
-      });
-    }
   </script>
 </body>
 

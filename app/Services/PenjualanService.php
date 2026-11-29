@@ -121,6 +121,8 @@ class PenjualanService
             // Buat record Transaksi Penjualan
             $trx = new TransaksiPenjualan();
             $trx->id_pengguna = $user->id_pengguna;
+            $trx->id_kelompok = $user->id_kelompok;
+            $trx->id_panen = $data['id_panen'] ?? null;
             $trx->id_produk = $idProduk;
             $trx->id_komoditas = $data['id_komoditas'] ?? ($produk?->id_komoditas);
             $trx->nama_produk = $data['nama_produk'] ?? ($produk?->nama_produk ?: 'Hasil Tani');
