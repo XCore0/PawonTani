@@ -25,6 +25,7 @@ class LahanService
     protected const ALLOWED_ATTRIBUTES = [
         'nama_lahan',
         'luas',
+        'status_penguasaan',
         'provinsi_id',
         'kabupaten_id',
         'kecamatan_id',
@@ -325,10 +326,7 @@ class LahanService
             });
 
             // 9. Setelah transaksi database COMMIT: Dispatch penghapusan foto lama ke queue
-            $allPhotosToDelete = array_unique(array_filter(array_merge(
-                $oldPhotosToDelete,
-                $oldPhotoUrlToDelete ? [$oldPhotoUrlToDelete] : []
-            )));
+            $allPhotosToDelete = array_unique(array_filter($oldPhotosToDelete));
             foreach ($allPhotosToDelete as $toDel) {
                 try {
                     DeleteCloudinaryPhotoJob::dispatch($toDel);
