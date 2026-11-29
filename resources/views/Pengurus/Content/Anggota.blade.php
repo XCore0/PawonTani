@@ -328,9 +328,9 @@
                   @if(!$isArchive)
                   <button type="button" onclick="openEditAnggota(this)" data-id="{{ $item->id_pengguna }}" data-nama="{{ $item->nama }}" data-nik="{{ $item->nik }}" data-username="{{ $item->username }}" data-email="{{ $item->email }}" data-telepon="{{ $item->no_telepon }}" data-alamat="{{ $item->alamat }}" data-status="{{ $item->status }}"
                     data-has-ktp="{{ $item->dokumenIdentitas->firstWhere('jenis', 'KTP') ? '1' : '0' }}"
-                    data-ktp-url="{{ $item->dokumenIdentitas->firstWhere('jenis', 'KTP') ? url('/dokumen/preview/' . $item->dokumenIdentitas->firstWhere('jenis', 'KTP')->id) : '#' }}"
+                    data-ktp-url="{{ $item->dokumenIdentitas->firstWhere('jenis', 'KTP') ? route('pengurus.dokumen.identity.preview', ['idPengguna' => $item->id_pengguna, 'jenis' => 'KTP']) : '#' }}"
                     data-has-kk="{{ $item->dokumenIdentitas->firstWhere('jenis', 'KK') ? '1' : '0' }}"
-                    data-kk-url="{{ $item->dokumenIdentitas->firstWhere('jenis', 'KK') ? url('/dokumen/preview/' . $item->dokumenIdentitas->firstWhere('jenis', 'KK')->id) : '#' }}" class="rounded-lg bg-[#FFF4B8] px-2.5 py-1.5 text-[10px] font-bold text-[#8A5A0A] hover:bg-[#FFEF99] transition-colors cursor-pointer" title="Edit">
+                    data-kk-url="{{ $item->dokumenIdentitas->firstWhere('jenis', 'KK') ? route('pengurus.dokumen.identity.preview', ['idPengguna' => $item->id_pengguna, 'jenis' => 'KK']) : '#' }}" class="rounded-lg bg-[#FFF4B8] px-2.5 py-1.5 text-[10px] font-bold text-[#8A5A0A] hover:bg-[#FFEF99] transition-colors cursor-pointer" title="Edit">
                     <i data-lucide="edit-3" class="inline h-3 w-3"></i>
                   </button>
                   <button type="button" data-member-id="{{ $item->id_pengguna }}" data-member-name="{{ $item->nama }}" onclick="confirmDeleteAnggota(this.dataset.memberId, this.dataset.memberName)" class="rounded-lg bg-[#FFE1E1] px-2.5 py-1.5 text-[10px] font-bold text-[#C24141] hover:bg-[#FFD0D0] transition-colors cursor-pointer" title="Keluarkan dari kelompok">
@@ -746,7 +746,8 @@
     [['nama', 'nama'], ['nik', 'nik'], ['username', 'username'], ['email', 'email'], ['telepon', 'telepon'], ['alamat', 'alamat'], ['status', 'status']].forEach(([field, input]) => { document.getElementById(`edit-anggota-${input}`).value = button.dataset[field] || ''; });
     ['ktp', 'kk'].forEach((type) => {
       const card = document.getElementById(`edit-anggota-${type}-current`);
-      const hasDoc = button.dataset[`has${type.toUpperCase()}`] === '1';
+      const pascalType = type.charAt(0).toUpperCase() + type.slice(1);
+      const hasDoc = button.dataset[`has${pascalType}`] === '1';
       card.classList.toggle('hidden', !hasDoc);
       if (hasDoc) {
         const link = document.getElementById(`edit-anggota-${type}-download`);

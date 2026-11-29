@@ -101,11 +101,11 @@
     <div class="p-4 sm:p-5 border-b border-stone-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <form method="GET" action="{{ route('pengurus.dokumen') }}" class="flex items-center gap-2 w-full sm:max-w-md">
         <div class="relative w-full">
-          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <i data-lucide="search" class="w-4 h-4 text-[#9AB880] absolute left-3.5 top-1/2 -translate-y-1/2"></i>
           <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari nama atau NIK anggota..."
-            class="w-full pl-9 pr-4 py-2 rounded-xl text-xs sm:text-sm border border-stone-200 focus:outline-none focus:border-[#4D9830] transition-colors">
+            class="w-full h-11 pl-10 pr-3.5 rounded-xl text-xs sm:text-sm border border-[#C5DFB0] bg-[#F5F8F1]/40 text-[#1A2D10] placeholder-[#9AB880] focus:outline-none focus:border-[#4D9830] focus:bg-white transition-colors">
         </div>
-        <button type="submit" class="px-4 py-2 rounded-xl bg-[#4D9830] text-white text-xs sm:text-sm font-bold shrink-0 hover:bg-[#3D8024] transition-colors">
+        <button type="submit" class="h-11 px-4 rounded-xl bg-[#4D9830] text-white text-xs sm:text-sm font-bold shrink-0 hover:bg-[#3D8024] transition-colors cursor-pointer">
           Cari
         </button>
       </form>

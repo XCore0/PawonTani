@@ -70,6 +70,9 @@ class LaporanController extends Controller
         $lahanQuery = Lahan::query()->where('id_kelompok', $idKelompok);
         $totalLahan = (clone $lahanQuery)->count();
         $totalLuasLahan = (float) (clone $lahanQuery)->sum('luas');
+        $lahan = $forPrint
+            ? (clone $lahanQuery)->with('pengguna:id_pengguna,nama')->orderBy('nama_lahan')->get()
+            : collect();
 
         $aktivitasBase = AktivitasTanam::query()
             ->where('id_kelompok', $idKelompok)
@@ -91,6 +94,7 @@ class LaporanController extends Controller
         $totalPanen = (clone $panenBase)->count();
         $totalPanenDisetujui = (clone $panenBase)->where('status', 'disetujui')->count();
         $totalBeratPanen = (float) (clone $panenBase)->sum('berat_kg');
+        $totalBeratPanenDisetujui = (float) (clone $panenBase)->where('status', 'disetujui')->sum('berat_kg');
         $estimasiNilaiPanen = (float) (clone $panenBase)
             ->where('status', 'disetujui')
             ->sum(DB::raw('berat_kg * harga_per_kg'));
@@ -108,6 +112,7 @@ class LaporanController extends Controller
         $totalTransaksiPenjualan = 0;
         $totalBeratTerjual = 0.0;
         $totalNilaiPenjualan = 0.0;
+        $totalTerbayarPenjualan = 0.0;
 
         if ($penjualanTersedia) {
             $penjualanBase = TransaksiPenjualan::query()
@@ -118,6 +123,7 @@ class LaporanController extends Controller
             $totalTransaksiPenjualan = (clone $penjualanBase)->count();
             $totalBeratTerjual = (float) (clone $penjualanBase)->where('satuan', 'kg')->sum('jumlah');
             $totalNilaiPenjualan = (float) (clone $penjualanBase)->sum('total_harga');
+            $totalTerbayarPenjualan = (float) (clone $penjualanBase)->sum('total_dibayar');
 
             $penjualan = (clone $penjualanBase)
                 ->with([
@@ -137,6 +143,7 @@ class LaporanController extends Controller
             'kelompok' => $kelompok,
             'anggota' => $anggota,
             'totalAnggota' => $totalAnggota,
+            'lahan' => $lahan,
             'totalLahan' => $totalLahan,
             'totalLuasLahan' => $totalLuasLahan,
             'aktivitas' => $aktivitas,
@@ -146,12 +153,17 @@ class LaporanController extends Controller
             'totalPanen' => $totalPanen,
             'totalPanenDisetujui' => $totalPanenDisetujui,
             'totalBeratPanen' => $totalBeratPanen,
+            'totalBeratPanenDisetujui' => $totalBeratPanenDisetujui,
             'estimasiNilaiPanen' => $estimasiNilaiPanen,
             'penjualan' => $penjualan,
             'penjualanTersedia' => $penjualanTersedia,
             'totalTransaksiPenjualan' => $totalTransaksiPenjualan,
             'totalBeratTerjual' => $totalBeratTerjual,
             'totalNilaiPenjualan' => $totalNilaiPenjualan,
+            'totalTerbayarPenjualan' => $totalTerbayarPenjualan,
+            'sisaPiutangPenjualan' => max(0, $totalNilaiPenjualan - $totalTerbayarPenjualan),
+            'selisihBersih' => $totalNilaiPenjualan - $totalBiayaAktivitas,
+            'sisaStokPanenKg' => max(0, $totalBeratPanenDisetujui - $totalBeratTerjual),
             'tanggalMulai' => $tanggalMulai,
             'tanggalSelesai' => $tanggalSelesai,
             'forPrint' => $forPrint,

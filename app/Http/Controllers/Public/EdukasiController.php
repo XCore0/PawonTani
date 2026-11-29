@@ -3,17 +3,21 @@
 namespace App\Http\Controllers\Public;
 
 use App\Http\Controllers\Controller;
-use App\Models\Tip;
 use App\Models\Artikel;
+use App\Models\Komoditas;
 use App\Models\Panduan;
+use App\Models\Tip;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 
 class EdukasiController extends Controller
 {
     /** Menampilkan seluruh konten edukasi (Tips, Panduan, dan Artikel) yang dipublikasikan. */
-    public function indexSemua()
+    public function indexSemua(Request $request)
     {
-        $tips = Tip::with('komoditas')
-            ->where('status', 'Publik')
+        $tips = $this->applyFilters(Tip::with('komoditas')->where('status', 'Publik'), $request)
             ->get()
             ->map(function (Tip $item) {
                 $item->education_type = 'Tips';
@@ -21,8 +25,7 @@ class EdukasiController extends Controller
                 return $item;
             });
 
-        $panduan = Panduan::with('komoditas')
-            ->where('status', 'Publik')
+        $panduan = $this->applyFilters(Panduan::with('komoditas')->where('status', 'Publik'), $request)
             ->get()
             ->map(function (Panduan $item) {
                 $item->education_type = 'Panduan';
@@ -30,8 +33,7 @@ class EdukasiController extends Controller
                 return $item;
             });
 
-        $artikel = Artikel::with('komoditas')
-            ->where('status', 'Publik')
+        $artikel = $this->applyFilters(Artikel::with('komoditas')->where('status', 'Publik'), $request)
             ->get()
             ->map(function (Artikel $item) {
                 $item->education_type = 'Artikel';
@@ -46,47 +48,90 @@ class EdukasiController extends Controller
             ->values();
 
         $type = 'Semua Edukasi';
+        $filterData = $this->getFilterOptions();
 
-        return view('public.edukasi.index', compact('items', 'type'));
+        return view('public.edukasi.index', array_merge(compact('items', 'type'), $filterData));
     }
 
     /** Menampilkan seluruh tips yang sudah dipublikasikan. */
-    public function indexTips()
+    public function indexTips(Request $request)
     {
-        $items = Tip::with('komoditas')
-            ->where('status', 'Publik')
-            ->latest('tanggal')
+        $items = $this->applyFilters(Tip::with('komoditas')->where('status', 'Publik'), $request)
+            ->orderByRaw('COALESCE(tanggal, created_at) DESC')
             ->get();
 
         $type = 'Tips';
+        $filterData = $this->getFilterOptions();
 
-        return view('public.edukasi.index', compact('items', 'type'));
+        return view('public.edukasi.index', array_merge(compact('items', 'type'), $filterData));
     }
 
     /** Menampilkan seluruh artikel yang sudah dipublikasikan. */
-    public function indexArtikel()
+    public function indexArtikel(Request $request)
     {
-        $items = Artikel::with('komoditas')
-            ->where('status', 'Publik')
-            ->latest('tanggal')
+        $items = $this->applyFilters(Artikel::with('komoditas')->where('status', 'Publik'), $request)
+            ->orderByRaw('COALESCE(tanggal, created_at) DESC')
             ->get();
 
         $type = 'Artikel';
+        $filterData = $this->getFilterOptions();
 
-        return view('public.edukasi.index', compact('items', 'type'));
+        return view('public.edukasi.index', array_merge(compact('items', 'type'), $filterData));
     }
 
     /** Menampilkan seluruh panduan yang sudah dipublikasikan. */
-    public function indexPanduan()
+    public function indexPanduan(Request $request)
     {
-        $items = Panduan::with('komoditas')
-            ->where('status', 'Publik')
-            ->latest('tanggal')
+        $items = $this->applyFilters(Panduan::with('komoditas')->where('status', 'Publik'), $request)
+            ->orderByRaw('COALESCE(tanggal, created_at) DESC')
             ->get();
 
         $type = 'Panduan';
+        $filterData = $this->getFilterOptions();
 
-        return view('public.edukasi.index', compact('items', 'type'));
+        return view('public.edukasi.index', array_merge(compact('items', 'type'), $filterData));
+    }
+
+    private function applyFilters(Builder $query, Request $request): Builder
+    {
+        if ($request->filled('q')) {
+            $search = trim((string) $request->query('q'));
+            $operator = DB::connection()->getDriverName() === 'pgsql' ? 'ilike' : 'like';
+            $query->where(function (Builder $q) use ($search, $operator) {
+                $q->where('judul', $operator, "%{$search}%")
+                    ->orWhere('ringkasan', $operator, "%{$search}%")
+                    ->orWhere('kategori', $operator, "%{$search}%")
+                    ->orWhereHas('komoditas', fn (Builder $kom) => $kom->where('nama_komoditas', $operator, "%{$search}%"));
+            });
+        }
+
+        if ($request->filled('kategori')) {
+            $query->where('kategori', trim((string) $request->query('kategori')));
+        }
+
+        if ($request->filled('komoditas')) {
+            $query->where('komoditas_id', trim((string) $request->query('komoditas')));
+        }
+
+        return $query;
+    }
+
+    /** @return array{kategoriOptions: Collection<int, string>, komoditasOptions: Collection<int, Komoditas>} */
+    private function getFilterOptions(): array
+    {
+        $kategoriOptions = collect()
+            ->concat(Tip::where('status', 'Publik')->whereNotNull('kategori')->pluck('kategori'))
+            ->concat(Panduan::where('status', 'Publik')->whereNotNull('kategori')->pluck('kategori'))
+            ->concat(Artikel::where('status', 'Publik')->whereNotNull('kategori')->pluck('kategori'))
+            ->map(fn ($v) => trim((string) $v))
+            ->filter()
+            ->unique()
+            ->sort()
+            ->values();
+
+        $komoditasOptions = Komoditas::orderBy('nama_komoditas')->get(['id_komoditas', 'nama_komoditas']);
+
+        return compact('kategoriOptions', 'komoditasOptions');
     }
 
     public function showTip(string $id_tips)

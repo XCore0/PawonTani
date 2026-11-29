@@ -152,6 +152,7 @@ Route::prefix('pengurus')->name('pengurus.')->middleware(['auth', 'role:Pengurus
     Route::post('/panen/{id}/verifikasi', [PengurusPanenController::class, 'verifikasi'])->name('panen.verifikasi');
 
     Route::get('/penjualan', [PenjualanController::class, 'index'])->name('penjualan');
+    Route::get('/penjualan/cetak', [PenjualanController::class, 'cetak'])->name('penjualan.cetak');
     Route::post('/penjualan', [PenjualanController::class, 'store'])->name('penjualan.store');
 
     Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan');
@@ -511,7 +512,7 @@ Route::middleware(['auth'])->group(function () {
 Route::get('/media/{path}', function (string $path) {
     $path = ltrim(str_replace('\\', '/', $path), '/');
     abort_if(str_contains($path, '..') || str_contains($path, "\0"), 404);
-    abort_unless(preg_match('/^(lahan|aktivitas|panen|pawontani\/produk|pawontani\/profil)\/[A-Za-z0-9_\/.-]+\.(jpg|jpeg|png|webp)$/i', $path), 404);
+    abort_unless(preg_match('/^(lahan|aktivitas|panen|pawontani\/lahan|pawontani\/produk|pawontani\/profil)\/[A-Za-z0-9_\/.-]+\.(jpg|jpeg|png|webp)$/i', $path), 404);
 
     $root = realpath(storage_path('app/public'));
     $fullPath = realpath(storage_path('app/public/' . $path));

@@ -29,7 +29,9 @@ class DokumenController extends Controller
         $jenis = strtoupper($jenis);
         abort_unless(in_array($jenis, ['KTP', 'KK'], true), 404);
 
-        $document = DokumenAnggota::where('id_pengguna', $member->id_pengguna)->where('jenis', $jenis)->firstOrFail();
+        $document = DokumenAnggota::where('id_pengguna', $member->id_pengguna)
+            ->whereRaw('UPPER(jenis) = ?', [$jenis])
+            ->firstOrFail();
         $permission = $this->authorizeMemberDocument($request, $member, $document);
 
         $this->recordAccessLog($request, $permission, 'identitas', $document->id, 'preview');
@@ -51,17 +53,20 @@ class DokumenController extends Controller
         $jenis = strtoupper($jenis);
         abort_unless(in_array($jenis, ['KTP', 'KK'], true), 404);
 
-        $document = DokumenAnggota::where('id_pengguna', $member->id_pengguna)->where('jenis', $jenis)->firstOrFail();
+        $document = DokumenAnggota::where('id_pengguna', $member->id_pengguna)
+            ->whereRaw('UPPER(jenis) = ?', [$jenis])
+            ->firstOrFail();
         $permission = $this->authorizeMemberDocument($request, $member, $document);
 
-        abort_unless(Storage::disk('documents')->exists($document->file_path), 404, 'File dokumen tidak ditemukan.');
+        $resolved = $this->resolveStoredDocument($document->file_path);
+        abort_unless($resolved !== null, 404, 'File dokumen tidak ditemukan.');
 
         $this->recordAccessLog($request, $permission, 'identitas', $document->id, 'download');
 
         AuditLogger::log('dokumen.download', 'Mengunduh ' . $document->jenis . ' milik ' . $member->nama, 'DokumenAnggota', $document->id, $member->id_kelompok, $request);
 
-        return Storage::disk('documents')->download(
-            $document->file_path,
+        return Storage::disk($resolved['disk'])->download(
+            $resolved['path'],
             $this->safeDownloadName($document->original_name),
             [
                 'Content-Type' => $document->mime_type,
@@ -154,7 +159,7 @@ class DokumenController extends Controller
 
         $lands = Lahan::where('id_pengguna', $user->id_pengguna)
             ->where('id_kelompok', $user->id_kelompok)
-            ->with('dokumenSppt:id,id_lahan,original_name,mime_type,size_bytes,updated_at')
+            ->with('dokumenSppt:id,id_lahan,file_path,original_name,mime_type,size_bytes,updated_at')
             ->get(['id_lahan', 'nama_lahan', 'status_penguasaan']);
 
         $activePermissions = AksesDokumen::where('id_pengguna', $user->id_pengguna)
@@ -166,20 +171,53 @@ class DokumenController extends Controller
             ->latest('waktu_persetujuan')
             ->get();
 
+        $formatIdentity = static function (?DokumenAnggota $doc): ?array {
+            if (!$doc) {
+                return null;
+            }
+            $jenis = strtolower((string) $doc->jenis);
+            return [
+                'id' => $doc->id,
+                'jenis' => $doc->jenis,
+                'is_uploaded' => true,
+                'original_name' => $doc->original_name,
+                'mime_type' => $doc->mime_type,
+                'size_bytes' => $doc->size_bytes,
+                'updated_at' => $doc->updated_at,
+                'preview_url' => url("/api/v1/documents/identity/{$jenis}/preview"),
+                'download_url' => url("/api/v1/documents/identity/{$jenis}"),
+                'url' => url("/api/v1/documents/identity/{$jenis}/preview"),
+            ];
+        };
+
         return response()->json([
             'success' => true,
             'message' => 'Dokumen anggota berhasil dimuat.',
             'data' => [
                 'identitas' => [
-                    'ktp' => $identitas->get('KTP'),
-                    'kk' => $identitas->get('KK'),
+                    'ktp' => $formatIdentity($identitas->get('KTP')),
+                    'kk' => $formatIdentity($identitas->get('KK')),
                 ],
                 'lahan' => $lands->map(function ($lahan) {
+                    $spptDocs = $lahan->dokumenSppt
+                        ->filter(fn ($doc) => !empty($doc->file_path) && Storage::disk('documents')->exists($doc->file_path))
+                        ->values()
+                        ->map(fn ($doc) => [
+                            'id' => (string) $doc->id,
+                            'id_lahan' => $doc->id_lahan,
+                            'original_name' => $doc->original_name,
+                            'mime_type' => $doc->mime_type,
+                            'size_bytes' => $doc->size_bytes,
+                            'updated_at' => $doc->updated_at,
+                            'preview_url' => url("/api/v1/documents/sppt/{$doc->id}/preview"),
+                            'download_url' => url("/api/v1/documents/sppt/{$doc->id}"),
+                        ]);
+
                     return [
                         'id_lahan' => $lahan->id_lahan,
                         'nama_lahan' => $lahan->nama_lahan,
                         'status_penguasaan' => $lahan->status_penguasaan,
-                        'sppt_documents' => $lahan->dokumenSppt,
+                        'sppt_documents' => $spptDocs,
                     ];
                 }),
                 'izin_aktif' => $activePermissions,
@@ -235,15 +273,40 @@ class DokumenController extends Controller
             ->firstOrFail();
 
         $request->validate([
-            'file' => ['required', 'file', 'mimes:pdf,jpg,jpeg', 'max:5120'],
+            'file' => ['required_without:files', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'],
+            'files' => ['required_without:file', 'array', 'min:1', 'max:10'],
+            'files.*' => ['required', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'],
         ], [
-            'file.required' => 'Pilih file dokumen SPPT.',
-            'file.mimes' => 'Format file tidak didukung. Gunakan PDF atau JPG.',
+            'file.required_without' => 'Pilih file dokumen SPPT.',
+            'files.required_without' => 'Pilih minimal satu file dokumen SPPT.',
+            'file.mimes' => 'Format file tidak didukung. Gunakan PDF, JPG, atau PNG.',
+            'files.*.mimes' => 'Format file tidak didukung. Gunakan PDF, JPG, atau PNG.',
             'file.max' => 'Ukuran file dokumen maksimal 5 MB.',
+            'files.*.max' => 'Ukuran setiap file dokumen maksimal 5 MB.',
         ]);
 
+        $uploadedFiles = $request->hasFile('files')
+            ? $request->file('files')
+            : [$request->file('file')];
+
+        $stored = [];
         try {
-            $document = $this->documents->storeSppt($land, $request->file('file'), $user);
+            foreach ($uploadedFiles as $uploadedFile) {
+                $this->documents->validateUpload($uploadedFile);
+            }
+
+            foreach ($uploadedFiles as $uploadedFile) {
+                $document = $this->documents->storeSppt($land, $uploadedFile, $user);
+                AuditLogger::log('dokumen.upload', 'Mengunggah dokumen SPPT lahan ' . $land->nama_lahan . ' mandiri.', 'DokumenLahan', $document->id, $land->id_kelompok, $request);
+                $stored[] = [
+                    'id' => (string) $document->id,
+                    'id_lahan' => $land->id_lahan,
+                    'original_name' => $document->original_name,
+                    'mime_type' => $document->mime_type,
+                    'size_bytes' => $document->size_bytes,
+                    'updated_at' => $document->updated_at,
+                ];
+            }
         } catch (\RuntimeException $exception) {
             return response()->json([
                 'success' => false,
@@ -251,19 +314,10 @@ class DokumenController extends Controller
             ], 422);
         }
 
-        AuditLogger::log('dokumen.upload', 'Mengunggah dokumen SPPT lahan ' . $land->nama_lahan . ' mandiri.', 'DokumenLahan', $document->id, $land->id_kelompok, $request);
-
         return response()->json([
             'success' => true,
-            'message' => 'Dokumen SPPT berhasil ditambahkan.',
-            'data' => [
-                'id' => (string) $document->id,
-                'id_lahan' => $land->id_lahan,
-                'original_name' => $document->original_name,
-                'mime_type' => $document->mime_type,
-                'size_bytes' => $document->size_bytes,
-                'updated_at' => $document->updated_at,
-            ],
+            'message' => count($stored) > 1 ? count($stored) . ' dokumen SPPT berhasil ditambahkan.' : 'Dokumen SPPT berhasil ditambahkan.',
+            'data' => count($stored) === 1 ? $stored[0] : $stored,
         ]);
     }
 
@@ -295,6 +349,11 @@ class DokumenController extends Controller
         return $this->downloadIdentity($request, $request->user()->id_pengguna, $jenis);
     }
 
+    public function apiPreviewIdentity(Request $request, string $jenis)
+    {
+        return $this->previewIdentity($request, $request->user()->id_pengguna, $jenis);
+    }
+
     public function apiDownloadSppt(Request $request, string $idLahan): StreamedResponse
     {
         $land = Lahan::where('id_lahan', $idLahan)->firstOrFail();
@@ -311,6 +370,11 @@ class DokumenController extends Controller
         $this->authorizeLandDocument($request, $document->lahan, $document);
 
         return $this->downloadSpptDocument($request, $document);
+    }
+
+    public function apiPreviewSpptDocument(Request $request, string $idDokumen)
+    {
+        return $this->previewSppt($request, $idDokumen);
     }
 
     /* ============================================================
@@ -491,12 +555,13 @@ class DokumenController extends Controller
 
     private function downloadSpptDocument(Request $request, DokumenLahan $document): StreamedResponse
     {
-        abort_unless(Storage::disk('documents')->exists($document->file_path), 404, 'File SPPT tidak ditemukan.');
+        $resolved = $this->resolveStoredDocument($document->file_path);
+        abort_unless($resolved !== null, 404, 'File SPPT tidak ditemukan.');
         $land = $document->lahan;
         AuditLogger::log('dokumen.download', 'Mengunduh dokumen SPPT untuk lahan ' . ($land?->nama_lahan ?? '-'), 'DokumenLahan', $document->id, $land?->id_kelompok, $request);
 
-        return Storage::disk('documents')->download(
-            $document->file_path,
+        return Storage::disk($resolved['disk'])->download(
+            $resolved['path'],
             $this->safeDownloadName($document->original_name),
             [
                 'Content-Type' => $document->mime_type,
@@ -632,20 +697,55 @@ class DokumenController extends Controller
 
     private function inlineDocument(string $path, string $mime, ?string $originalName, string $subjectType, int|string $subjectId, ?string $groupId, Request $request)
     {
-        abort_unless(in_array($mime, ['application/pdf', 'image/jpeg', 'image/png'], true), 404);
-        abort_unless(Storage::disk('documents')->exists($path), 404, 'File dokumen tidak ditemukan.');
-        $absolutePath = Storage::disk('documents')->path($path);
+        $resolved = $this->resolveStoredDocument($path);
+        abort_unless($resolved !== null, 404, 'File dokumen tidak ditemukan.');
+        $absolutePath = Storage::disk($resolved['disk'])->path($resolved['path']);
         abort_unless(is_file($absolutePath), 404);
+
+        $normalizedMime = strtolower(trim($mime));
+        if ($normalizedMime === 'image/jpg' || $normalizedMime === 'image/pjpeg') {
+            $normalizedMime = 'image/jpeg';
+        }
+        if (!in_array($normalizedMime, ['application/pdf', 'image/jpeg', 'image/png', 'image/webp'], true)) {
+            $detected = Storage::disk($resolved['disk'])->mimeType($resolved['path']);
+            if ($detected) {
+                $normalizedMime = strtolower($detected) === 'image/jpg' ? 'image/jpeg' : strtolower($detected);
+            }
+        }
+        abort_unless(in_array($normalizedMime, ['application/pdf', 'image/jpeg', 'image/png', 'image/webp'], true), 404);
 
         AuditLogger::log('dokumen.preview', 'Melihat dokumen pribadi melalui tampilan PawonTani.', $subjectType, $subjectId, $groupId, $request);
 
         return response()->file($absolutePath, [
-            'Content-Type' => $mime,
+            'Content-Type' => $normalizedMime,
             'Content-Disposition' => 'inline; filename="' . $this->safeDownloadName($originalName) . '"',
             'X-Content-Type-Options' => 'nosniff',
             'Cache-Control' => 'private, no-store, max-age=0',
             'Pragma' => 'no-cache',
         ]);
+    }
+
+    /** @return array{disk: string, path: string}|null */
+    private function resolveStoredDocument(?string $rawPath): ?array
+    {
+        $rawPath = trim((string) $rawPath);
+        if ($rawPath === '') {
+            return null;
+        }
+
+        $normalized = ltrim(str_replace('\\', '/', $rawPath), '/');
+        $stripped = preg_replace('#^(storage/app/private/documents/|storage/app/public/|private/documents/|documents/|storage/)#', '', $normalized);
+        $candidates = array_values(array_unique(array_filter([$normalized, $stripped])));
+
+        foreach (['documents', 'local', 'public'] as $disk) {
+            foreach ($candidates as $candidate) {
+                if (Storage::disk($disk)->exists($candidate)) {
+                    return ['disk' => $disk, 'path' => $candidate];
+                }
+            }
+        }
+
+        return null;
     }
 
     private function safeDownloadName(?string $name): string

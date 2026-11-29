@@ -128,9 +128,11 @@ Route::prefix('v1')->group(function () {
             Route::post('/documents/permissions/{id}/revoke', [DokumenController::class, 'apiRevokePermission'])->name('api.v1.documents.permissions.revoke');
             Route::get('/documents/permissions/logs', [DokumenController::class, 'apiGetAccessLogs'])->name('api.v1.documents.permissions.logs');
             Route::post('/documents/identity/{jenis}', [DokumenController::class, 'apiUploadIdentity'])->name('api.v1.documents.identity.upload');
+            Route::get('/documents/identity/{jenis}/preview', [DokumenController::class, 'apiPreviewIdentity'])->name('api.v1.documents.identity.preview');
             Route::get('/documents/identity/{jenis}', [DokumenController::class, 'apiDownloadIdentity'])->name('api.v1.documents.identity.download');
             Route::post('/lahan/{idLahan}/sppt', [DokumenController::class, 'apiUploadSppt'])->name('api.v1.documents.sppt.upload');
             Route::get('/lahan/{idLahan}/sppt', [DokumenController::class, 'apiDownloadSppt'])->name('api.v1.documents.sppt.download');
+            Route::get('/documents/sppt/{idDokumen}/preview', [DokumenController::class, 'apiPreviewSpptDocument'])->name('api.v1.documents.sppt.document.preview');
             Route::get('/documents/sppt/{idDokumen}', [DokumenController::class, 'apiDownloadSpptDocument'])->name('api.v1.documents.sppt.document.download');
             Route::delete('/documents/sppt/{idDokumen}', [DokumenController::class, 'apiDeleteSppt'])->name('api.v1.documents.sppt.delete');
 

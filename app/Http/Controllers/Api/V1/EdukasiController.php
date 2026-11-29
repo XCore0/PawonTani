@@ -8,6 +8,7 @@ use App\Models\Panduan;
 use App\Models\Tip;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class EdukasiController extends Controller
 {
@@ -16,8 +17,10 @@ class EdukasiController extends Controller
      */
     public function index(Request $request): JsonResponse
     {
-        $kategoriFilter = strtolower((string) $request->query('kategori', 'semua'));
+        $kategoriParam = trim((string) $request->query('kategori', ''));
+        $kategoriFilter = $kategoriParam !== '' ? strtolower($kategoriParam) : 'semua';
         $search = trim((string) $request->query('q', ''));
+        $operator = DB::connection()->getDriverName() === 'pgsql' ? 'ilike' : 'like';
         $limit = $request->has('limit') ? (int) $request->query('limit') : null;
 
         $items = collect();
@@ -26,9 +29,9 @@ class EdukasiController extends Controller
         if ($kategoriFilter === 'semua' || $kategoriFilter === 'tips') {
             $tipsQuery = Tip::with('komoditas')->where('status', 'Publik');
             if ($search !== '') {
-                $tipsQuery->where(function ($q) use ($search) {
-                    $q->where('judul', 'ilike', "%{$search}%")
-                      ->orWhere('ringkasan', 'ilike', "%{$search}%");
+                $tipsQuery->where(function ($q) use ($search, $operator) {
+                    $q->where('judul', $operator, "%{$search}%")
+                      ->orWhere('ringkasan', $operator, "%{$search}%");
                 });
             }
             $tips = $tipsQuery->get()->map(function (Tip $item) {
@@ -41,9 +44,9 @@ class EdukasiController extends Controller
         if ($kategoriFilter === 'semua' || $kategoriFilter === 'panduan') {
             $panduanQuery = Panduan::with('komoditas')->where('status', 'Publik');
             if ($search !== '') {
-                $panduanQuery->where(function ($q) use ($search) {
-                    $q->where('judul', 'ilike', "%{$search}%")
-                      ->orWhere('ringkasan', 'ilike', "%{$search}%");
+                $panduanQuery->where(function ($q) use ($search, $operator) {
+                    $q->where('judul', $operator, "%{$search}%")
+                      ->orWhere('ringkasan', $operator, "%{$search}%");
                 });
             }
             $panduan = $panduanQuery->get()->map(function (Panduan $item) {
@@ -56,9 +59,9 @@ class EdukasiController extends Controller
         if ($kategoriFilter === 'semua' || $kategoriFilter === 'artikel') {
             $artikelQuery = Artikel::with('komoditas')->where('status', 'Publik');
             if ($search !== '') {
-                $artikelQuery->where(function ($q) use ($search) {
-                    $q->where('judul', 'ilike', "%{$search}%")
-                      ->orWhere('ringkasan', 'ilike', "%{$search}%");
+                $artikelQuery->where(function ($q) use ($search, $operator) {
+                    $q->where('judul', $operator, "%{$search}%")
+                      ->orWhere('ringkasan', $operator, "%{$search}%");
                 });
             }
             $artikel = $artikelQuery->get()->map(function (Artikel $item) {
@@ -149,10 +152,13 @@ class EdukasiController extends Controller
 
         $gambarUrl = null;
         if (!empty($item->gambar)) {
-            if (str_starts_with($item->gambar, 'http')) {
-                $gambarUrl = $item->gambar;
+            $path = ltrim($item->gambar, '/');
+            if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://')) {
+                $gambarUrl = $path;
+            } elseif (str_starts_with($path, 'storage/') || str_starts_with($path, 'images/') || str_starts_with($path, 'uploads/')) {
+                $gambarUrl = asset($path);
             } else {
-                $gambarUrl = asset('storage/' . ltrim($item->gambar, '/'));
+                $gambarUrl = asset('storage/' . $path);
             }
         }
 

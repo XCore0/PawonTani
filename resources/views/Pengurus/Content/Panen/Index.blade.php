@@ -112,7 +112,7 @@
   </div>
 
   {{-- ==================== 3. FILTER & SEARCH BAR ==================== --}}
-  <div class="p-4 rounded-[18px] bg-white border border-stone-200 shadow-2xs">
+  <div class="p-4 sm:p-5 rounded-[22px] bg-white border border-[#E4F0D6] shadow-2xs">
     <form method="GET" action="{{ route('pengurus.panen') }}" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-center">
 
       <!-- Search Input -->
@@ -122,12 +122,12 @@
                name="q"
                value="{{ request('q') }}"
                placeholder="Cari kode panen, petani, varietas, atau lahan..."
-               class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-stone-300 bg-stone-50/50 text-xs sm:text-sm text-slate-900 placeholder-[#9AB880] focus:outline-none focus:border-[#4D9830] focus:bg-white transition-all">
+               class="w-full h-11 pl-10 pr-3.5 rounded-xl border border-[#C5DFB0] bg-[#F5F8F1]/40 text-xs sm:text-sm text-[#1A2D10] placeholder-[#9AB880] focus:outline-none focus:border-[#4D9830] focus:bg-white transition-all">
       </div>
 
       <!-- Filter Status -->
       <div class="lg:col-span-3">
-        <select name="status" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-stone-50/50 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-[#4D9830] focus:bg-white transition-all">
+        <select name="status" class="w-full h-11 px-3.5 rounded-xl border border-[#C5DFB0] bg-[#F5F8F1]/40 text-xs sm:text-sm text-[#1A2D10] focus:outline-none focus:border-[#4D9830] focus:bg-white transition-all">
           <option value="">-- Semua Status --</option>
           <option value="menunggu" {{ request('status') === 'menunggu' ? 'selected' : '' }}>Menunggu Verifikasi</option>
           <option value="disetujui" {{ request('status') === 'disetujui' ? 'selected' : '' }}>Disetujui</option>
@@ -137,7 +137,7 @@
 
       <!-- Filter Komoditas -->
       <div class="lg:col-span-2">
-        <select name="komoditas" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-stone-50/50 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-[#4D9830] focus:bg-white transition-all">
+        <select name="komoditas" class="w-full h-11 px-3.5 rounded-xl border border-[#C5DFB0] bg-[#F5F8F1]/40 text-xs sm:text-sm text-[#1A2D10] focus:outline-none focus:border-[#4D9830] focus:bg-white transition-all">
           <option value="">-- Semua Komoditas --</option>
           <option value="Padi" {{ request('komoditas') === 'Padi' ? 'selected' : '' }}>Padi</option>
           <option value="Jagung" {{ request('komoditas') === 'Jagung' ? 'selected' : '' }}>Jagung</option>
@@ -146,13 +146,13 @@
 
       <!-- Buttons -->
       <div class="lg:col-span-2 flex items-center gap-2">
-        <button type="submit" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#4D9830] text-white text-xs sm:text-sm font-semibold hover:bg-[#3D7826] transition-colors shadow-xs cursor-pointer">
-          <i data-lucide="filter" class="w-3.5 h-3.5"></i>
-          <span>Filter</span>
+        <button type="submit" class="flex-1 h-11 inline-flex items-center justify-center gap-2 px-3.5 rounded-xl bg-[#4D9830] hover:bg-[#3D7826] text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer">
+          <i data-lucide="filter" class="w-4 h-4"></i>
+          <span>Terapkan</span>
         </button>
         @if(request()->hasAny(['q', 'status', 'komoditas']))
-          <a href="{{ route('pengurus.panen') }}" class="p-2.5 rounded-xl border border-stone-300 text-stone-600 hover:text-slate-900 hover:bg-stone-50 transition-colors" title="Reset Filter">
-            <i data-lucide="x" class="w-4 h-4"></i>
+          <a href="{{ route('pengurus.panen') }}" class="h-11 px-3 inline-flex items-center justify-center rounded-xl border border-[#C5DFB0] bg-white text-[#4A6030] hover:bg-[#F5F8F1] transition-colors" title="Reset Filter">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
           </a>
         @endif
       </div>

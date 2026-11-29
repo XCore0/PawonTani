@@ -37,11 +37,9 @@ class PenjualanController extends Controller
 
         $tanggalMulai = Carbon::parse($validated['tanggal_mulai'] ?? now()->startOfMonth()->toDateString())->startOfDay();
         $tanggalSelesai = Carbon::parse($validated['tanggal_selesai'] ?? now()->toDateString())->endOfDay();
+        $search = trim((string) ($validated['q'] ?? ''));
 
-        $baseQuery = TransaksiPenjualan::query()
-            ->where('id_kelompok', $idKelompok)
-            ->whereBetween('tanggal_transaksi', [$tanggalMulai->toDateString(), $tanggalSelesai->toDateString()])
-            ->where('status_pembayaran', '!=', 'dibatalkan');
+        $baseQuery = $this->buildFilteredQuery($idKelompok, $tanggalMulai, $tanggalSelesai, $search);
 
         $stats = [
             'transaksi' => (clone $baseQuery)->count(),
@@ -49,25 +47,13 @@ class PenjualanController extends Controller
             'total_penjualan' => (float) (clone $baseQuery)->sum('total_harga'),
         ];
 
-        $query = (clone $baseQuery)->with([
-            'panen:id_panen,kode_panen',
-            'penjual:id_pengguna,nama',
-            'pencatat:id_pengguna,nama',
-            'komoditas:id_komoditas,nama_komoditas',
-        ]);
-
-        if ($search = trim((string) ($validated['q'] ?? ''))) {
-            $like = DB::getDriverName() === 'pgsql' ? 'ILIKE' : 'LIKE';
-            $query->where(function (Builder $builder) use ($search, $like) {
-                $builder->where('id_penjualan', $like, "%{$search}%")
-                    ->orWhere('kode_transaksi', $like, "%{$search}%")
-                    ->orWhere('nama_pembeli', $like, "%{$search}%")
-                    ->orWhere('nama_produk', $like, "%{$search}%")
-                    ->orWhereHas('komoditas', fn (Builder $komoditas) => $komoditas->where('nama_komoditas', $like, "%{$search}%"));
-            });
-        }
-
-        $penjualan = $query
+        $penjualan = (clone $baseQuery)
+            ->with([
+                'panen:id_panen,kode_panen',
+                'penjual:id_pengguna,nama',
+                'pencatat:id_pengguna,nama',
+                'komoditas:id_komoditas,nama_komoditas',
+            ])
             ->orderByDesc('tanggal_transaksi')
             ->orderByDesc('created_at')
             ->paginate(10)
@@ -95,6 +81,83 @@ class PenjualanController extends Controller
             'tanggalMulai',
             'tanggalSelesai'
         ));
+    }
+
+    public function cetak(Request $request): View
+    {
+        $pengurus = $this->currentPengurus($request);
+
+        abort_unless(
+            Schema::hasTable('transaksi_penjualan') && Schema::hasColumn('transaksi_penjualan', 'id_kelompok'),
+            503,
+            'Jalankan php artisan migrate untuk mengaktifkan integrasi transaksi penjualan.'
+        );
+
+        $validated = $request->validate([
+            'tanggal_mulai' => ['nullable', 'date'],
+            'tanggal_selesai' => ['nullable', 'date', 'after_or_equal:tanggal_mulai'],
+            'q' => ['nullable', 'string', 'max:100'],
+        ]);
+
+        $tanggalMulai = Carbon::parse($validated['tanggal_mulai'] ?? now()->startOfMonth()->toDateString())->startOfDay();
+        $tanggalSelesai = Carbon::parse($validated['tanggal_selesai'] ?? now()->toDateString())->endOfDay();
+        $searchQuery = trim((string) ($validated['q'] ?? ''));
+
+        $baseQuery = $this->buildFilteredQuery($pengurus->id_kelompok, $tanggalMulai, $tanggalSelesai, $searchQuery);
+
+        $penjualan = (clone $baseQuery)
+            ->with([
+                'panen:id_panen,kode_panen',
+                'penjual:id_pengguna,nama',
+                'pencatat:id_pengguna,nama',
+                'komoditas:id_komoditas,nama_komoditas',
+            ])
+            ->orderByDesc('tanggal_transaksi')
+            ->orderByDesc('created_at')
+            ->get();
+
+        $totalPenjualan = (float) $penjualan->sum('total_harga');
+        $totalDibayar = (float) $penjualan->sum('total_dibayar');
+        $stats = [
+            'transaksi' => $penjualan->count(),
+            'berat_kg' => (float) $penjualan->where('satuan', 'kg')->sum('jumlah'),
+            'total_penjualan' => $totalPenjualan,
+            'total_dibayar' => $totalDibayar,
+            'sisa_pembayaran' => max(0, $totalPenjualan - $totalDibayar),
+            'lunas_count' => $penjualan->where('status_pembayaran', 'lunas')->count(),
+            'belum_lunas_count' => $penjualan->where('status_pembayaran', '!=', 'lunas')->count(),
+        ];
+
+        return view('Pengurus.Content.Penjualan.Print', [
+            'pengurus' => $pengurus,
+            'kelompok' => $pengurus->kelompokTani,
+            'penjualan' => $penjualan,
+            'stats' => $stats,
+            'tanggalMulai' => $tanggalMulai,
+            'tanggalSelesai' => $tanggalSelesai,
+            'searchQuery' => $searchQuery,
+        ]);
+    }
+
+    private function buildFilteredQuery(string $idKelompok, Carbon $tanggalMulai, Carbon $tanggalSelesai, string $search = ''): Builder
+    {
+        $query = TransaksiPenjualan::query()
+            ->where('id_kelompok', $idKelompok)
+            ->whereBetween('tanggal_transaksi', [$tanggalMulai->toDateString(), $tanggalSelesai->toDateString()])
+            ->where('status_pembayaran', '!=', 'dibatalkan');
+
+        if ($search !== '') {
+            $like = DB::getDriverName() === 'pgsql' ? 'ILIKE' : 'LIKE';
+            $query->where(function (Builder $builder) use ($search, $like) {
+                $builder->where('id_penjualan', $like, "%{$search}%")
+                    ->orWhere('kode_transaksi', $like, "%{$search}%")
+                    ->orWhere('nama_pembeli', $like, "%{$search}%")
+                    ->orWhere('nama_produk', $like, "%{$search}%")
+                    ->orWhereHas('komoditas', fn (Builder $komoditas) => $komoditas->where('nama_komoditas', $like, "%{$search}%"));
+            });
+        }
+
+        return $query;
     }
 
     public function store(Request $request): RedirectResponse

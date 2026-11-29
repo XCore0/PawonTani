@@ -32,9 +32,9 @@
         <i data-lucide="file-text" class="w-4 h-4 text-emerald-800"></i>
         Laporan
       </a>
-      <a href="{{ route('pengurus.laporan.cetak', ['tanggal_mulai' => $tanggalMulai->toDateString(), 'tanggal_selesai' => $tanggalSelesai->toDateString()]) }}" target="_blank" rel="noopener"
-        class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-xs sm:text-sm font-semibold text-stone-600 hover:bg-stone-50 hover:text-slate-900 hover:border-[#9AB880] transition-all shadow-2xs">
-        <i data-lucide="printer" class="w-4 h-4 text-emerald-800"></i>
+      <a href="{{ route('pengurus.penjualan.cetak', request()->query()) }}" target="_blank" rel="noopener"
+        class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-[#C5DFB0] bg-white text-xs sm:text-sm font-semibold text-[#4A6030] hover:bg-[#F5F8F1] hover:text-[#1A2D10] hover:border-[#9AB880] transition-all shadow-2xs">
+        <i data-lucide="printer" class="w-4 h-4 text-[#4D9830]"></i>
         Cetak / PDF
       </a>
     </div>
@@ -111,22 +111,19 @@
     @endif
   </section>
 
-  <section class="rounded-[22px] bg-white border border-stone-200 shadow-2xs overflow-visible">
-    <div class="p-4 sm:p-5 border-b border-stone-200">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3"><div><h2 class="text-sm font-bold text-slate-900">Riwayat Penjualan</h2><p class="text-[11px] text-stone-500 mt-0.5">Transaksi kelompok dari aplikasi Mobile/Marketplace dan pencatatan Pengurus.</p></div><span class="text-[11px] text-stone-500">{{ $penjualan->total() }} transaksi</span></div>
-      <form method="GET" action="{{ route('pengurus.penjualan') }}" id="filter-riwayat-penjualan" class="grid grid-cols-1 lg:grid-cols-[minmax(260px,0.95fr)_minmax(260px,1.2fr)_auto] gap-2.5 items-start">
+  <section class="rounded-[22px] bg-white border border-[#E4F0D6] shadow-2xs overflow-visible">
+    <div class="p-4 sm:p-5 border-b border-[#F0F7E8]">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3"><div><h2 class="text-sm font-bold text-[#1A2D10]">Riwayat Penjualan</h2><p class="text-[11px] text-[#9AB880] mt-0.5">Transaksi kelompok dari aplikasi Mobile/Marketplace dan pencatatan Pengurus.</p></div><span class="text-[11px] text-[#9AB880]">{{ $penjualan->total() }} transaksi</span></div>
+      <form method="GET" action="{{ route('pengurus.penjualan') }}" id="filter-riwayat-penjualan" class="grid grid-cols-1 lg:grid-cols-[minmax(260px,0.95fr)_minmax(260px,1.2fr)_auto] gap-3 items-center">
         <input type="hidden" name="tanggal_mulai" id="tanggal-mulai-hidden" value="{{ $tanggalMulai->toDateString() }}">
         <input type="hidden" name="tanggal_selesai" id="tanggal-selesai-hidden" value="{{ $tanggalSelesai->toDateString() }}">
 
         <div class="relative min-w-0">
           <button type="button" id="toggle-periode-penjualan" aria-expanded="false" aria-controls="panel-periode-penjualan"
-            class="w-full min-h-[42px] flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border border-stone-300 bg-stone-50/40 text-left hover:bg-white hover:border-[#9AB880] focus:outline-none focus:ring-2 focus:ring-[#4D9830]/15 transition-all">
+            class="w-full h-11 flex items-center justify-between gap-2.5 px-3.5 rounded-xl border border-[#C5DFB0] bg-[#F5F8F1]/40 text-left hover:bg-white hover:border-[#9AB880] focus:outline-none focus:ring-2 focus:ring-[#4D9830]/15 transition-all">
             <span class="flex items-center gap-2.5 min-w-0">
-              <span class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-800 flex items-center justify-center shrink-0"><i data-lucide="calendar-range" class="w-4 h-4"></i></span>
-              <span class="min-w-0">
-                <span class="block text-[10px] font-semibold uppercase tracking-wider text-stone-500">Periode Penjualan</span>
-                <span id="label-periode-penjualan" class="block text-xs sm:text-sm font-semibold text-slate-900 truncate">{{ $tanggalMulai->translatedFormat('d M Y') }} – {{ $tanggalSelesai->translatedFormat('d M Y') }}</span>
-              </span>
+              <i data-lucide="calendar-range" class="w-4 h-4 text-[#4D9830] shrink-0"></i>
+              <span id="label-periode-penjualan" class="text-xs sm:text-sm font-medium text-[#1A2D10] truncate">{{ $tanggalMulai->translatedFormat('d M Y') }} – {{ $tanggalSelesai->translatedFormat('d M Y') }}</span>
             </span>
             <i data-lucide="chevron-down" id="ikon-periode-penjualan" class="w-4 h-4 text-[#6B7F5B] shrink-0 transition-transform"></i>
           </button>
@@ -161,8 +158,18 @@
           </div>
         </div>
 
-        <input type="search" name="q" value="{{ request('q') }}" placeholder="Cari pembeli, komoditas, ID..." class="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border border-stone-300 bg-stone-50/40 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-[#4D9830] focus:bg-white transition-all">
-        <button type="submit" class="inline-flex min-h-[42px] justify-center items-center gap-2 px-4 py-2.5 rounded-xl bg-[#4D9830] hover:bg-[#3D8024] text-white text-xs sm:text-sm font-bold shadow-sm shadow-[#4D9830]/20 transition-all"><i data-lucide="filter" class="w-4 h-4"></i> Filter</button>
+        <div class="relative min-w-0">
+          <i data-lucide="search" class="w-4 h-4 text-[#9AB880] absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input type="search" name="q" value="{{ request('q') }}" placeholder="Cari pembeli, komoditas, ID..." class="w-full h-11 pl-10 pr-3.5 rounded-xl border border-[#C5DFB0] bg-[#F5F8F1]/40 text-xs sm:text-sm text-[#1A2D10] placeholder-[#9AB880] focus:outline-none focus:border-[#4D9830] focus:bg-white transition-all">
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="submit" class="h-11 inline-flex justify-center items-center gap-2 px-4 rounded-xl bg-[#4D9830] hover:bg-[#3D7826] text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer"><i data-lucide="filter" class="w-4 h-4"></i> Terapkan</button>
+          @if(request()->hasAny(['q', 'tanggal_mulai', 'tanggal_selesai']))
+            <a href="{{ route('pengurus.penjualan') }}" class="h-11 inline-flex items-center justify-center gap-2 px-4 rounded-xl border border-[#C5DFB0] bg-white text-xs sm:text-sm font-semibold text-[#4A6030] hover:bg-[#F5F8F1] transition-colors">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Reset
+            </a>
+          @endif
+        </div>
       </form>
     </div>
     <div class="overflow-x-auto">

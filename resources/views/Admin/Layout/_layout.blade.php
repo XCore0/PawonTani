@@ -231,7 +231,7 @@
           const htmlText = await response.text();
 
           // Deteksi pengaman: jika konten yang diterima adalah form login PawonTani
-          if (htmlText.includes('Masuk ke PawonTani') || htmlText.includes('name="password"')) {
+          if (htmlText.includes('Masuk ke PawonTani') && htmlText.includes('name="password"')) {
             window.location.href = '{{ route("login") }}';
             return;
           }

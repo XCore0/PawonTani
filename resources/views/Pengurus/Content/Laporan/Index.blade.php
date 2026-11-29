@@ -48,17 +48,17 @@
       <div>
         <label for="tanggal_mulai" class="block text-xs font-semibold text-stone-600 mb-1.5">Tanggal Mulai</label>
         <input id="tanggal_mulai" name="tanggal_mulai" type="date" value="{{ $tanggalMulai->toDateString() }}"
-          class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-stone-50/40 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-[#4D9830] focus:bg-white transition-all">
+          class="w-full h-11 px-3.5 rounded-xl border border-[#C5DFB0] bg-[#F5F8F1]/40 text-xs sm:text-sm text-[#1A2D10] focus:outline-none focus:border-[#4D9830] focus:bg-white transition-all">
       </div>
       <div>
         <label for="tanggal_selesai" class="block text-xs font-semibold text-stone-600 mb-1.5">Tanggal Selesai</label>
         <input id="tanggal_selesai" name="tanggal_selesai" type="date" min="{{ $tanggalMulai->toDateString() }}" value="{{ $tanggalSelesai->toDateString() }}"
-          class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-stone-50/40 text-xs sm:text-sm text-slate-900 focus:outline-none focus:border-[#4D9830] focus:bg-white transition-all">
+          class="w-full h-11 px-3.5 rounded-xl border border-[#C5DFB0] bg-[#F5F8F1]/40 text-xs sm:text-sm text-[#1A2D10] focus:outline-none focus:border-[#4D9830] focus:bg-white transition-all">
       </div>
-      <button type="submit" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#4D9830] hover:bg-[#3D7826] text-white text-xs sm:text-sm font-bold transition-colors">
+      <button type="submit" class="h-11 inline-flex items-center justify-center gap-2 px-4 rounded-xl bg-[#4D9830] hover:bg-[#3D7826] text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer">
         <i data-lucide="filter" class="w-4 h-4"></i> Terapkan
       </button>
-      <a href="{{ route('pengurus.laporan') }}" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-stone-300 bg-white text-xs sm:text-sm font-semibold text-stone-600 hover:bg-stone-50 transition-colors">
+      <a href="{{ route('pengurus.laporan') }}" class="h-11 inline-flex items-center justify-center gap-2 px-4 rounded-xl border border-[#C5DFB0] bg-white text-xs sm:text-sm font-semibold text-[#4A6030] hover:bg-[#F5F8F1] transition-colors">
         <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Reset
       </a>
     </form>

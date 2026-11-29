@@ -8,11 +8,14 @@
 
     $pageTitle = $type === 'Semua Edukasi' ? 'Semua Edukasi Pertanian' : 'Daftar ' . $type;
 
+    $filterQuery = request()->only(['q', 'kategori', 'komoditas']);
+    $hasActiveFilters = collect($filterQuery)->filter(fn ($v) => filled($v))->isNotEmpty();
+
     $tabs = [
-        ['label' => 'Semua Edukasi', 'url' => route('edukasi.semua'), 'active' => $type === 'Semua Edukasi'],
-        ['label' => 'Tips', 'url' => route('edukasi.tips'), 'active' => $type === 'Tips'],
-        ['label' => 'Panduan', 'url' => route('edukasi.panduan'), 'active' => $type === 'Panduan'],
-        ['label' => 'Artikel', 'url' => route('edukasi.artikel'), 'active' => $type === 'Artikel'],
+        ['label' => 'Semua Edukasi', 'url' => route('edukasi.semua', $filterQuery), 'active' => $type === 'Semua Edukasi'],
+        ['label' => 'Tips', 'url' => route('edukasi.tips', $filterQuery), 'active' => $type === 'Tips'],
+        ['label' => 'Panduan', 'url' => route('edukasi.panduan', $filterQuery), 'active' => $type === 'Panduan'],
+        ['label' => 'Artikel', 'url' => route('edukasi.artikel', $filterQuery), 'active' => $type === 'Artikel'],
     ];
 @endphp
 <!DOCTYPE html>
@@ -117,6 +120,40 @@
                         @endforeach
                     </nav>
                 </div>
+
+                <form method="GET" action="{{ url()->current() }}" class="mt-4 grid grid-cols-1 gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:grid-cols-2 lg:grid-cols-12 lg:items-center">
+                    <div class="relative lg:col-span-5">
+                        <svg class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                        <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari judul, ringkasan, topik, atau komoditas..."
+                            class="w-full rounded-xl border border-slate-200 bg-slate-50/70 py-2.5 pl-10 pr-3.5 text-sm text-slate-800 placeholder-slate-400 transition focus:border-green-600 focus:bg-white focus:outline-none">
+                    </div>
+                    <div class="lg:col-span-3">
+                        <select name="kategori" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-800 transition focus:border-green-600 focus:bg-white focus:outline-none">
+                            <option value="">Semua Topik</option>
+                            @foreach($kategoriOptions ?? [] as $kat)
+                                <option value="{{ $kat }}" {{ request('kategori') === $kat ? 'selected' : '' }}>{{ $kat }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="lg:col-span-2">
+                        <select name="komoditas" class="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-slate-800 transition focus:border-green-600 focus:bg-white focus:outline-none">
+                            <option value="">Semua Komoditas</option>
+                            @foreach($komoditasOptions ?? [] as $kom)
+                                <option value="{{ $kom->id_komoditas }}" {{ (string) request('komoditas') === (string) $kom->id_komoditas ? 'selected' : '' }}>{{ $kom->nama_komoditas }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="flex items-center gap-2 lg:col-span-2">
+                        <button type="submit" class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-pawon-700 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-pawon-800 cursor-pointer">
+                            Filter
+                        </button>
+                        @if($hasActiveFilters)
+                            <a href="{{ url()->current() }}" class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50">
+                                Reset
+                            </a>
+                        @endif
+                    </div>
+                </form>
             </div>
         </section>
 
@@ -189,9 +226,15 @@
                                 <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21V5.5Zm0 0V21" /></svg>
                             @endif
                         </div>
-                        <h2 class="mt-5 text-xl font-extrabold text-slate-900">{{ $type === 'Semua Edukasi' ? 'Belum ada konten edukasi yang dipublikasikan' : 'Belum ada ' . strtolower($type) . ' yang dipublikasikan' }}</h2>
-                        <p class="mt-2 max-w-md text-sm leading-6 text-slate-500">{{ $type === 'Semua Edukasi' ? 'Tips, panduan, dan artikel akan muncul di sini setelah dipublikasikan oleh administrator.' : 'Konten ' . strtolower($type) . ' akan muncul di sini setelah dipublikasikan oleh administrator.' }}</p>
-                        <a href="{{ route('home') }}#edukasi" class="mt-6 inline-flex items-center gap-2 rounded-full bg-pawon-700 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-pawon-800">Kembali ke Edukasi</a>
+                        @if($hasActiveFilters)
+                            <h2 class="mt-5 text-xl font-extrabold text-slate-900">Tidak ada konten yang sesuai filter</h2>
+                            <p class="mt-2 max-w-md text-sm leading-6 text-slate-500">Coba ubah kata kunci pencarian atau pilih topik dan komoditas lain.</p>
+                            <a href="{{ url()->current() }}" class="mt-6 inline-flex items-center gap-2 rounded-full bg-pawon-700 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-pawon-800">Reset Filter</a>
+                        @else
+                            <h2 class="mt-5 text-xl font-extrabold text-slate-900">{{ $type === 'Semua Edukasi' ? 'Belum ada konten edukasi yang dipublikasikan' : 'Belum ada ' . strtolower($type) . ' yang dipublikasikan' }}</h2>
+                            <p class="mt-2 max-w-md text-sm leading-6 text-slate-500">{{ $type === 'Semua Edukasi' ? 'Tips, panduan, dan artikel akan muncul di sini setelah dipublikasikan oleh administrator.' : 'Konten ' . strtolower($type) . ' akan muncul di sini setelah dipublikasikan oleh administrator.' }}</p>
+                            <a href="{{ route('home') }}#edukasi" class="mt-6 inline-flex items-center gap-2 rounded-full bg-pawon-700 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-pawon-800">Kembali ke Edukasi</a>
+                        @endif
                     </div>
                 @endif
                 <div class="education-return-row">
