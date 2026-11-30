@@ -74,7 +74,7 @@ class PenjualanController extends Controller
         }
 
         $validated = $request->validate([
-            'id_produk' => 'nullable|string|exists:produk,id_produk',
+            'id_produk' => 'required|string|exists:produk,id_produk',
             'id_panen' => 'nullable|string|exists:panen,id_panen',
             'id_komoditas' => 'nullable|string|exists:komoditas,id_komoditas',
             'nama_produk' => 'nullable|string|max:150',

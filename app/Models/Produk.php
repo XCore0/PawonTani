@@ -22,6 +22,7 @@ class Produk extends Model
         'id_produk',
         'id_pengguna',
         'id_komoditas',
+        'id_panen',
         'nama_produk',
         'foto_produk',
         'deskripsi',
@@ -79,6 +80,14 @@ class Produk extends Model
     public function komoditas(): BelongsTo
     {
         return $this->belongsTo(Komoditas::class, 'id_komoditas', 'id_komoditas');
+    }
+
+    /**
+     * Relasi ke catatan panen sumber
+     */
+    public function panen(): BelongsTo
+    {
+        return $this->belongsTo(Panen::class, 'id_panen', 'id_panen');
     }
 
     /**

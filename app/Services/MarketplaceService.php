@@ -174,32 +174,35 @@ class MarketplaceService
 
         try {
             return DB::transaction(function () use ($user, $data, $fotoUrl) {
+                $panen = \App\Models\Panen::where('id_panen', $data['id_panen'])
+                    ->where('id_pengguna', $user->id_pengguna)
+                    ->lockForUpdate()
+                    ->firstOrFail();
+
+                if ($panen->status !== 'disetujui') {
+                    throw new InvalidArgumentException('Hanya catatan panen yang sudah disetujui pengurus yang dapat ditambahkan ke marketplace.');
+                }
+
+                $sudahAda = Produk::where('id_panen', $panen->id_panen)->exists();
+                if ($sudahAda) {
+                    throw new InvalidArgumentException('Catatan panen ini sudah pernah ditambahkan sebagai produk marketplace.');
+                }
+
                 $produk = new Produk();
                 $produk->id_pengguna = $user->id_pengguna;
-                $produk->id_komoditas = $data['id_komoditas'] ?? null;
+                $produk->id_komoditas = $data['id_komoditas'] ?? ($panen->siklusTanam?->id_komoditas);
+                $produk->id_panen = $panen->id_panen;
                 $produk->nama_produk = $data['nama_produk'];
                 $produk->deskripsi = $data['deskripsi'] ?? null;
                 $produk->foto_produk = $fotoUrl;
-                $produk->jenis_harga = $data['jenis_harga'] ?? 'tetap';
+                $produk->jenis_harga = 'tetap';
                 $produk->satuan = strtolower($data['satuan'] ?? 'kg');
-                $produk->stok_fisik = (float) ($data['stok_fisik'] ?? 0);
+                $produk->stok_fisik = (float) $panen->berat_kg;
                 $produk->stok_ditahan = 0;
                 $produk->status = $data['status'] ?? 'aktif';
-
-                if ($produk->jenis_harga === 'rentang') {
-                    $min = (float) ($data['harga_min'] ?? 0);
-                    $max = (float) ($data['harga_max'] ?? 0);
-                    if ($min > $max) {
-                        throw new InvalidArgumentException('Harga minimum tidak boleh melebihi harga maksimum.');
-                    }
-                    $produk->harga_min = $min;
-                    $produk->harga_max = $max;
-                    $produk->harga = $min;
-                } else {
-                    $produk->harga = (float) ($data['harga'] ?? 0);
-                    $produk->harga_min = null;
-                    $produk->harga_max = null;
-                }
+                $produk->harga = (float) ($data['harga'] ?? 0);
+                $produk->harga_min = null;
+                $produk->harga_max = null;
 
                 $produk->save();
 

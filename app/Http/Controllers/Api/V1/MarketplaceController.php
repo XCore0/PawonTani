@@ -38,6 +38,7 @@ class MarketplaceController extends Controller
                     'id_produk' => $item->id_produk,
                     'id_pengguna' => $item->id_pengguna,
                     'id_komoditas' => $item->id_komoditas,
+                    'id_panen' => $item->id_panen,
                     'nama_komoditas' => $item->komoditas?->nama_komoditas,
                     'nama_produk' => $item->nama_produk,
                     'foto_produk' => $item->foto_produk,
@@ -70,15 +71,14 @@ class MarketplaceController extends Controller
         }
 
         $validated = $request->validate([
+            'id_panen' => 'required|string|exists:panen,id_panen',
             'nama_produk' => 'required|string|max:150',
             'id_komoditas' => 'nullable|string|exists:komoditas,id_komoditas',
             'deskripsi' => 'nullable|string',
-            'jenis_harga' => 'required|in:tetap,rentang',
-            'harga' => 'nullable|numeric|min:0',
-            'harga_min' => 'nullable|numeric|min:0',
-            'harga_max' => 'nullable|numeric|min:0',
+            'jenis_harga' => 'nullable|in:tetap',
+            'harga' => 'required|numeric|min:1',
             'satuan' => 'required|string|max:30',
-            'stok_fisik' => 'required|numeric|min:0',
+            'stok_fisik' => 'nullable|numeric|min:0',
             'status' => 'nullable|in:aktif,tidak_aktif,stok_habis,diarsipkan',
             'foto' => 'nullable|image|max:5120', // Maks 5MB
         ]);
@@ -119,6 +119,7 @@ class MarketplaceController extends Controller
                 'id_produk' => $produk->id_produk,
                 'id_pengguna' => $produk->id_pengguna,
                 'id_komoditas' => $produk->id_komoditas,
+                'id_panen' => $produk->id_panen,
                 'nama_komoditas' => $produk->komoditas?->nama_komoditas,
                 'nama_produk' => $produk->nama_produk,
                 'foto_produk' => $produk->foto_produk,
