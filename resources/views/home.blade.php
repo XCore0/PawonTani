@@ -146,8 +146,8 @@
               serta memantau statistik kelompok tani secara real-time.
             </p>
 
-            <!-- Hero Action Buttons: Dominan Hijau Pawon + Aksen Golden Marketplace -->
-            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+            <!-- Hero Action Buttons: Dominan Hijau Pawon + Sekunder Amber + Tertiary Ghost -->
+            <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
               <a href="{{ route('login') }}"
                 class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm sm:text-base font-bold text-white bg-pawon-700 hover:bg-pawon-800 rounded-full shadow-lg shadow-pawon-700/25 transition-all hover:translate-y-[-1px]">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
@@ -156,14 +156,14 @@
                 <span>Masuk ke Sistem</span>
               </a>
               <a href="{{ route('marketplace.home') }}"
-                class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm sm:text-base font-bold text-amber-950 bg-amber-400 hover:bg-amber-300 rounded-full shadow-md shadow-amber-400/25 transition-all hover:translate-y-[-1px]">
-                <svg class="w-5 h-5 text-amber-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                class="inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:py-3 text-sm font-bold text-amber-900 bg-amber-50 hover:bg-amber-100 border border-amber-300 rounded-full shadow-2xs transition-all">
+                <svg class="w-4 h-4 text-amber-800" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
                 </svg>
                 <span>Belanja Hasil Bumi</span>
               </a>
               <a href="https://wa.me/6281234567890?text=Halo%20Admin%20PawonTani,%20saya%20ingin%20mendaftarkan%20kelompok%20tani%20kami%20ke%20sistem%20PawonTani." target="_blank" rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-bold text-slate-700 hover:text-slate-900 bg-white hover:bg-slate-50 border border-slate-200/90 rounded-full shadow-2xs hover:shadow-sm transition-all">
+                class="inline-flex items-center justify-center gap-2 px-4 py-2 sm:py-3 text-sm font-semibold text-slate-700 hover:text-pawon-700 hover:bg-pawon-50/70 rounded-full transition-all">
                 <svg class="w-4 h-4 text-[#25D366]" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.634.053-.984-.047-.369-.105-.845-.262-1.488-.539-1.428-.616-2.378-2.033-2.457-2.14-.078-.106-.576-.767-.576-1.464 0-.698.362-1.042.491-1.185.129-.143.282-.179.376-.179.094 0 .188.001.27.006.088.004.205-.034.321.246.12.288.409 1.002.445 1.076.036.074.06.16.012.257-.048.096-.073.155-.144.24-.072.084-.15.187-.215.251-.072.072-.148.151-.064.296.084.144.374.618.802 1.001.551.493 1.015.646 1.159.718.144.072.228.06.312-.036.084-.096.36-419.456-.563.096-.144.192-.12.324-.072.132.048.841.396.985.468.144.072.24.108.276.168.036.06.036.348-.108.753z"/>
                 </svg>
@@ -172,25 +172,25 @@
             </div>
 
             <!-- Stats Bar Row -->
-            <div class="pt-8 border-t border-slate-200/80 grid grid-cols-3 gap-4 sm:gap-8 max-w-lg">
+            <div class="pt-6 sm:pt-8 border-t border-slate-200/80 grid grid-cols-3 gap-4 sm:gap-8 max-w-lg">
               <div>
                 <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">2 Sisi</div>
-                <div class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">Mobile Anggota &amp; Web Pengurus</div>
+                <div class="text-xs sm:text-sm text-slate-600 font-medium mt-0.5">Mobile Anggota &amp; Web Pengurus</div>
               </div>
               <div>
-                <div class="text-2xl sm:text-3xl font-extrabold text-amber-600 tracking-tight">3 Tahap</div>
-                <div class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">Verifikasi Panen</div>
+                <div class="text-2xl sm:text-3xl font-extrabold text-amber-700 tracking-tight">3 Tahap</div>
+                <div class="text-xs sm:text-sm text-slate-600 font-medium mt-0.5">Verifikasi Panen</div>
               </div>
               <div>
                 <div class="text-2xl sm:text-3xl font-extrabold text-pawon-700 tracking-tight">1 Pintu</div>
-                <div class="text-xs sm:text-sm text-slate-500 font-medium mt-0.5">Marketplace Hasil Bumi</div>
+                <div class="text-xs sm:text-sm text-slate-600 font-medium mt-0.5">Marketplace Hasil Bumi</div>
               </div>
             </div>
 
           </div>
 
           <!-- Hero Right Column: Dashboard Preview Card (5 Cols) -->
-          <div class="lg:col-span-5 relative reveal-on-scroll reveal-delay-2">
+          <div class="lg:col-span-5 relative pb-10 lg:pb-12 reveal-on-scroll reveal-delay-2">
 
             <div
               class="relative mx-auto max-w-md bg-white/95 rounded-3xl p-6 shadow-2xl shadow-slate-200/90 border border-slate-100 backdrop-blur-sm">
@@ -206,7 +206,7 @@
                   </div>
                   <div>
                     <h3 class="text-sm font-bold text-slate-800 leading-none">Panen Siap Diverifikasi</h3>
-                    <span class="text-[11px] text-slate-400">Gabah IR64 &bull; Poktan Makmur Jaya</span>
+                    <span class="text-xs text-slate-600">Gabah IR64 &bull; Poktan Makmur Jaya</span>
                   </div>
                 </div>
                 <span
@@ -217,20 +217,20 @@
 
               <!-- 3 Metric Boxes -->
               <div class="grid grid-cols-3 gap-2.5 mb-5">
-                <div class="bg-amber-50/60 rounded-2xl p-3 text-center border border-amber-200/80">
-                  <div class="text-[11px] font-medium text-amber-900/80 mb-1">Tonase</div>
+                <div class="bg-amber-50/80 rounded-2xl p-3 text-center border border-amber-300">
+                  <div class="text-[11px] font-semibold text-amber-900 mb-1">Tonase</div>
                   <div class="text-lg font-black text-amber-950">4,2 Ton</div>
-                  <span class="text-[10px] text-amber-700 font-bold">Sesuai Catatan</span>
+                  <span class="text-[11px] text-amber-800 font-bold">Sesuai Catatan</span>
                 </div>
-                <div class="bg-emerald-50/70 rounded-2xl p-3 text-center border border-emerald-200/80">
-                  <div class="text-[11px] font-medium text-emerald-900/80 mb-1">Kualitas</div>
+                <div class="bg-emerald-50/80 rounded-2xl p-3 text-center border border-emerald-300">
+                  <div class="text-[11px] font-semibold text-emerald-900 mb-1">Kualitas</div>
                   <div class="text-lg font-black text-emerald-950">Grade A</div>
-                  <span class="text-[10px] text-emerald-700 font-semibold">Kadar air 14%</span>
+                  <span class="text-[11px] text-emerald-800 font-semibold">Kadar air 14%</span>
                 </div>
-                <div class="bg-orange-50/70 rounded-2xl p-3 text-center border border-orange-200/80">
-                  <div class="text-[11px] font-medium text-orange-900/80 mb-1">Foto Bukti</div>
-                  <div class="text-lg font-black text-orange-600">3</div>
-                  <span class="text-[10px] text-orange-700 font-semibold">Timbangan</span>
+                <div class="bg-orange-50/80 rounded-2xl p-3 text-center border border-orange-300">
+                  <div class="text-[11px] font-semibold text-orange-900 mb-1">Foto Bukti</div>
+                  <div class="text-lg font-black text-orange-700">3</div>
+                  <span class="text-[11px] text-orange-800 font-semibold">Timbangan</span>
                 </div>
               </div>
 
@@ -259,8 +259,8 @@
                   </svg>
                 </div>
 
-                <div class="flex items-center justify-between pt-2 text-[11px] text-slate-500 font-medium">
-                  <span class="flex items-center gap-1 text-emerald-600 font-semibold">
+                <div class="flex items-center justify-between pt-2 text-[11px] text-slate-600 font-medium">
+                  <span class="flex items-center gap-1 text-emerald-700 font-semibold">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
                     </svg>
@@ -282,12 +282,12 @@
                   </div>
                   <div>
                     <div class="text-xs font-semibold text-slate-800">Validasi Kuantitas Panen</div>
-                    <div class="text-[11px] text-slate-400">Gabah IR64 &bull; 4.200 kg</div>
+                    <div class="text-[11px] text-slate-600">Gabah IR64 &bull; 4.200 kg</div>
                   </div>
                 </div>
                 <div class="text-right">
                   <div class="text-xs font-bold text-slate-900">Disetujui Pengurus</div>
-                  <span class="text-[10px] text-emerald-600 font-semibold">Siap terbit ke marketplace</span>
+                  <span class="text-[11px] text-emerald-700 font-semibold">Siap terbit ke marketplace</span>
                 </div>
               </div>
 
@@ -295,15 +295,15 @@
 
             <!-- Floating Pill Badge -->
             <div
-              class="hidden sm:flex absolute -bottom-4 -left-6 bg-white py-2.5 px-4 rounded-2xl shadow-xl border border-slate-100 items-center gap-3">
-              <div class="w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center">
+              class="hidden sm:flex absolute -bottom-2 -left-4 bg-white py-2.5 px-4 rounded-2xl shadow-xl border border-slate-200 items-center gap-3">
+              <div class="w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
                 </svg>
               </div>
               <div class="text-xs">
                 <p class="font-bold text-slate-800">Web &amp; Mobile Tersinkron</p>
-                <p class="text-slate-400 text-[10px]">Catatan lapangan langsung masuk dashboard</p>
+                <p class="text-slate-600 text-[11px]">Catatan lapangan langsung masuk dashboard</p>
               </div>
             </div>
 
@@ -1315,7 +1315,9 @@
             <a href="{{ route('marketplace.detail', $produk->id_produk) }}"
               class="group bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-xs hover:shadow-lg transition-all flex flex-col">
               <div class="relative h-40 overflow-hidden bg-[#EBF6E0]">
-                <div class="absolute inset-0 flex items-center justify-center text-4xl">🌾</div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <i data-lucide="wheat" class="w-10 h-10 text-emerald-700/60"></i>
+                </div>
                 @if($produk->foto_produk)
                   <img src="{{ $produk->foto_produk }}" alt="{{ $produk->nama_produk }}"
                     class="relative w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -1335,14 +1337,14 @@
                   <h3 class="text-sm font-bold text-slate-900 group-hover:text-pawon-700 transition-colors leading-snug mb-1">
                     {{ $produk->nama_produk }}
                   </h3>
-                  <p class="text-[11px] text-slate-500">
+                  <p class="text-[11px] text-slate-600">
                     {{ $produk->pengguna->kelompokTani->nama_kelompok ?? ($produk->pengguna->nama ?? 'Petani PawonTani') }}
                   </p>
                 </div>
                 <div class="mt-4 flex items-end justify-between">
                   <div>
                     <div class="text-sm font-black text-orange-600">{{ $produk->harga_formatted }}</div>
-                    <div class="text-[11px] text-slate-400">per {{ $produk->satuan ?? 'kg' }}</div>
+                    <div class="text-[11px] text-slate-600">per {{ $produk->satuan ?? 'kg' }}</div>
                   </div>
                   <span class="text-[11px] font-bold text-pawon-700 inline-flex items-center gap-1">
                     Lihat
@@ -1354,20 +1356,12 @@
               </div>
             </a>
           @empty
-            <div class="bg-white rounded-2xl border border-dashed border-slate-200 p-6 flex flex-col items-center justify-center text-center min-h-[240px]">
-              <div class="text-4xl mb-3">🌾</div>
-              <p class="text-sm font-semibold text-slate-700">Produk sedang disiapkan</p>
-              <p class="text-xs text-slate-500 mt-1">Panen petani binaan tampil di sini setelah diverifikasi pengurus.</p>
-            </div>
-            <div class="bg-white rounded-2xl border border-dashed border-slate-200 p-6 flex flex-col items-center justify-center text-center min-h-[240px]">
-              <div class="text-4xl mb-3">🌽</div>
-              <p class="text-sm font-semibold text-slate-700">Komoditas menyusul</p>
-              <p class="text-xs text-slate-500 mt-1">Gabah, jagung, cabai, dan hasil bumi lain dari kelompok tani binaan.</p>
-            </div>
-            <div class="bg-white rounded-2xl border border-dashed border-slate-200 p-6 flex flex-col items-center justify-center text-center min-h-[240px]">
-              <div class="text-4xl mb-3">🌶️</div>
-              <p class="text-sm font-semibold text-slate-700">Harga transparan</p>
-              <p class="text-xs text-slate-500 mt-1">Harga, satuan, dan stok ditampilkan terbuka untuk pembeli.</p>
+            <div class="sm:col-span-2 lg:col-span-3 bg-white rounded-2xl border border-dashed border-stone-300 p-8 flex flex-col items-center justify-center text-center min-h-[240px]">
+              <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center mb-3">
+                <i data-lucide="sprout" class="w-6 h-6"></i>
+              </div>
+              <p class="text-sm font-bold text-slate-800">Produk hasil bumi sedang disiapkan</p>
+              <p class="text-xs text-slate-600 mt-1 max-w-md">Panen petani binaan akan tampil di sini secara otomatis setelah diverifikasi oleh pengurus kelompok tani.</p>
             </div>
           @endforelse
 
@@ -1501,42 +1495,7 @@
             PPL, serta marketplace hasil bumi yang terbuka untuk konsumen dan mitra.
           </p>
 
-          <!-- Social Icons -->
-          <div class="flex items-center gap-3 pt-2 text-slate-500">
-            <a href="#"
-              class="w-9 h-9 rounded-full bg-slate-100 hover:bg-pawon-50 hover:text-pawon-700 flex items-center justify-center transition-colors"
-              aria-label="Facebook">
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                <path
-                  d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.374 14.5 5 15.5 5H18V0h-3.808C10.597 0 9 1.583 9 4.615V8z" />
-              </svg>
-            </a>
-            <a href="#"
-              class="w-9 h-9 rounded-full bg-slate-100 hover:bg-pawon-50 hover:text-pawon-700 flex items-center justify-center transition-colors"
-              aria-label="Instagram">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
-                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-              </svg>
-            </a>
-            <a href="#"
-              class="w-9 h-9 rounded-full bg-slate-100 hover:bg-pawon-50 hover:text-pawon-700 flex items-center justify-center transition-colors"
-              aria-label="YouTube">
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                <path
-                  d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-              </svg>
-            </a>
-            <a href="#"
-              class="w-9 h-9 rounded-full bg-slate-100 hover:bg-pawon-50 hover:text-pawon-700 flex items-center justify-center transition-colors"
-              aria-label="LinkedIn">
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                <path
-                  d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-              </svg>
-            </a>
-          </div>
+          {{-- TODO: Aktifkan kembali ikon sosmed saat URL resmi tersedia --}}
         </div>
 
         <!-- Links Column 1 (2-3 cols) -->
@@ -1580,46 +1539,13 @@
       </div>
 
       <!-- Copyright Bar -->
-      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-600">
         <p>&copy; 2026 PawonTani Indonesia. Seluruh hak cipta dilindungi.</p>
-        <div class="flex items-center gap-6">
-          <a href="#" class="hover:text-pawon-700 transition-colors">Syarat & Ketentuan</a>
-          <a href="#" class="hover:text-pawon-700 transition-colors">Kebijakan Privasi</a>
-          <a href="#" class="hover:text-pawon-700 transition-colors">Keamanan Data</a>
-        </div>
+        {{-- TODO: Tambahkan tautan Syarat & Ketentuan, Kebijakan Privasi, dan Keamanan Data saat halaman tersedia --}}
       </div>
 
     </div>
   </footer>
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-          },
-          colors: {
-            pawon: {
-              50: '#f0fdf4',
-              100: '#dcfce7',
-              200: '#bbf7d0',
-              300: '#86efac',
-              400: '#4ade80',
-              500: '#22c55e',
-              600: '#16a34a',
-              700: '#15803d',
-              800: '#166534',
-              900: '#14532d',
-              950: '#052e16',
-            },
-            softblue: '#f4f8fc',
-            skycard: '#edf5fa',
-          }
-        }
-      }
-    }
-  </script>
 
   <!-- ==================== JAVASCRIPT LOGIC ==================== -->
   <script>

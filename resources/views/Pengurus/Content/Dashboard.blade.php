@@ -67,7 +67,7 @@
     <!-- Total Anggota Petani -->
     <div class="p-5 rounded-[20px] bg-white border border-stone-200 shadow-2xs hover:shadow-sm transition-all flex flex-col justify-between">
       <div class="flex items-center justify-between mb-3">
-        <span class="text-[11px] font-bold text-stone-500 uppercase tracking-wider">Anggota Petani</span>
+        <span class="text-[11px] font-bold text-stone-600 uppercase tracking-wide whitespace-nowrap">Anggota Petani</span>
         <div class="w-10 h-10 rounded-xl bg-emerald-50 text-pawon-700 flex items-center justify-center">
           <i data-lucide="users" class="w-5 h-5"></i>
         </div>
@@ -84,7 +84,7 @@
     <!-- Total Petak & Luas Lahan -->
     <div class="p-5 rounded-[20px] bg-white border border-stone-200 shadow-2xs hover:shadow-sm transition-all flex flex-col justify-between">
       <div class="flex items-center justify-between mb-3">
-        <span class="text-[11px] font-bold text-stone-500 uppercase tracking-wider">Lahan Garapan</span>
+        <span class="text-[11px] font-bold text-stone-600 uppercase tracking-wide whitespace-nowrap">Lahan Garapan</span>
         <div class="w-10 h-10 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center">
           <i data-lucide="map-pin" class="w-5 h-5"></i>
         </div>
@@ -102,7 +102,7 @@
     <!-- Status Verifikasi Lahan -->
     <div class="p-5 rounded-[20px] bg-white border border-stone-200 shadow-2xs hover:shadow-sm transition-all flex flex-col justify-between">
       <div class="flex items-center justify-between mb-3">
-        <span class="text-[11px] font-bold text-stone-500 uppercase tracking-wider">Verifikasi Lahan</span>
+        <span class="text-[11px] font-bold text-stone-600 uppercase tracking-wide whitespace-nowrap">Verifikasi</span>
         <div class="w-10 h-10 rounded-xl {{ $lahanMenunggu > 0 ? 'bg-amber-50 text-amber-600' : 'bg-emerald-50 text-pawon-700' }} flex items-center justify-center">
           <i data-lucide="check-circle-2" class="w-5 h-5"></i>
         </div>
@@ -120,7 +120,7 @@
     <!-- Aktivitas 30 Hari Terakhir -->
     <div class="p-5 rounded-[20px] bg-white border border-stone-200 shadow-2xs hover:shadow-sm transition-all flex flex-col justify-between">
       <div class="flex items-center justify-between mb-3">
-        <span class="text-[11px] font-bold text-stone-500 uppercase tracking-wider">Aktivitas Petani</span>
+        <span class="text-[11px] font-bold text-stone-600 uppercase tracking-wide whitespace-nowrap">Aktivitas</span>
         <div class="w-10 h-10 rounded-xl bg-emerald-50 text-pawon-700 flex items-center justify-center">
           <i data-lucide="sprout" class="w-5 h-5"></i>
         </div>
@@ -379,9 +379,11 @@
               </div>
             </div>
           @empty
-            <div class="py-6 text-center text-xs text-slate-400">
-              Belum ada data komoditas yang terdaftar pada petak lahan anggota.
-            </div>
+            <x-empty-state
+              icon="wheat"
+              message="Belum ada data komoditas yang terdaftar pada petak lahan anggota."
+              actionText="Kelola Lahan"
+              :actionUrl="route('pengurus.lahan')" />
           @endforelse
         </div>
       </div>

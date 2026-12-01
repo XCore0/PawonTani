@@ -48,10 +48,10 @@
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
     
     <!-- Kelompok Tani -->
-    <div class="p-5 rounded-2xl bg-white border border-stone-200/90 shadow-2xs hover:shadow-md hover:border-emerald-200 transition-all flex flex-col justify-between">
-      <div class="flex items-center justify-between mb-3">
-        <span class="text-[11px] font-bold text-stone-500 uppercase tracking-wider">Kelompok Tani</span>
-        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-pawon-700 flex items-center justify-center">
+    <div class="p-5 rounded-2xl bg-white border border-stone-200/90 shadow-2xs hover:shadow-md hover:border-emerald-300 transition-all flex flex-col justify-between">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <span class="text-[11px] font-bold text-stone-600 uppercase tracking-wide whitespace-nowrap">Kelompok Tani</span>
+        <div class="w-10 h-10 shrink-0 rounded-xl bg-emerald-50 border border-emerald-200 text-pawon-700 flex items-center justify-center">
           <i data-lucide="users" class="w-5 h-5"></i>
         </div>
       </div>
@@ -60,64 +60,64 @@
         <div class="mt-1.5 flex items-center gap-1.5 text-xs text-emerald-700">
           <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
           <span class="font-bold">{{ $kelompokAktif }} Aktif</span>
-          <span class="text-stone-400">({{ $persenKelompokAktif }}%)</span>
+          <span class="text-stone-600">({{ $persenKelompokAktif }}%)</span>
         </div>
       </div>
     </div>
 
     <!-- Total Petani -->
-    <div class="p-5 rounded-2xl bg-white border border-stone-200/90 shadow-2xs hover:shadow-md hover:border-emerald-200 transition-all flex flex-col justify-between">
-      <div class="flex items-center justify-between mb-3">
-        <span class="text-[11px] font-bold text-stone-500 uppercase tracking-wider">Petani / Anggota</span>
-        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
+    <div class="p-5 rounded-2xl bg-white border border-stone-200/90 shadow-2xs hover:shadow-md hover:border-emerald-300 transition-all flex flex-col justify-between">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <span class="text-[11px] font-bold text-stone-600 uppercase tracking-wide whitespace-nowrap">Anggota</span>
+        <div class="w-10 h-10 shrink-0 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center">
           <i data-lucide="sprout" class="w-5 h-5"></i>
         </div>
       </div>
       <div>
         <div class="text-2xl font-black text-slate-900 tracking-tight">{{ number_format($totalPetani) }}</div>
-        <div class="mt-1.5 text-xs text-stone-500 font-medium">
+        <div class="mt-1.5 text-xs text-stone-600 font-medium">
           + <span class="font-bold text-slate-700">{{ $totalPengurus }}</span> Pengurus Poktan
         </div>
       </div>
     </div>
 
     <!-- Akun Pengguna Aktif & Nonaktif -->
-    <div class="p-5 rounded-2xl bg-white border border-stone-200/90 shadow-2xs hover:shadow-md hover:border-amber-200 transition-all flex flex-col justify-between">
-      <div class="flex items-center justify-between mb-3">
-        <span class="text-[11px] font-bold text-stone-500 uppercase tracking-wider">Status Akun</span>
-        <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center">
+    <div class="p-5 rounded-2xl bg-white border border-stone-200/90 shadow-2xs hover:shadow-md hover:border-amber-300 transition-all flex flex-col justify-between">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <span class="text-[11px] font-bold text-stone-600 uppercase tracking-wide whitespace-nowrap">Status Akun</span>
+        <div class="w-10 h-10 shrink-0 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center">
           <i data-lucide="user-check" class="w-5 h-5"></i>
         </div>
       </div>
       <div>
-        <div class="text-2xl font-black text-slate-900 tracking-tight">{{ number_format($totalPenggunaAktif) }} <span class="text-xs font-bold text-emerald-600">Aktif</span></div>
-        <div class="mt-1.5 text-xs text-stone-500 font-medium">
+        <div class="text-2xl font-black text-slate-900 tracking-tight">{{ number_format($totalPenggunaAktif) }} <span class="text-xs font-bold text-emerald-700">Aktif</span></div>
+        <div class="mt-1.5 text-xs text-stone-600 font-medium">
           {{ number_format($totalPenggunaNonaktif) }} Akun Nonaktif
         </div>
       </div>
     </div>
 
     <!-- Total Luas Lahan -->
-    <div class="p-5 rounded-2xl bg-white border border-stone-200/90 shadow-2xs hover:shadow-md hover:border-amber-200 transition-all flex flex-col justify-between">
-      <div class="flex items-center justify-between mb-3">
-        <span class="text-[11px] font-bold text-stone-500 uppercase tracking-wider">Luas Lahan</span>
-        <div class="w-10 h-10 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center">
+    <div class="p-5 rounded-2xl bg-white border border-stone-200/90 shadow-2xs hover:shadow-md hover:border-orange-300 transition-all flex flex-col justify-between">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <span class="text-[11px] font-bold text-stone-600 uppercase tracking-wide whitespace-nowrap">Luas Lahan</span>
+        <div class="w-10 h-10 shrink-0 rounded-xl bg-orange-50 border border-orange-200 text-orange-700 flex items-center justify-center">
           <i data-lucide="map-pin" class="w-5 h-5"></i>
         </div>
       </div>
       <div>
-        <div class="text-2xl font-black text-orange-600 tracking-tight">{{ number_format($totalLuasLahan, 2) }} <span class="text-sm font-bold text-stone-500">Ha</span></div>
-        <div class="mt-1.5 text-xs text-stone-500 font-medium">
+        <div class="text-2xl font-black text-orange-600 tracking-tight">{{ number_format($totalLuasLahan, 2) }} <span class="text-sm font-bold text-stone-600">Ha</span></div>
+        <div class="mt-1.5 text-xs text-stone-600 font-medium">
           Dari <span class="font-bold text-slate-700">{{ number_format($totalLahan) }}</span> petak lahan
         </div>
       </div>
     </div>
 
     <!-- Kesiapan e-RDKK -->
-    <div class="p-5 rounded-2xl bg-white border border-stone-200/90 shadow-2xs hover:shadow-md hover:border-amber-200 transition-all flex flex-col justify-between sm:col-span-2 lg:col-span-1">
-      <div class="flex items-center justify-between mb-3">
-        <span class="text-[11px] font-bold text-stone-500 uppercase tracking-wider">Kesiapan e-RDKK</span>
-        <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center">
+    <div class="p-5 rounded-2xl bg-white border border-stone-200/90 shadow-2xs hover:shadow-md hover:border-amber-300 transition-all flex flex-col justify-between sm:col-span-2 lg:col-span-1">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <span class="text-[11px] font-bold text-stone-600 uppercase tracking-wide whitespace-nowrap">e-RDKK</span>
+        <div class="w-10 h-10 shrink-0 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center">
           <i data-lucide="file-check-2" class="w-5 h-5"></i>
         </div>
       </div>
@@ -173,9 +173,11 @@
               </div>
             </div>
           @empty
-            <div class="py-6 text-center text-xs text-stone-500 font-medium">
-              Belum ada data komoditas yang terhubung dengan lahan terdata.
-            </div>
+            <x-empty-state
+              icon="wheat"
+              message="Belum ada data komoditas yang terhubung dengan lahan terdata."
+              actionText="Lihat Data Anggota"
+              :actionUrl="route('admin.anggota')" />
           @endforelse
         </div>
       </div>
@@ -216,8 +218,12 @@
               </div>
             </div>
           @empty
-            <div class="p-6 text-center text-xs text-stone-500">
-              Belum ada data kelompok tani.
+            <div class="p-5">
+              <x-empty-state
+                icon="building-2"
+                message="Belum ada data kelompok tani."
+                actionText="Kelola Kelompok Tani"
+                :actionUrl="route('admin.kelompok')" />
             </div>
           @endforelse
         </div>
