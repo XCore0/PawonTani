@@ -34,9 +34,10 @@ class PanenController extends Controller
         $baseQuery = Panen::where('id_kelompok', $pengurus->id_kelompok);
 
         // Summary metrics
+        $like = DB::getDriverName() === 'pgsql' ? 'ILIKE' : 'LIKE';
         $metricsBase = clone $baseQuery;
-        $totalTonPadi = (float) (clone $metricsBase)->where('komoditas_nama', 'ILIKE', '%padi%')->sum('berat_kg') / 1000.0;
-        $totalTonJagung = (float) (clone $metricsBase)->where('komoditas_nama', 'ILIKE', '%jagung%')->sum('berat_kg') / 1000.0;
+        $totalTonPadi = (float) (clone $metricsBase)->where('komoditas_nama', $like, '%padi%')->sum('berat_kg') / 1000.0;
+        $totalTonJagung = (float) (clone $metricsBase)->where('komoditas_nama', $like, '%jagung%')->sum('berat_kg') / 1000.0;
 
         $stats = [
             'total' => (clone $metricsBase)->count(),
@@ -63,7 +64,7 @@ class PanenController extends Controller
 
         // Filter komoditas
         if ($komoditas = $request->query('komoditas')) {
-            $query->where('komoditas_nama', 'ILIKE', "%{$komoditas}%");
+            $query->where('komoditas_nama', $like, "%{$komoditas}%");
         }
 
         // Pencarian teks

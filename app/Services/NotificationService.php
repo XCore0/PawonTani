@@ -585,7 +585,7 @@ class NotificationService
 
             // Cari apakah notifikasi dengan idempotency_key yang sama untuk penerima ini sudah pernah dibuat
             $existing = Notifikasi::where('id_penerima', $penerimaId)
-                ->whereRaw("data_payload->>'idempotency_key' = ?", [$idempotencyKey])
+                ->where('data_payload->idempotency_key', $idempotencyKey)
                 ->first();
 
             if ($existing) {

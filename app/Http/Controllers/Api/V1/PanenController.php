@@ -45,7 +45,8 @@ class PanenController extends Controller
 
         // Filter komoditas / crop_type
         if ($crop = $request->query('crop_type')) {
-            $query->where('komoditas_nama', 'ILIKE', "%{$crop}%");
+            $like = DB::getDriverName() === 'pgsql' ? 'ILIKE' : 'LIKE';
+            $query->where('komoditas_nama', $like, "%{$crop}%");
         }
 
         // Filter lahan

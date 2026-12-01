@@ -11,6 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // Drop FK constraints that reference columns being modified (required by MySQL)
+        Schema::table('pengguna', function (Blueprint $table) {
+            $table->dropForeign(['id_kelompok']);
+        });
+        Schema::table('anggota', function (Blueprint $table) {
+            $table->dropForeign(['id_pengguna']);
+        });
+
         // --- kelompok_tani ---
         Schema::table('kelompok_tani', function (Blueprint $table) {
             $table->string('id_kelompok', 20)->change();       // PokTan-XXXX = 12 char
@@ -35,6 +43,13 @@ return new class extends Migration
         Schema::table('anggota', function (Blueprint $table) {
             $table->string('id_pengguna', 20)->change();        // sesuaikan dengan pengguna
             $table->string('status_keanggotaan', 20)->change(); // Aktif / Tidak Aktif
+            $table->foreign('id_pengguna')->references('id_pengguna')->on('pengguna')->cascadeOnDelete();
+        });
+
+        // Re-add FK constraint on pengguna.id_kelompok
+        Schema::table('pengguna', function (Blueprint $table) {
+            $table->string('id_kelompok', 20)->nullable()->change();
+            $table->foreign('id_kelompok')->references('id_kelompok')->on('kelompok_tani')->nullOnDelete();
         });
     }
 

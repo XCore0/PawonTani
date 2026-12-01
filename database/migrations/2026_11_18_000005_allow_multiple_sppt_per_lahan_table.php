@@ -10,8 +10,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('dokumen_lahan', function (Blueprint $table) {
-            $table->dropUnique(['id_lahan']);
             $table->index(['id_lahan', 'created_at'], 'dokumen_lahan_lahan_created_idx');
+            $table->dropUnique(['id_lahan']);
         });
     }
 

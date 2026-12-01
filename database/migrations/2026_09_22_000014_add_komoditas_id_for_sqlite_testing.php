@@ -9,9 +9,9 @@ return new class extends Migration
     public function up(): void
     {
         $tables = [
-            'panduan' => ['kategori', 'judul'],
-            'artikel' => ['kategori', 'judul'],
-            'tips' => ['kategori', 'judul'],
+            'panduan' => 'kategori',
+            'artikel' => 'kategori',
+            'tips' => 'kategori',
         ];
 
         foreach ($tables as $table => $afterColumn) {

@@ -29,7 +29,7 @@ return new class extends Migration
             $table->index(['status', 'tanggal'], 'panduan_new_status_tanggal_index');
             $table->index('kategori', 'panduan_new_kategori_index');
             $table->index('komoditas', 'panduan_new_komoditas_index');
-            $table->foreign('created_by')->references('id_pengguna')->on('pengguna')->nullOnDelete();
+            $table->foreign('created_by', 'panduan_new_created_by_foreign')->references('id_pengguna')->on('pengguna')->nullOnDelete();
             $table->unique('slug', 'panduan_new_slug_unique');
         });
 
@@ -77,7 +77,7 @@ return new class extends Migration
             $table->string('status', 20)->default('draft');
             $table->string('created_by', 50)->nullable();
             $table->timestamps();
-            $table->foreign('created_by')->references('id_pengguna')->on('pengguna')->nullOnDelete();
+            $table->foreign('created_by', 'panduan_new_created_by_foreign')->references('id_pengguna')->on('pengguna')->nullOnDelete();
         });
 
         foreach (DB::table('panduan_string_id')->orderBy('created_at')->get() as $panduan) {
