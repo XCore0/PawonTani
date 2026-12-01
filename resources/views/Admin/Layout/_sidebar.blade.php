@@ -53,13 +53,6 @@
             <span>Data Anggota</span>
           </a>
 
-          <!-- Permintaan Keanggotaan -->
-          <a href="{{ route('admin.permintaan-keanggotaan') }}"
-            class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all group {{ request()->routeIs('admin.permintaan-keanggotaan*') ? 'bg-emerald-50 text-emerald-800 font-semibold' : 'text-stone-600 hover:bg-stone-100/80 hover:text-slate-900' }}">
-            <i data-lucide="user-plus" class="w-4 h-4 shrink-0 transition-colors {{ request()->routeIs('admin.permintaan-keanggotaan*') ? 'text-emerald-700' : 'text-stone-500 group-hover:text-slate-900' }}"></i>
-            <span>Permintaan Keanggotaan</span>
-          </a>
-
           <!-- Ringkasan Dokumen -->
           <a href="{{ route('admin.dokumen.ringkasan') }}"
             class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all group {{ request()->routeIs('admin.dokumen.*') ? 'bg-emerald-50 text-emerald-800 font-semibold' : 'text-stone-600 hover:bg-stone-100/80 hover:text-slate-900' }}">

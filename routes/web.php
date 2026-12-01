@@ -8,7 +8,6 @@ use App\Http\Controllers\Admin\DokumenERdkkController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\AnggotaController as AdminAnggotaController;
 use App\Http\Controllers\Admin\LogAktivitasController;
-use App\Http\Controllers\Admin\PermintaanKeanggotaanController as AdminPermintaanKeanggotaanController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Pengurus\AnggotaController;
@@ -319,9 +318,6 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:PPL'])->group(
     // Data Anggota: pemulihan keanggotaan dan penghapusan data pribadi oleh Admin.
     Route::get('/anggota', [AdminAnggotaController::class, 'index'])->name('anggota');
     Route::post('/anggota/{idPengguna}/aktifkan', [AdminAnggotaController::class, 'restore'])->name('anggota.restore');
-    Route::get('/permintaan-keanggotaan', [AdminPermintaanKeanggotaanController::class, 'index'])->name('permintaan-keanggotaan');
-    Route::post('/permintaan-keanggotaan/{id}/setujui', [AdminPermintaanKeanggotaanController::class, 'approve'])->middleware('throttle:10,1')->name('permintaan-keanggotaan.approve');
-    Route::post('/permintaan-keanggotaan/{id}/tolak', [AdminPermintaanKeanggotaanController::class, 'reject'])->middleware('throttle:10,1')->name('permintaan-keanggotaan.reject');
     Route::delete('/anggota/{idPengguna}', [AdminAnggotaController::class, 'destroy'])->middleware('throttle:3,1')->name('anggota.destroy');
 
     // Pengurus Management
