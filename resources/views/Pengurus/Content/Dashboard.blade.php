@@ -66,9 +66,9 @@
 
     <!-- Total Anggota Petani -->
     <div class="p-5 rounded-[20px] bg-white border border-stone-200 shadow-2xs hover:shadow-sm transition-all flex flex-col justify-between">
-      <div class="flex items-center justify-between mb-3">
-        <span class="text-[11px] font-bold text-stone-600 uppercase tracking-wide whitespace-nowrap">Anggota Petani</span>
-        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-pawon-700 flex items-center justify-center">
+      <div class="flex items-center justify-between gap-2 mb-3 min-h-10">
+        <span class="text-[11px] font-bold text-stone-600 uppercase tracking-wide leading-tight min-w-0">Anggota Petani</span>
+        <div class="w-10 h-10 shrink-0 rounded-xl bg-emerald-50 border border-emerald-200 text-pawon-700 flex items-center justify-center">
           <i data-lucide="users" class="w-5 h-5"></i>
         </div>
       </div>
@@ -83,9 +83,9 @@
 
     <!-- Total Petak & Luas Lahan -->
     <div class="p-5 rounded-[20px] bg-white border border-stone-200 shadow-2xs hover:shadow-sm transition-all flex flex-col justify-between">
-      <div class="flex items-center justify-between mb-3">
-        <span class="text-[11px] font-bold text-stone-600 uppercase tracking-wide whitespace-nowrap">Lahan Garapan</span>
-        <div class="w-10 h-10 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center">
+      <div class="flex items-center justify-between gap-2 mb-3 min-h-10">
+        <span class="text-[11px] font-bold text-stone-600 uppercase tracking-wide leading-tight min-w-0">Lahan Garapan</span>
+        <div class="w-10 h-10 shrink-0 rounded-xl bg-orange-50 border border-orange-200 text-orange-600 flex items-center justify-center">
           <i data-lucide="map-pin" class="w-5 h-5"></i>
         </div>
       </div>
@@ -101,9 +101,9 @@
 
     <!-- Status Verifikasi Lahan -->
     <div class="p-5 rounded-[20px] bg-white border border-stone-200 shadow-2xs hover:shadow-sm transition-all flex flex-col justify-between">
-      <div class="flex items-center justify-between mb-3">
-        <span class="text-[11px] font-bold text-stone-600 uppercase tracking-wide whitespace-nowrap">Verifikasi</span>
-        <div class="w-10 h-10 rounded-xl {{ $lahanMenunggu > 0 ? 'bg-amber-50 text-amber-600' : 'bg-emerald-50 text-pawon-700' }} flex items-center justify-center">
+      <div class="flex items-center justify-between gap-2 mb-3 min-h-10">
+        <span class="text-[11px] font-bold text-stone-600 uppercase tracking-wide leading-tight min-w-0">Verifikasi Lahan</span>
+        <div class="w-10 h-10 shrink-0 rounded-xl {{ $lahanMenunggu > 0 ? 'bg-amber-50 border border-amber-200 text-amber-600' : 'bg-emerald-50 border border-emerald-200 text-pawon-700' }} flex items-center justify-center">
           <i data-lucide="check-circle-2" class="w-5 h-5"></i>
         </div>
       </div>
@@ -119,9 +119,9 @@
 
     <!-- Aktivitas 30 Hari Terakhir -->
     <div class="p-5 rounded-[20px] bg-white border border-stone-200 shadow-2xs hover:shadow-sm transition-all flex flex-col justify-between">
-      <div class="flex items-center justify-between mb-3">
-        <span class="text-[11px] font-bold text-stone-600 uppercase tracking-wide whitespace-nowrap">Aktivitas</span>
-        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-pawon-700 flex items-center justify-center">
+      <div class="flex items-center justify-between gap-2 mb-3 min-h-10">
+        <span class="text-[11px] font-bold text-stone-600 uppercase tracking-wide leading-tight min-w-0">Aktivitas Petani</span>
+        <div class="w-10 h-10 shrink-0 rounded-xl bg-emerald-50 border border-emerald-200 text-pawon-700 flex items-center justify-center">
           <i data-lucide="sprout" class="w-5 h-5"></i>
         </div>
       </div>

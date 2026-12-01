@@ -20,7 +20,7 @@
     rel="stylesheet">
 
   <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
 
   <!-- Custom Stylesheet -->
   <link rel="stylesheet" href="{{ asset('css/style.css') }}?v=2.0">
@@ -69,7 +69,7 @@
         <!-- Mobile Menu Hamburger Button -->
         <div class="flex md:hidden">
           <button id="mobile-menu-btn" type="button"
-            class="p-2 rounded-lg text-slate-700 hover:text-slate-900 hover:bg-slate-100 focus:outline-none"
+            class="p-2 rounded-lg text-slate-700 hover:text-slate-900 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pawon-500 focus-visible:ring-offset-2"
             aria-label="Buka Menu Navigasi">
             <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
               stroke-width="2">
@@ -1549,10 +1549,12 @@
 
   <!-- ==================== JAVASCRIPT LOGIC ==================== -->
   <script>
-    // Lucide Icons initialization (if available)
-    if (typeof lucide !== 'undefined') {
-      lucide.createIcons();
-    }
+    // Lucide Icons initialization after defer script loads
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    });
 
     // Mobile Navigation Toggle
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');

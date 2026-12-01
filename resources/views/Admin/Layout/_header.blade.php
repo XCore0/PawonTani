@@ -5,7 +5,7 @@
   <div class="flex items-center gap-3 sm:gap-4">
     <!-- Hamburger button for mobile/tablet -->
     <button id="sidebar-open-btn" type="button"
-      class="lg:hidden p-2 rounded-xl text-stone-600 hover:text-slate-900 hover:bg-stone-100 focus:outline-none transition-colors"
+      class="lg:hidden p-2 rounded-xl text-stone-600 hover:text-slate-900 hover:bg-stone-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pawon-500 focus-visible:ring-offset-2 transition-colors"
       aria-label="Buka Menu Navigasi">
       <i data-lucide="menu" class="w-5 h-5"></i>
     </button>

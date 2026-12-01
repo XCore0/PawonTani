@@ -49,8 +49,8 @@
     
     <!-- Kelompok Tani -->
     <div class="p-5 rounded-2xl bg-white border border-stone-200/90 shadow-2xs hover:shadow-md hover:border-emerald-300 transition-all flex flex-col justify-between">
-      <div class="flex items-center justify-between gap-2 mb-3">
-        <span class="text-[11px] font-bold text-stone-600 uppercase tracking-wide whitespace-nowrap">Kelompok Tani</span>
+      <div class="flex items-center justify-between gap-2 mb-3 min-h-10">
+        <span class="text-[11px] font-bold text-stone-600 uppercase tracking-wide leading-tight min-w-0">Kelompok Tani</span>
         <div class="w-10 h-10 shrink-0 rounded-xl bg-emerald-50 border border-emerald-200 text-pawon-700 flex items-center justify-center">
           <i data-lucide="users" class="w-5 h-5"></i>
         </div>
@@ -67,8 +67,8 @@
 
     <!-- Total Petani -->
     <div class="p-5 rounded-2xl bg-white border border-stone-200/90 shadow-2xs hover:shadow-md hover:border-emerald-300 transition-all flex flex-col justify-between">
-      <div class="flex items-center justify-between gap-2 mb-3">
-        <span class="text-[11px] font-bold text-stone-600 uppercase tracking-wide whitespace-nowrap">Anggota</span>
+      <div class="flex items-center justify-between gap-2 mb-3 min-h-10">
+        <span class="text-[11px] font-bold text-stone-600 uppercase tracking-wide leading-tight min-w-0">Petani / Anggota</span>
         <div class="w-10 h-10 shrink-0 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center">
           <i data-lucide="sprout" class="w-5 h-5"></i>
         </div>
@@ -83,8 +83,8 @@
 
     <!-- Akun Pengguna Aktif & Nonaktif -->
     <div class="p-5 rounded-2xl bg-white border border-stone-200/90 shadow-2xs hover:shadow-md hover:border-amber-300 transition-all flex flex-col justify-between">
-      <div class="flex items-center justify-between gap-2 mb-3">
-        <span class="text-[11px] font-bold text-stone-600 uppercase tracking-wide whitespace-nowrap">Status Akun</span>
+      <div class="flex items-center justify-between gap-2 mb-3 min-h-10">
+        <span class="text-[11px] font-bold text-stone-600 uppercase tracking-wide leading-tight min-w-0">Status Akun</span>
         <div class="w-10 h-10 shrink-0 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center">
           <i data-lucide="user-check" class="w-5 h-5"></i>
         </div>
@@ -99,8 +99,8 @@
 
     <!-- Total Luas Lahan -->
     <div class="p-5 rounded-2xl bg-white border border-stone-200/90 shadow-2xs hover:shadow-md hover:border-orange-300 transition-all flex flex-col justify-between">
-      <div class="flex items-center justify-between gap-2 mb-3">
-        <span class="text-[11px] font-bold text-stone-600 uppercase tracking-wide whitespace-nowrap">Luas Lahan</span>
+      <div class="flex items-center justify-between gap-2 mb-3 min-h-10">
+        <span class="text-[11px] font-bold text-stone-600 uppercase tracking-wide leading-tight min-w-0">Luas Lahan</span>
         <div class="w-10 h-10 shrink-0 rounded-xl bg-orange-50 border border-orange-200 text-orange-700 flex items-center justify-center">
           <i data-lucide="map-pin" class="w-5 h-5"></i>
         </div>
@@ -115,17 +115,27 @@
 
     <!-- Kesiapan e-RDKK -->
     <div class="p-5 rounded-2xl bg-white border border-stone-200/90 shadow-2xs hover:shadow-md hover:border-amber-300 transition-all flex flex-col justify-between sm:col-span-2 lg:col-span-1">
-      <div class="flex items-center justify-between gap-2 mb-3">
-        <span class="text-[11px] font-bold text-stone-600 uppercase tracking-wide whitespace-nowrap">e-RDKK</span>
+      <div class="flex items-center justify-between gap-2 mb-3 min-h-10">
+        <span class="text-[11px] font-bold text-stone-600 uppercase tracking-wide leading-tight min-w-0">Kesiapan e-RDKK</span>
         <div class="w-10 h-10 shrink-0 rounded-xl bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center">
           <i data-lucide="file-check-2" class="w-5 h-5"></i>
         </div>
       </div>
       <div>
-        <div class="text-2xl font-black text-slate-900 tracking-tight">{{ $dokumenLengkapCount }} <span class="text-base font-bold text-stone-400">/ {{ $totalAnggotaValid }}</span></div>
-        <div class="mt-1.5 text-xs text-stone-500 font-medium">
-          Berkas KTP &amp; KK lengkap
-        </div>
+        @if($totalAnggotaValid == 0)
+          <div class="text-sm font-bold text-stone-600">Belum ada anggota terdata</div>
+          <div class="mt-1.5 text-xs">
+            <a href="{{ route('admin.anggota') }}" class="font-semibold text-pawon-700 hover:text-pawon-800 hover:underline inline-flex items-center gap-1">
+              <span>Kelola Anggota</span>
+              <i data-lucide="arrow-right" class="w-3 h-3"></i>
+            </a>
+          </div>
+        @else
+          <div class="text-2xl font-black text-slate-900 tracking-tight">{{ $dokumenLengkapCount }} <span class="text-base font-bold text-stone-600">/ {{ $totalAnggotaValid }}</span></div>
+          <div class="mt-1.5 text-xs text-stone-600 font-medium">
+            Berkas KTP &amp; KK lengkap
+          </div>
+        @endif
       </div>
     </div>
 
